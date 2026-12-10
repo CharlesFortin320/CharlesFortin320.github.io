@@ -36,11 +36,18 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
   const last = {};
+  const recent = [];
+  let sinceCrit = 0;
+  function pick() {
+    if (sinceCrit >= 7 && !recent.includes(20)) return 20;
+    const pool = [];
+    for (let n = 1; n <= 20; n++) if (!recent.includes(n)) pool.push(n);
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
 
   const card = document.createElement('div');
   card.className = 'd20card';
   card.innerHTML = `
-<div class="d20head"><div class="d20eyebrow">◆ SKILL CHECK</div><div class="d20title">Roll the d20, learn one thing about me</div></div>
 <div class="d20body">
   <div class="d20stage">
     <div class="d20rays" aria-hidden="true"></div>
@@ -61,19 +68,24 @@
     <div class="d20sparks" aria-hidden="true"></div>
   </div>
   <div class="d20out">
-    <div class="d20label">YOUR TURN</div>
-    <p class="d20fact" aria-live="polite">Click the die. The higher you roll, the more the fact is about the job.</p>
+    <div class="d20intro"><div class="d20eyebrow">◆ SKILL CHECK</div><div class="d20title">Roll the d20, learn one thing about me</div><div class="d20hint">Click the die. The higher the roll, the more it's about the job.</div></div>
+    <div class="d20label"></div>
+    <p class="d20fact" aria-live="polite"></p>
     <a class="d20link" href="#"></a>
   </div>
 </div>
 <div class="d20foot">
-  <div class="d20bar"><i style="flex:1;background:#ef4444"></i><i style="flex:8;background:#a78bfa"></i><i style="flex:10;background:#f97316"></i><i style="flex:1;background:#f5c26b"></i></div>
-  <div class="d20legend"><span>1 · OOPS</span><span>2–9 · LORE</span><span>10–19 · SKILLS</span><span>20 · CRIT</span></div>
+  <div class="d20bar">
+    <div class="seg" style="flex:1"><b style="background:#ef4444">1</b><span>OOPS</span></div>
+    <div class="seg" style="flex:8"><b style="background:#a78bfa">2–9</b><span>LORE</span></div>
+    <div class="seg" style="flex:10"><b style="background:#f97316">10–19</b><span>SKILLS</span></div>
+    <div class="seg" style="flex:1"><b style="background:#f5c26b">20</b><span>CRIT</span></div>
+  </div>
 </div>`;
 
   const $ = s => card.querySelector(s);
   const die = $('.d20die'), num = $('.d20num'), poly = $('.d20body-poly');
-  const label = $('.d20label'), fact = $('.d20fact'), link = $('.d20link');
+  const label = $('.d20label'), fact = $('.d20fact'), link = $('.d20link'), intro = $('.d20intro');
   let busy = false;
 
   function sparks() {
@@ -97,7 +109,10 @@
     link.classList.remove('show');
     label.classList.remove('show');
     fact.textContent = '';
-    const r = 1 + Math.floor(Math.random() * 20), tier = tierOf(r);
+    intro.classList.add('gone');
+    const r = pick(), tier = tierOf(r);
+    recent.push(r); if (recent.length > 5) recent.shift();
+    sinceCrit = r === 20 ? 0 : sinceCrit + 1;
     const list = FACTS[tier];
     let k = Math.floor(Math.random() * list.length);
     if (list.length > 1 && k === last[tier]) k = (k + 1) % list.length;
@@ -105,10 +120,11 @@
     const f = list[k];
 
     // 1. tumble while numbers flicker
-    die.classList.add('rolling');
-    const flick = setInterval(() => { num.textContent = 1 + Math.floor(Math.random() * 20); }, 70);
-    await wait(900);
-    clearInterval(flick);
+    die.classList.remove('rolling'); void die.offsetWidth; die.classList.add('rolling');
+    if (!reduce) {
+      let t = 0, step = 55;
+      while (t < 1000) { num.textContent = 1 + Math.floor(Math.random() * 20); await wait(step); t += step; step *= 1.12; }
+    }
     die.classList.remove('rolling');
 
     // 2. result pops in big, then settles into the face
@@ -129,7 +145,7 @@
     // 4. link to the matching page
     if (f.link) {
       link.href = f.link;
-      link.textContent = f.cta + ' →';
+      link.textContent = 'Click to find out →';
       link.classList.add('show');
     }
     card.classList.add('is-done');
