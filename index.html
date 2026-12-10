@@ -31,8 +31,8 @@ a{color:#f97316}a:hover{color:#fb923c}
 .qvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none}.qcard:hover .qvid{opacity:1}
 .die svg{transition:transform .25s}.die:hover svg{transform:rotate(-8deg) scale(1.04)}
 </style>
-<style>html{scroll-behavior:smooth}img,video{max-width:100%}@media (max-width:640px){nav>div:last-child{gap:16px!important;font-size:14px!important}}</style>
-<link rel="stylesheet" href="assets/d20.css">
+<style>html{scroll-behavior:smooth}nav{position:sticky;top:0;z-index:50;background:#12161fe0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}[id]{scroll-margin-top:84px}img,video{max-width:100%}@media (max-width:640px){nav>div:last-child{gap:16px!important;font-size:14px!important}}</style>
+<link rel="stylesheet" href="assets/d20.css?v=1796943721">
 </head>
 <body>
 <div id="app"></div>
@@ -203,8 +203,8 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="assets/dc.js"></script>
-<script src="assets/d20.js"></script>
+<script src="assets/dc.js?v=1796943721"></script>
+<script src="assets/d20.js?v=1796943721"></script>
 <script>
 document.addEventListener('dc:render', () => {
   document.querySelectorAll('.qcard').forEach(c => {

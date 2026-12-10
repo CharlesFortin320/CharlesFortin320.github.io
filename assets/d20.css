@@ -22,7 +22,9 @@
 .d20label{font-size:13px;letter-spacing:2px;font-weight:900;color:#9aa3b2;opacity:.9;transition:opacity .25s,transform .25s}
 .d20label:not(.show){opacity:0;transform:translateY(4px)}
 .d20card:not(.is-done) .d20label.show,.d20label.show{opacity:1;transform:none}
-.d20fact{margin:0;font-size:20px;line-height:1.45;font-weight:600;color:#eef1f6;min-height:58px}
+.d20fact{margin:0;font-size:20px;line-height:1.45;font-weight:500;font-style:italic;color:#eef1f6;min-height:58px}
+.d20fact:not(:empty):before{content:"\201C";color:#f5c26b;font-weight:900;margin-right:2px}
+.d20card.is-done .d20fact:after{content:"\201D";color:#f5c26b;font-weight:900;margin-left:2px}
 .d20link{align-self:flex-start;font-size:14px;font-weight:800;color:#f97316;text-decoration:none;border-bottom:2px solid #f9731655;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none}
 .d20link.show{opacity:1;transform:none;pointer-events:auto}
 .d20link:hover{border-color:#f97316}
