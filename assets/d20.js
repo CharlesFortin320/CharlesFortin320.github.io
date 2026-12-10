@@ -3,7 +3,7 @@
   const TIERS = {
     fail:  { label: 'NAT 1 · CRITICAL FAIL', color: '#ef4444' },
     lore:  { label: 'LORE CHECK', color: '#a78bfa' },
-    skill: { label: 'SKILL CHECK · PASSED', color: '#f97316' },
+    skill: { label: 'SKILL CHECK · PASSED', color: '#2EC4B6' },
     crit:  { label: 'NAT 20 · CRITICAL HIT!', color: '#f5c26b' }
   };
   const FACTS = {
@@ -54,7 +54,7 @@
     <button class="d20die" type="button" aria-label="Roll the d20">
       <svg viewBox="0 0 100 112" aria-hidden="true">
         <defs>
-          <linearGradient id="d20o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#7c2d12"/></linearGradient>
+          <linearGradient id="d20o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ED6CB"/><stop offset="1" stop-color="#0E6B63"/></linearGradient>
           <linearGradient id="d20g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient>
           <linearGradient id="d20x" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b7280"/><stop offset="1" stop-color="#1f2937"/></linearGradient>
         </defs>
@@ -78,7 +78,7 @@
   <div class="d20bar">
     <div class="seg" style="flex:1"><b style="background:#ef4444">1</b><span>OOPS</span></div>
     <div class="seg" style="flex:8"><b style="background:#a78bfa">2–9</b><span>LORE</span></div>
-    <div class="seg" style="flex:10"><b style="background:#f97316">10–19</b><span>SKILLS</span></div>
+    <div class="seg" style="flex:10"><b style="background:#2EC4B6">10–19</b><span>SKILLS</span></div>
     <div class="seg" style="flex:1"><b style="background:#f5c26b">20</b><span>CRIT</span></div>
   </div>
 </div>`;

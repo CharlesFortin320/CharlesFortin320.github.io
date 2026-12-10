@@ -25,9 +25,9 @@
 .d20fact{margin:0;font-size:20px;line-height:1.45;font-weight:500;font-style:italic;color:#eef1f6;min-height:58px}
 .d20fact:not(:empty):before{content:"\201C";color:#f5c26b;font-weight:900;margin-right:2px}
 .d20card.is-done .d20fact:after{content:"\201D";color:#f5c26b;font-weight:900;margin-left:2px}
-.d20link{align-self:flex-start;font-size:14px;font-weight:800;color:#f97316;text-decoration:none;border-bottom:2px solid #f9731655;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none}
+.d20link{align-self:flex-start;font-size:14px;font-weight:800;color:#2EC4B6;text-decoration:none;border-bottom:2px solid #2EC4B655;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none}
 .d20link.show{opacity:1;transform:none;pointer-events:auto}
-.d20link:hover{border-color:#f97316}
+.d20link:hover{border-color:#2EC4B6}
 .d20foot{padding:0 22px 18px}
 .d20bar{display:flex;gap:2px}
 .d20bar .seg{display:flex;flex-direction:column;align-items:center;min-width:0}
@@ -43,7 +43,7 @@
 @keyframes d20fade{from{opacity:0;transform:scale(.4)}}
 .d20sparks{position:absolute;left:50%;top:50%;z-index:3;pointer-events:none}
 .d20sparks i{position:absolute;width:7px;height:7px;border-radius:2px;background:#f5c26b;opacity:0;animation:d20spark .9s ease-out forwards}
-.d20sparks i:nth-child(3n){background:#fff}.d20sparks i:nth-child(3n+1){background:#f97316}
+.d20sparks i:nth-child(3n){background:#fff}.d20sparks i:nth-child(3n+1){background:#2EC4B6}
 @keyframes d20spark{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg)}}
 .d20card.is-crit .d20label{text-shadow:0 0 12px #f5c26b99}
 /* nat 1 */

@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#12161f}
-a{color:#f97316}a:hover{color:#fb923c}
+a{color:#2EC4B6}a:hover{color:#5ED6CB}
 .gridbg{background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:32px 32px}
 .img-hwu{background:url(assets/img/hwu.jpg) center/cover}
 .img-storm{background:url(assets/img/storm.jpg) center/cover}
@@ -34,10 +34,10 @@ a{color:#f97316}a:hover{color:#fb923c}
 <div style="font-family:Inter,sans-serif;color:#eef1f6;background:#12161f;min-height:100vh">
 <nav style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid #ffffff14">
 <a href="index.html" style="display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;color:#eef1f6;text-decoration:none">
-<div class="hex" style="width:34px;height:34px;background:#f97316;display:grid;place-items:center;color:#12161f;font-size:13px;font-weight:900">20</div>CHARLES FORTIN</a>
+<div class="hex" style="width:34px;height:34px;background:#2EC4B6;display:grid;place-items:center;color:#12161f;font-size:13px;font-weight:900">20</div>CHARLES FORTIN</a>
 <div style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px">
 <a href="index.html#quests" style="color:#9aa3b2;text-decoration:none;font-weight:500">Projects</a>
-<a href="about.html" style="color:#f97316;text-decoration:none;font-weight:700">About</a>
+<a href="about.html" style="color:#2EC4B6;text-decoration:none;font-weight:700">About</a>
 <a href="resume.html" style="color:#9aa3b2;text-decoration:none;font-weight:500">Resume</a>
 <a href="resume.html#contact" style="color:#9aa3b2;text-decoration:none;font-weight:500">Contact</a>
 </div>
@@ -46,7 +46,7 @@ a{color:#f97316}a:hover{color:#fb923c}
 <header class="gridbg" style="padding:80px 5vw 56px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
 <div style="flex:1 1 560px;min-width:0">
 <div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ ABOUT</div>
-<h1 style="font-size:clamp(48px,6vw,76px);line-height:1;margin:14px 0 18px;font-weight:900;letter-spacing:-2px">Level designer.<br><span style="color:#f97316">Team lead.</span></h1>
+<h1 style="font-size:clamp(48px,6vw,76px);line-height:1;margin:14px 0 18px;font-weight:900;letter-spacing:-2px">Level designer.<br><span style="color:#2EC4B6">Team lead.</span></h1>
 <p style="font-size:19px;color:#c8cdd7;line-height:1.6;margin:0;max-width:640px">I started in 3D animation, fell for level design, and spent the next 8 years designing levels and quests across AAA, mobile and VR arcade. Today I also lead and coach the designers who build them.</p>
 <div style="font-size:12px;letter-spacing:2px;color:#9aa3b2;font-weight:700;margin:30px 0 12px">STUDIOS</div>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
@@ -55,7 +55,7 @@ a{color:#f97316}a:hover{color:#fb923c}
 </sc-for>
 </div>
 </div>
-<div class="hex" style="flex:none;width:260px;height:290px;background:linear-gradient(135deg,#f97316,#7c2d12);display:grid;place-items:center;color:#fff;font-weight:900;font-size:64px">CF</div>
+<div class="hex" style="flex:none;width:260px;height:290px;background:linear-gradient(135deg,#2EC4B6,#0E6B63);display:grid;place-items:center;color:#fff;font-weight:900;font-size:64px">CF</div>
 </header>
 
 <section style="padding:72px 5vw">
@@ -64,7 +64,7 @@ a{color:#f97316}a:hover{color:#fb923c}
 <div style="display:flex;flex-wrap:wrap;gap:32px">
 <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px">
 <sc-for list="{{ chapters }}" as="c" hint-placeholder-count="6">
-<sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.pick }}" class="pick" style="text-align:left;display:flex;gap:16px;align-items:center;padding:14px 18px;border-radius:10px;border:1px solid #f97316;background:#2a2118;color:#eef1f6"><span class="logo" style="flex:none;width:44px;height:44px;border-radius:8px;background:#eef1f6;color:#12161f;display:grid;place-items:center;font-size:9px;font-weight:900;letter-spacing:.5px;filter:none;opacity:1">{{ c.mono }}</span><span style="flex:1"><span style="display:block;font-size:17px;font-weight:800">{{ c.studio }}</span><span style="display:block;font-size:13px;color:#9aa3b2;margin-top:2px">{{ c.dates }}</span></span></button></sc-if>
+<sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.pick }}" class="pick" style="text-align:left;display:flex;gap:16px;align-items:center;padding:14px 18px;border-radius:10px;border:1px solid #2EC4B6;background:#2a2118;color:#eef1f6"><span class="logo" style="flex:none;width:44px;height:44px;border-radius:8px;background:#eef1f6;color:#12161f;display:grid;place-items:center;font-size:9px;font-weight:900;letter-spacing:.5px;filter:none;opacity:1">{{ c.mono }}</span><span style="flex:1"><span style="display:block;font-size:17px;font-weight:800">{{ c.studio }}</span><span style="display:block;font-size:13px;color:#9aa3b2;margin-top:2px">{{ c.dates }}</span></span></button></sc-if>
 <sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}"><button onClick="{{ c.pick }}" class="pick" style="text-align:left;display:flex;gap:16px;align-items:center;padding:14px 18px;border-radius:10px;border:1px solid #ffffff14;background:#1b2130;color:#eef1f6"><span class="logo" style="flex:none;width:44px;height:44px;border-radius:8px;background:#eef1f6;color:#12161f;display:grid;place-items:center;font-size:9px;font-weight:900;letter-spacing:.5px">{{ c.mono }}</span><span style="flex:1"><span style="display:block;font-size:17px;font-weight:800">{{ c.studio }}</span><span style="display:block;font-size:13px;color:#9aa3b2;margin-top:2px">{{ c.dates }}</span></span></button></sc-if>
 </sc-for>
 </div>
@@ -74,12 +74,12 @@ a{color:#f97316}a:hover{color:#fb923c}
 <div style="min-width:0"><div style="font-size:13px;letter-spacing:2px;color:#f5c26b;font-weight:800">{{ ch.dates }}</div>
 <h3 style="font-size:30px;margin:6px 0 0">{{ ch.title }}</h3></div>
 </div>
-<div style="font-size:18px;color:#f97316;font-weight:700;margin-bottom:18px">{{ ch.role }}</div>
+<div style="font-size:18px;color:#2EC4B6;font-weight:700;margin-bottom:18px">{{ ch.role }}</div>
 <p style="font-size:17px;line-height:1.65;color:#c8cdd7;margin:0 0 20px">{{ ch.story }}</p>
 <div style="background:#242b39;border-radius:8px;padding:14px 18px;font-size:15px"><span style="color:#f5c26b;font-weight:800;letter-spacing:1px">KEY SKILLS · </span>{{ ch.xp }}</div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
 <a href="{{ ch.url }}" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;padding:8px 12px;border-radius:6px;border:1px solid #ffffff26;color:#eef1f6;text-decoration:none">Studio website ↗</a>
-<sc-for list="{{ ch.games }}" as="g" hint-placeholder-count="1"><a href="{{ g.url }}" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;padding:8px 12px;border-radius:6px;background:#f9731622;border:1px solid #f9731666;color:#fb923c;text-decoration:none">{{ g.name }} · {{ g.store }} ↗</a></sc-for>
+<sc-for list="{{ ch.games }}" as="g" hint-placeholder-count="1"><a href="{{ g.url }}" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;padding:8px 12px;border-radius:6px;background:#2EC4B622;border:1px solid #2EC4B666;color:#5ED6CB;text-decoration:none">{{ g.name }} · {{ g.store }} ↗</a></sc-for>
 </div>
 </div>
 </div>

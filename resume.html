@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#12161f}
-a{color:#f97316}a:hover{color:#fb923c}
+a{color:#2EC4B6}a:hover{color:#5ED6CB}
 .gridbg{background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:32px 32px}
 .img-hwu{background:url(assets/img/hwu.jpg) center/cover}
 .img-storm{background:url(assets/img/storm.jpg) center/cover}
@@ -34,11 +34,11 @@ a{color:#f97316}a:hover{color:#fb923c}
 <div style="font-family:Inter,sans-serif;color:#eef1f6;background:#12161f;min-height:100vh">
 <nav style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid #ffffff14">
 <a href="index.html" style="display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;color:#eef1f6;text-decoration:none">
-<div class="hex" style="width:34px;height:34px;background:#f97316;display:grid;place-items:center;color:#12161f;font-size:13px;font-weight:900">20</div>CHARLES FORTIN</a>
+<div class="hex" style="width:34px;height:34px;background:#2EC4B6;display:grid;place-items:center;color:#12161f;font-size:13px;font-weight:900">20</div>CHARLES FORTIN</a>
 <div style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px">
 <a href="index.html#quests" style="color:#9aa3b2;text-decoration:none;font-weight:500">Projects</a>
 <a href="about.html" style="color:#9aa3b2;text-decoration:none;font-weight:500">About</a>
-<a href="resume.html" style="color:#f97316;text-decoration:none;font-weight:700">Resume</a>
+<a href="resume.html" style="color:#2EC4B6;text-decoration:none;font-weight:700">Resume</a>
 <a href="resume.html#contact" style="color:#9aa3b2;text-decoration:none;font-weight:500">Contact</a>
 </div>
 </nav>
@@ -51,17 +51,17 @@ a{color:#f97316}a:hover{color:#fb923c}
 <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end">
 <div style="display:flex;gap:6px">
 <sc-for list="{{ langs }}" as="lg" hint-placeholder-count="2">
-<sc-if value="{{ lg.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ lg.pick }}" class="pick" style="font-size:13px;font-weight:800;padding:8px 14px;border-radius:6px;border:1px solid #f97316;background:#f97316;color:#12161f">{{ lg.label }}</button></sc-if>
+<sc-if value="{{ lg.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ lg.pick }}" class="pick" style="font-size:13px;font-weight:800;padding:8px 14px;border-radius:6px;border:1px solid #2EC4B6;background:#2EC4B6;color:#12161f">{{ lg.label }}</button></sc-if>
 <sc-if value="{{ lg.off }}" hint-placeholder-val="{{ true }}"><button onClick="{{ lg.pick }}" class="pick" style="font-size:13px;font-weight:800;padding:8px 14px;border-radius:6px;border:1px solid #ffffff26;background:transparent;color:#eef1f6">{{ lg.label }}</button></sc-if>
 </sc-for>
 </div>
-<a href="{{ dlUrl }}" download class="cut" style="background:#f97316;color:#12161f;padding:16px 34px;font-weight:800;text-decoration:none">{{ dl }}</a>
+<a href="{{ dlUrl }}" download class="cut" style="background:#2EC4B6;color:#12161f;padding:16px 34px;font-weight:800;text-decoration:none">{{ dl }}</a>
 </div>
 </header>
 
 <section style="padding:32px 5vw;display:flex;flex-wrap:wrap;gap:14px;background:#171c27">
 <sc-for list="{{ stats }}" as="s" hint-placeholder-count="5">
-<div style="flex:1 1 160px;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:18px;text-align:center"><div style="font-size:34px;font-weight:900;color:#f97316">{{ s.n }}</div><div style="color:#aab2bf;font-size:14px;margin-top:4px">{{ s.t }}</div></div>
+<div style="flex:1 1 160px;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:18px;text-align:center"><div style="font-size:34px;font-weight:900;color:#2EC4B6">{{ s.n }}</div><div style="color:#aab2bf;font-size:14px;margin-top:4px">{{ s.t }}</div></div>
 </sc-for>
 </section>
 
@@ -74,11 +74,11 @@ a{color:#f97316}a:hover{color:#fb923c}
 <div class="rail" style="display:flex;flex-direction:column;gap:14px">
 <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="6">
 <sc-if value="{{ j.open }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:18px;position:relative">
-<div class="hex" style="flex:none;width:40px;height:44px;background:#f97316;margin-top:12px"></div>
-<div style="flex:1;min-width:0;background:#1b2130;border:1px solid #f9731666;border-radius:12px;padding:18px 20px">
+<div class="hex" style="flex:none;width:40px;height:44px;background:#2EC4B6;margin-top:12px"></div>
+<div style="flex:1;min-width:0;background:#1b2130;border:1px solid #2EC4B666;border-radius:12px;padding:18px 20px">
 <button onClick="{{ j.toggle }}" class="pick" aria-expanded="true" style="width:100%;text-align:left;background:none;border:none;color:#eef1f6;padding:0;display:flex;gap:14px;align-items:flex-start">
-<span style="flex:1;min-width:0"><span style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;color:#12161f;background:#f97316;border-radius:4px;padding:3px 8px">{{ j.d }}</span>
-<span style="display:block;font-size:19px;font-weight:800;margin-top:8px">{{ j.t }}</span><span style="display:block;color:#f97316;font-weight:700;font-size:15px;margin-top:2px">{{ j.c }}</span></span>
+<span style="flex:1;min-width:0"><span style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;color:#12161f;background:#2EC4B6;border-radius:4px;padding:3px 8px">{{ j.d }}</span>
+<span style="display:block;font-size:19px;font-weight:800;margin-top:8px">{{ j.t }}</span><span style="display:block;color:#2EC4B6;font-weight:700;font-size:15px;margin-top:2px">{{ j.c }}</span></span>
 <span style="flex:none;font-size:20px;color:#9aa3b2;padding-top:2px">−</span>
 </button>
 <ul style="margin:14px 0 0;padding-left:18px;color:#c8cdd7;font-size:15px;line-height:1.6"><sc-for list="{{ j.bullets }}" as="b" hint-placeholder-count="3"><li style="margin-bottom:6px">{{ b }}</li></sc-for></ul>
@@ -88,7 +88,7 @@ a{color:#f97316}a:hover{color:#fb923c}
 <div style="flex:1;min-width:0;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:18px 20px">
 <button onClick="{{ j.toggle }}" class="pick" aria-expanded="false" style="width:100%;text-align:left;background:none;border:none;color:#eef1f6;padding:0;display:flex;gap:14px;align-items:flex-start">
 <span style="flex:1;min-width:0"><span style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;color:#12161f;background:#9aa3b2;border-radius:4px;padding:3px 8px">{{ j.d }}</span>
-<span style="display:block;font-size:19px;font-weight:800;margin-top:8px">{{ j.t }}</span><span style="display:block;color:#f97316;font-weight:700;font-size:15px;margin-top:2px">{{ j.c }}</span></span>
+<span style="display:block;font-size:19px;font-weight:800;margin-top:8px">{{ j.t }}</span><span style="display:block;color:#2EC4B6;font-weight:700;font-size:15px;margin-top:2px">{{ j.c }}</span></span>
 <span style="flex:none;font-size:20px;color:#9aa3b2;padding-top:2px">+</span>
 </button>
 <div style="color:#aab2bf;font-size:15px;line-height:1.55;margin-top:8px">{{ j.s }}</div>
@@ -109,7 +109,7 @@ a{color:#f97316}a:hover{color:#fb923c}
 <h2 style="font-size:44px;margin:8px 0 14px;font-weight:900">Roll for initiative</h2>
 <p style="font-size:18px;color:#c8cdd7;line-height:1.6;margin:0 0 26px">Looking for a Lead Level or Quest Designer? I work from Montréal, remote across Canada and the US, and on contracts.</p>
 <div style="display:flex;flex-wrap:wrap;gap:14px">
-<a href="mailto:charles.fortin320@gmail.com" class="cut" style="background:#f97316;color:#12161f;padding:16px 34px;font-weight:800;text-decoration:none">Send a message</a>
+<a href="mailto:charles.fortin320@gmail.com" class="cut" style="background:#2EC4B6;color:#12161f;padding:16px 34px;font-weight:800;text-decoration:none">Send a message</a>
 <a href="https://www.linkedin.com/in/charles-fortin-762724114/" style="border:2px solid #ffffff38;color:#eef1f6;padding:14px 26px;font-weight:700;text-decoration:none;border-radius:6px">LinkedIn</a>
 </div>
 </div>
