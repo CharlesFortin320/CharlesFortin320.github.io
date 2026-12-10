@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume – Charles Fortin</title>
+<meta name="description" content="Resume of Charles Fortin, Lead Level and Quest Designer: experience, skills and contact.">
+<meta property="og:title" content="Resume – Charles Fortin">
+<meta property="og:description" content="Resume of Charles Fortin, Lead Level and Quest Designer: experience, skills and contact.">
+<meta property="og:image" content="https://charlesfortin320.github.io/assets/img/og.jpg">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#12161f}
+a{color:#f97316}a:hover{color:#fb923c}
+.gridbg{background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:32px 32px}
+.img-hwu{background:url(assets/img/hwu.jpg) center/cover}
+.img-storm{background:url(assets/img/storm.jpg) center/cover}
+.img-pprw{background:url(assets/img/pprw.jpg) center/cover}
+.cut{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+.hex{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.tab{cursor:pointer}
+.pick{cursor:pointer;font-family:Inter,sans-serif}
+.logo{filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s,transform .2s}.logo:hover,.pick:hover .logo{filter:none;opacity:1;transform:translateY(-2px)}
+.rail{position:relative}.rail:before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:#ffffff1a}
+.die svg{transition:transform .25s}.die:hover svg{transform:rotate(-8deg) scale(1.04)}
+</style>
+<style>html{scroll-behavior:smooth}img,video{max-width:100%}@media (max-width:640px){nav>div:last-child{gap:16px!important;font-size:14px!important}}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc">
+<div style="font-family:Inter,sans-serif;color:#eef1f6;background:#12161f;min-height:100vh">
+<nav style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid #ffffff14">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;color:#eef1f6;text-decoration:none">
+<div class="hex" style="width:34px;height:34px;background:#f97316;display:grid;place-items:center;color:#12161f;font-size:13px;font-weight:900">20</div>CHARLES FORTIN</a>
+<div style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px">
+<a href="index.html#quests" style="color:#9aa3b2;text-decoration:none;font-weight:500">Projects</a>
+<a href="about.html" style="color:#9aa3b2;text-decoration:none;font-weight:500">About</a>
+<a href="resume.html" style="color:#f97316;text-decoration:none;font-weight:700">Resume</a>
+<a href="resume.html#contact" style="color:#9aa3b2;text-decoration:none;font-weight:500">Contact</a>
+</div>
+</nav>
+
+<header class="gridbg" style="padding:72px 5vw 48px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end">
+<div style="min-width:0">
+<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ 8 YEARS IN GAMES</div>
+<h1 style="font-size:clamp(46px,5vw,68px);line-height:1;margin:12px 0 0;font-weight:900;letter-spacing:-2px">Resume</h1>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+<div style="display:flex;gap:6px">
+<sc-for list="{{ langs }}" as="lg" hint-placeholder-count="2">
+<sc-if value="{{ lg.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ lg.pick }}" class="pick" style="font-size:13px;font-weight:800;padding:8px 14px;border-radius:6px;border:1px solid #f97316;background:#f97316;color:#12161f">{{ lg.label }}</button></sc-if>
+<sc-if value="{{ lg.off }}" hint-placeholder-val="{{ true }}"><button onClick="{{ lg.pick }}" class="pick" style="font-size:13px;font-weight:800;padding:8px 14px;border-radius:6px;border:1px solid #ffffff26;background:transparent;color:#eef1f6">{{ lg.label }}</button></sc-if>
+</sc-for>
+</div>
+<a href="{{ dlUrl }}" download class="cut" style="background:#f97316;color:#12161f;padding:16px 34px;font-weight:800;text-decoration:none">{{ dl }}</a>
+</div>
+</header>
+
+<section style="padding:32px 5vw;display:flex;flex-wrap:wrap;gap:14px;background:#171c27">
+<sc-for list="{{ stats }}" as="s" hint-placeholder-count="5">
+<div style="flex:1 1 160px;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:18px;text-align:center"><div style="font-size:34px;font-weight:900;color:#f97316">{{ s.n }}</div><div style="color:#aab2bf;font-size:14px;margin-top:4px">{{ s.t }}</div></div>
+</sc-for>
+</section>
+
+<section style="padding:64px 5vw;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:2 1 600px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:22px">
+<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ EXPERIENCE</div>
+<div style="display:flex;gap:8px"><button onClick="{{ expandAll }}" class="pick" style="font-size:13px;font-weight:700;padding:7px 12px;border-radius:6px;border:1px solid #ffffff26;background:transparent;color:#eef1f6">Expand all</button><button onClick="{{ collapseAll }}" class="pick" style="font-size:13px;font-weight:700;padding:7px 12px;border-radius:6px;border:1px solid #ffffff26;background:transparent;color:#eef1f6">Collapse all</button></div>
+</div>
+<div class="rail" style="display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{ jobs }}" as="j" hint-placeholder-count="6">
+<sc-if value="{{ j.open }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:18px;position:relative">
+<div class="hex" style="flex:none;width:40px;height:44px;background:#f97316;margin-top:12px"></div>
+<div style="flex:1;min-width:0;background:#1b2130;border:1px solid #f9731666;border-radius:12px;padding:18px 20px">
+<button onClick="{{ j.toggle }}" class="pick" aria-expanded="true" style="width:100%;text-align:left;background:none;border:none;color:#eef1f6;padding:0;display:flex;gap:14px;align-items:flex-start">
+<span style="flex:1;min-width:0"><span style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;color:#12161f;background:#f97316;border-radius:4px;padding:3px 8px">{{ j.d }}</span>
+<span style="display:block;font-size:19px;font-weight:800;margin-top:8px">{{ j.t }}</span><span style="display:block;color:#f97316;font-weight:700;font-size:15px;margin-top:2px">{{ j.c }}</span></span>
+<span style="flex:none;font-size:20px;color:#9aa3b2;padding-top:2px">−</span>
+</button>
+<ul style="margin:14px 0 0;padding-left:18px;color:#c8cdd7;font-size:15px;line-height:1.6"><sc-for list="{{ j.bullets }}" as="b" hint-placeholder-count="3"><li style="margin-bottom:6px">{{ b }}</li></sc-for></ul>
+</div></div></sc-if>
+<sc-if value="{{ j.closed }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:18px;position:relative">
+<div class="hex" style="flex:none;width:40px;height:44px;background:#2b3345;margin-top:12px"></div>
+<div style="flex:1;min-width:0;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:18px 20px">
+<button onClick="{{ j.toggle }}" class="pick" aria-expanded="false" style="width:100%;text-align:left;background:none;border:none;color:#eef1f6;padding:0;display:flex;gap:14px;align-items:flex-start">
+<span style="flex:1;min-width:0"><span style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;color:#12161f;background:#9aa3b2;border-radius:4px;padding:3px 8px">{{ j.d }}</span>
+<span style="display:block;font-size:19px;font-weight:800;margin-top:8px">{{ j.t }}</span><span style="display:block;color:#f97316;font-weight:700;font-size:15px;margin-top:2px">{{ j.c }}</span></span>
+<span style="flex:none;font-size:20px;color:#9aa3b2;padding-top:2px">+</span>
+</button>
+<div style="color:#aab2bf;font-size:15px;line-height:1.55;margin-top:8px">{{ j.s }}</div>
+</div></div></sc-if>
+</sc-for>
+</div>
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ SKILLS</div>
+<sc-for list="{{ skills }}" as="k" hint-placeholder-count="3">
+<div style="background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:20px"><div style="font-weight:800;margin-bottom:10px">{{ k.h }}</div><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ k.tags }}" as="tg" hint-placeholder-count="5"><span style="background:#242b39;border-radius:4px;padding:5px 9px;font-size:13px;color:#c8cdd7">{{ tg }}</span></sc-for></div></div>
+</sc-for>
+</div>
+</section>
+
+<section id="contact" style="padding:72px 5vw;background:#1b2130;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 460px;min-width:0">
+<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ CONTACT</div>
+<h2 style="font-size:44px;margin:8px 0 14px;font-weight:900">Roll for initiative</h2>
+<p style="font-size:18px;color:#c8cdd7;line-height:1.6;margin:0 0 26px">Looking for a Lead Level or Quest Designer? I work from Montréal, remote across Canada and the US, and on contracts.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px">
+<a href="mailto:charles.fortin320@gmail.com" class="cut" style="background:#f97316;color:#12161f;padding:16px 34px;font-weight:800;text-decoration:none">Send a message</a>
+<a href="https://www.linkedin.com/in/charles-fortin-762724114/" style="border:2px solid #ffffff38;color:#eef1f6;padding:14px 26px;font-weight:700;text-decoration:none;border-radius:6px">LinkedIn</a>
+</div>
+</div>
+<div style="flex:1 1 380px;min-width:0;background:#242b39;border-radius:12px;padding:26px">
+<div style="font-size:12px;letter-spacing:2px;color:#f5c26b;font-weight:800;margin-bottom:14px">AVAILABILITY</div>
+<sc-for list="{{ finder }}" as="f" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #ffffff12;font-size:15px"><span style="color:#9aa3b2">{{ f.k }}</span><span style="font-weight:700;text-align:right">{{ f.v }}</span></div>
+</sc-for>
+</div>
+</section>
+<footer style="padding:40px 5vw;border-top:1px solid #ffffff14;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:#6b7487;font-size:14px">
+<span>Charles Fortin · Lead Level &amp; Quest Designer · Montréal</span>
+<span><a href="mailto:charles.fortin320@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/charles-fortin-762724114/">LinkedIn</a></span>
+</footer>
+</div>
+</template>
+<script type="text/x-dc" id="dc-logic">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: 'en', open: { 0: true } }; }
+  renderVals() {
+    const l = this.state.lang, o = this.state.open;
+    const bullets = [["Level design on Blight: Survival, a co-op medieval action-horror game published by Behaviour Interactive.", "Level and game design on an unannounced project."], ["Owned the level design vision: semi-linear maps blending cognitive puzzles, combat, rest beats, reveals and scripted events.", "Delivered about 50 puzzle prototypes and 3 quests of roughly 90 minutes each in pre-production.", "Led puzzle design R&D and turned the findings into methods taught to junior and intermediate designers.", "Planned the team's work (estimates, schedules, mandates, specs) and built LD pipelines and tools approved by the directors.", "Managed and coached a senior level designer, including performance review and career plan."], ["Open-world level design on a hub city: 4 combat zones, 10 traversal puzzles and 15 search-and-find puzzles, plus shops and crowd life.", "Scripted combat manager, AI behaviour, crowd life and scripted sequences.", "Coached 3 junior and 2 intermediate level designers on layout, readability and presenting their work."], ["Owned 4 dungeon-style levels of about 90 minutes each: interconnected rooms, purposeful backtracking, and a new item per level that turned stealth into empowerment.", "Designed boss fights and combat arenas, and scripted enemy behaviour.", "Prototyped 5+ weapons, 3+ enemy archetypes and 10+ metric tools; wrote pre-production docs (molecular maps, greybox, emotional curves)."], ["Hot Wheels Unlimited (4.4/5, 157K ratings): 80+ race tracks, 250+ puzzles with a rational difficulty curve, toy-based track pieces and the hint system.", "PAW Patrol Rescue World (4.3/5, 577K ratings): 20+ open-world activities, 3+ mini-games, and Adventure Bay from 2D sketch to 3D blockout."], ["Storm: gameplay, integration and difficulty curves for a motion-controlled VR arcade attraction now in 200+ locations.", "TeamBattle: R&D on a 40-player team rail-shooter theatre using the Rabbids IP with Ubisoft."]];
+    const jobsDef = [
+        { d: '2026 – now', t: 'Senior Level Designer', c: 'Behaviour Interactive', s: 'Level design on Blight: Survival and an unannounced project.' },
+        { d: '2024 – 2025', t: 'Lead Level Designer', c: 'Eidos-Montréal', s: 'LD vision, about 50 puzzle prototypes, 3 quests, pipelines and coaching.' },
+        { d: '2023 – 2024', t: 'Level Designer', c: 'Eidos-Montréal · Fable', s: 'Hub city: combat zones, puzzles, shops and crowd life.' },
+        { d: '2022 – 2023', t: 'Intermediate Level Designer', c: 'AdGlobe Montréal', s: '4 dungeon-style levels, boss fights and metric tools.' },
+        { d: '2020 – 2022', t: 'Game / Level Designer', c: 'Budge Studios', s: 'Hot Wheels Unlimited and PAW Patrol Rescue World.' },
+        { d: '2019 – 2020', t: 'Junior Game Designer', c: 'Triotech', s: 'Storm VR arcade attraction and a 40-player rail-shooter R&D.' }
+      ];
+    const langs = [['en', 'EN'], ['fr', 'FR']].map(([id, label]) => ({ label, on: l === id, off: l !== id, pick: () => this.setState({ lang: id }) }));
+    return {
+      langs,
+      dlUrl: l === 'en' ? 'assets/cv/CV_CharlesFortin_EN.pdf' : 'assets/cv/CV_CharlesFortin_FR.pdf',
+      dl: l === 'en' ? 'Download resume (PDF, EN)' : 'Télécharger le CV (PDF, FR)',
+      stats: [
+        { n: '8', t: 'years in games' }, { n: '13', t: 'months as lead' }, { n: '6', t: 'designers coached' },
+        { n: '300+', t: 'puzzles designed' }, { n: '200+', t: 'arcade sites (Storm)' }
+      ],
+      jobs: jobsDef.map((d, k) => ({ ...d, bullets: bullets[k], open: !!o[k], closed: !o[k], toggle: () => this.setState({ open: { ...o, [k]: !o[k] } }) })),
+      expandAll: () => this.setState({ open: { 0: true, 1: true, 2: true, 3: true, 4: true, 5: true } }),
+      collapseAll: () => this.setState({ open: {} }),
+      skills: [
+        { h: 'Design', tags: ['Level design', 'Quest design', 'Combat', 'Boss fights', 'Puzzles', 'Open world', 'Greybox'] },
+        { h: 'Leadership', tags: ['Coaching', 'Performance reviews', 'Scheduling', 'Pipelines'] },
+        { h: 'Tools', tags: ['Unreal Engine 5', 'Blueprints', 'Unity (C#)', 'Maya', 'Blender', 'Jira', 'Miro'] }
+      ],
+      finder: [
+        { k: 'Role', v: 'Lead Level / Quest Designer' },
+        { k: 'Base', v: 'Montréal, QC' },
+        { k: 'Work mode', v: 'Remote · Canada and US' },
+        { k: 'Contracts', v: 'Open' }
+      ]
+    };
+  }
+}
+</script>
+<script src="assets/dc.js"></script>
+<script>
+document.addEventListener('dc:render', () => {
+  document.querySelectorAll('.qcard').forEach(c => {
+    const v = c.querySelector('video');
+    if (!v) return;
+    c.addEventListener('mouseenter', () => v.play().catch(() => {}));
+    c.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; });
+  });
+});
+</script>
+</body>
+</html>
