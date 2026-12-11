@@ -40,6 +40,17 @@ PROJECTS = [
        note='The full case study, with maps and greybox footage, is coming soon.',
        sections=[]),
 
+  dict(slug='the-spaceship-factory', title='The Spaceship Factory', meta='ACTION-ADVENTURE · AA', years='', role='', studio='', platform='', engine='',
+       hero=None, hero_bg='linear-gradient(135deg,#07090f,#141a33 50%,#2b3a6b)', scene='ship-stealth', still=6.0,
+       tagline='A 90-minute action-adventure dungeon: shifting rooms, platforming and puzzles.',
+       intro='A 90-minute dungeon built from shifting rooms, platforming and puzzles, taken from a molecular map all the way to a playable greybox.',
+       stats=[],
+       bullets=['Dungeon flow planned as a molecular map before any blockout.',
+                'Shifting rooms, platforming and puzzles paced over a 90-minute run.',
+                'Taken all the way to a playable greybox.'],
+       note='The full case study, with maps and greybox footage, is coming soon.',
+       sections=[]),
+
   dict(slug='hot-wheels-unlimited', title='Hot Wheels Unlimited', meta='MOBILE · BUDGE STUDIOS', years='2020 – 2022', role='Game / Level Designer',
        studio='Budge Studios', platform='iOS · Android', engine='Unity', hero='assets/img/hwu.jpg', scene='hotwheels', still=5.6, hero_bg='linear-gradient(135deg,#0b1830,#123d6e 50%,#1f73c4)',
        tagline='Build your own race tracks, drive on them, solve puzzles and win races to unlock new cars and track pieces.',
