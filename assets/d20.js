@@ -80,6 +80,7 @@
     <div class="seg" style="flex:8"><b style="background:#a78bfa">2–9</b><span>LORE</span></div>
     <div class="seg" style="flex:10"><b style="background:#2EC4B6">10–19</b><span>SKILLS</span></div>
     <div class="seg" style="flex:1"><b style="background:#f5c26b">20</b><span>CRIT</span></div>
+    <i class="d20mark" aria-hidden="true"></i>
   </div>
 </div>`;
 
@@ -87,6 +88,15 @@
   const die = $('.d20die'), num = $('.d20num'), poly = $('.d20body-poly');
   const label = $('.d20label'), fact = $('.d20fact'), link = $('.d20link'), intro = $('.d20intro');
   let busy = false;
+  const bar = $('.d20bar'), mark = $('.d20mark'), segs = [...card.querySelectorAll('.d20bar .seg')];
+  const segOf = n => n === 1 ? 0 : n <= 9 ? 1 : n <= 19 ? 2 : 3;
+  function setMark(n, landed) {
+    bar.classList.add('active');
+    bar.classList.toggle('landed', !!landed);
+    mark.style.left = ((n - 0.5) / 20 * 100) + '%';
+    mark.style.background = landed ? TIERS[tierOf(n)].color : '#fff';
+    segs.forEach((g, i) => { const on = i === segOf(n); g.classList.toggle('on', on); g.querySelector('b').style.boxShadow = landed && on ? '0 0 16px ' + TIERS[tierOf(n)].color : ''; });
+  }
 
   function sparks() {
     const box = $('.d20sparks');
@@ -123,12 +133,13 @@
     die.classList.remove('rolling'); void die.offsetWidth; die.classList.add('rolling');
     if (!reduce) {
       let t = 0, step = 55;
-      while (t < 1000) { num.textContent = 1 + Math.floor(Math.random() * 20); await wait(step); t += step; step *= 1.12; }
+      while (t < 1000) { const fl = 1 + Math.floor(Math.random() * 20); num.textContent = fl; setMark(fl); await wait(step); t += step; step *= 1.12; }
     }
     die.classList.remove('rolling');
 
     // 2. result pops in big, then settles into the face
     num.textContent = r;
+    setMark(r, true);
     num.classList.remove('pop'); void num.getBBox(); num.classList.add('pop');
     if (tier === 'crit') { poly.setAttribute('fill', 'url(#d20g)'); card.classList.add('is-crit'); sparks(); }
     if (tier === 'fail') { poly.setAttribute('fill', 'url(#d20x)'); card.classList.add('is-fail'); }

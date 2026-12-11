@@ -32,12 +32,13 @@ a{color:#2EC4B6}a:hover{color:#5ED6CB}
 .die svg{transition:transform .25s}.die:hover svg{transform:rotate(-8deg) scale(1.04)}
 </style>
 <style>html{scroll-behavior:smooth}nav{position:sticky;top:0;z-index:50;background:#12161fe0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}[id]{scroll-margin-top:84px}img,video{max-width:100%}@media (max-width:640px){nav>div:last-child{gap:16px!important;font-size:14px!important}}</style>
-<link rel="stylesheet" href="assets/d20.css?v=1796948301">
+<link rel="stylesheet" href="assets/d20.css?v=1796948560">
 <style>
 .hero-flow{position:relative;overflow:hidden}
 .hero-flow>div{position:relative;z-index:1}
 .hero-flow>#d20-slot{z-index:3}
-.hflow{position:absolute;left:50%;top:0;width:1440px;height:464px;margin-left:-720px;pointer-events:none;z-index:0}
+.hflow{position:absolute;left:50%;top:0;width:1440px;height:464px;margin-left:-720px;pointer-events:none;z-index:0;opacity:0;animation:hfin .4s .35s forwards}
+@keyframes hfin{to{opacity:1}}
 .hflow.front{z-index:2}
 .hflow .base path,.hflow .base circle,.hflow .base rect{fill:#12161f;stroke:#2EC4B6;stroke-opacity:.26;stroke-width:1.5}
 .hflow .base .opt{stroke-dasharray:5 5;fill:none}
@@ -231,8 +232,8 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="assets/dc.js?v=1796948301"></script>
-<script src="assets/d20.js?v=1796948301"></script>
+<script src="assets/dc.js?v=1796948560"></script>
+<script src="assets/d20.js?v=1796948560"></script>
 <script>
 document.addEventListener('dc:render', () => {
   document.querySelectorAll('.qcard').forEach(c => {

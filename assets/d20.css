@@ -56,3 +56,15 @@
 .d20card.is-fail{border-color:#ef444466}
 @media (max-width:520px){.d20body{flex-direction:column;align-items:flex-start}.d20out{min-height:0}}
 @media (prefers-reduced-motion:reduce){.d20die,.d20num,.d20rays,.d20sparks i,.d20bubble{animation:none!important;transition:none!important}.d20card.is-fail .d20bubble{transform:rotate(-12deg);opacity:1}}
+
+/* odds bar follows the roll */
+.d20bar{position:relative}
+.d20bar .seg{transition:opacity .15s}
+.d20bar.active .seg{opacity:.35}
+.d20bar.active .seg.on{opacity:1}
+.d20bar.landed .seg.on b{animation:d20seg .5s ease-out}
+.d20bar.landed .seg.on span{color:#eef1f6}
+@keyframes d20seg{0%{transform:scaleY(1.9)}100%{transform:scaleY(1)}}
+.d20mark{position:absolute;top:-9px;width:3px;height:34px;margin-left:-1.5px;border-radius:2px;background:#fff;opacity:0;transition:left .09s linear,background .2s,opacity .2s;box-shadow:0 0 8px #ffffffaa;pointer-events:none}
+.d20bar.active .d20mark{opacity:1}
+.d20bar.landed .d20mark{transition:left .3s cubic-bezier(.3,1.6,.5,1),background .2s}
