@@ -297,7 +297,110 @@ def paw_notes():
     return s
 
 
-SCENES = {'blight': blight, 'fable-pushpull': fable_pushpull, 'hotwheels': hotwheels, 'paw-notes': paw_notes}
+# ---------------- Spaceship Factory: modules roll in, snap into a blueprint, the ship launches (10 s) ----------------
+def ship_factory():
+    T = 10.0
+    U, ox, oy = 64, 64, 32
+    AMB = '#FFB547'
+    import random
+    rnd = random.Random(11)
+    s = DEFS
+    # back layer: a few stars twinkling on grid intersections
+    for k in range(26):
+        x, y = 32 * rnd.randint(1, 44), 32 * rnd.randint(1, 13)
+        t0 = rnd.random() * T
+        s += f'<circle cx="{x}" cy="{y}" r="{rnd.choice([1.2, 1.6, 2.2])}" fill="#ffffff">{a("opacity", [(0, .25), (t0, .25), (min(t0 + .4, T), .9), (min(t0 + 1.0, T), .25)], T)}</circle>'
+    s += '@@OVER@@'
+    cell = lambda c, r: (ox + c * U, oy + r * U)
+    # conveyor along the top row, dashes scrolling right
+    cy = oy + U - 4
+    s += f'<line x1="-4000" y1="{cy}" x2="{ox + 18 * U}" y2="{cy}" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/>'
+    s += f'<line x1="-4000" y1="{cy + 6}" x2="{ox + 18 * U}" y2="{cy + 6}" stroke="#ffffff" stroke-opacity=".3" stroke-width="3" stroke-dasharray="6 26">{a("stroke-dashoffset", [(0, 0), (T, -320)], T)}</line>'
+    # blueprint of the ship: dashed slots, pointing right
+    slots = [(14, 2, 'body'), (15, 1, 'wing'), (15, 3, 'wing'), (15, 2, 'body'), (16, 2, 'body'), (17, 2, 'nose')]
+    for c, r, kind in slots:
+        x, y = cell(c, r)
+        s += f'<rect x="{x + 4}" y="{y + 4}" width="{U - 8}" height="{U - 8}" rx="3" fill="none" stroke="#9FD8FF" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 5"/>'
+    def shape(kind, x, y):
+        if kind == 'nose':
+            return f'<path d="M{x + 4},{y + 4} L{x + U - 6},{y + U / 2} L{x + 4},{y + U - 4} Z" fill="{AMB}" fill-opacity=".35" stroke="{AMB}" stroke-width="1.5" stroke-linejoin="round"/>'
+        if kind == 'wing':
+            return (f'<rect x="{x + 4}" y="{y + 4}" width="{U - 8}" height="{U - 8}" rx="3" fill="{AMB}" fill-opacity=".22" stroke="{AMB}" stroke-width="1.5"/>'
+                    f'<line x1="{x + 12}" y1="{y + U - 12}" x2="{x + U - 12}" y2="{y + 12}" stroke="{AMB}" stroke-opacity=".6" stroke-width="1.5"/>')
+        return (f'<rect x="{x + 4}" y="{y + 4}" width="{U - 8}" height="{U - 8}" rx="3" fill="{AMB}" fill-opacity=".35" stroke="{AMB}" stroke-width="1.5"/>'
+                f'<circle cx="{x + U / 2}" cy="{y + U / 2}" r="7" fill="none" stroke="#FFF6DC" stroke-opacity=".7" stroke-width="1.5"/>')
+    # modules: ride the conveyor from off-board, stop above their column, drop into the slot
+    t_launch, t_gone = 6.8, 8.0
+    mods = ''
+    for k, (c, r, kind) in enumerate(slots):
+        t0 = .3 + k * .8
+        x1, y1 = cell(c, r)
+        xs = [(0, -U), (t0, -U), (t0 + .9, x1), (T, x1)]
+        ys = [(0, oy), (t0 + .9, oy), (t0 + 1.25, y1), (T, y1)]
+        mods += (f'<g>{a("opacity", [(0, 0), (t0, 0), (t0 + .1, 1), (8.9, 1), (9.4, 0)], T)}'
+                 f'<g><animateTransform attributeName="transform" type="translate" dur="{T}s" repeatCount="indefinite" calcMode="spline" '
+                 f'keyTimes="0;{t0 / T:.4f};{(t0 + .9) / T:.4f};{(t0 + 1.25) / T:.4f};1" values="{-U - x1} {oy - y1};{-U - x1} {oy - y1};0 {oy - y1};0 0;0 0" keySplines="0 0 1 1;.4 0 .6 1;.5 0 .9 .6;0 0 1 1"/>'
+                 f'{shape(kind, x1, y1)}</g>'
+                 f'<rect x="{x1 + 1}" y="{y1 + 1}" width="{U - 2}" height="{U - 2}" rx="4" fill="url(#gGold)" stroke="#FFF6DC" stroke-width="2">{a("opacity", [(0, 0), (t0 + 1.2, 0), (t0 + 1.27, .8), (t0 + 1.9, 0)], T)}</rect></g>')
+    # thruster at the tail, then the whole ship leaves to the right
+    tx, ty = cell(14, 2)
+    flame = (f'<path d="M{tx + 4},{ty + 18} L{tx - 40},{ty + U / 2} L{tx + 4},{ty + U - 18} Z" fill="url(#gWarm)">'
+             f'{a("opacity", [(0, 0), (5.9, 0), (6.2, .9), (8.0, .9), (8.2, 0)], T)}'
+             f'<animateTransform attributeName="transform" type="scale" additive="sum" dur=".25s" repeatCount="indefinite" values="1 1;1 1.15;1 1"/></path>')
+    trail = (f'<rect x="{tx - 300}" y="{ty + U / 2 - 2}" width="300" height="4" rx="2" fill="#FFF6DC">{a("opacity", [(0, 0), (t_launch, 0), (t_launch + .3, .5), (t_gone, 0)], T)}</rect>')
+    s += (f'<g><animateTransform attributeName="transform" type="translate" dur="{T}s" repeatCount="indefinite" calcMode="spline" '
+          f'keyTimes="0;{t_launch / T:.4f};{t_gone / T:.4f};{(t_gone + .01) / T:.4f};1" values="0 0;0 0;760 -40;0 0;0 0" keySplines="0 0 1 1;.6 0 .9 .5;0 0 1 1;0 0 1 1"/>'
+          f'{trail}{flame}{mods}</g>')
+    return s
+
+
+# ---------------- D&D campaign: a token explores a fogged dungeon, the boss room ends on a natural 20 (11 s) ----------------
+def dnd_dungeon():
+    T = 11.0
+    INK, WALL = '#0c0806', '#E9CFA0'
+    s = DEFS
+    # rooms (x, y, w, h) on the 32 px grid, and the corridors that join them
+    rooms = [(352, 64, 160, 128), (608, 32, 192, 192), (896, 64, 192, 160), (928, 288, 224, 128), (1216, 160, 192, 224)]
+    halls = [(512, 112, 96, 32), (800, 112, 96, 32), (960, 224, 32, 64), (1152, 320, 64, 32)]
+    s += '@@OVER@@'
+    for x, y, w, h in halls:
+        s += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#3a2a1c" fill-opacity=".55"/>'
+    for x, y, w, h in rooms:
+        s += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="#3a2a1c" fill-opacity=".55" stroke="{WALL}" stroke-opacity=".75" stroke-width="3"/>'
+    # props, revealed with their room
+    s += f'<rect x="{640}" y="{64}" width="32" height="32" rx="3" fill="none" stroke="{WALL}" stroke-opacity=".5"/><rect x="{736}" y="{160}" width="32" height="32" rx="3" fill="none" stroke="{WALL}" stroke-opacity=".5"/>'
+    s += f'<circle cx="1008" cy="128" r="14" fill="none" stroke="{WALL}" stroke-opacity=".5" stroke-dasharray="3 4"/>'
+    s += f'<text x="1312" y="282" font-size="34" text-anchor="middle" fill="#D9483B" fill-opacity=".85">☠</text>'
+    # token route through room centres and corridors, one stop per room
+    route = [(0, 432, 128), (.4, 432, 128), (1.4, 704, 128), (2.1, 704, 128), (3.0, 992, 128), (3.6, 992, 128), (4.1, 992, 256), (4.6, 1040, 352), (5.2, 1040, 352),
+             (5.8, 1184, 336), (6.3, 1280, 320), (T, 1280, 320)]
+    enter = [.4, 1.4, 3.0, 4.6, 6.3]
+    # fog: each room (and the corridor leading to it) is dark until the token walks in
+    lift = lambda t: a('opacity', [(0, .92), (max(t - .25, 0), .92), (t + .35, 0), (9.9, 0), (10.6, .92)], T)
+    for (x, y, w, h), t in zip(rooms, enter):
+        s += f'<rect x="{x - 4}" y="{y - 4}" width="{w + 8}" height="{h + 8}" rx="4" fill="{INK}">{lift(t)}</rect>'
+    for (x, y, w, h), t in zip(halls, [1.0, 2.6, 3.8, 5.8]):
+        s += f'<rect x="{x}" y="{y + 4 if h == 32 else y}" width="{w}" height="{h - 8 if h == 32 else h}" fill="{INK}">{lift(t)}</rect>'
+    # torch light + token
+    vis = a('opacity', [(0, 0), (.3, 1), (9.9, 1), (10.5, 0)], T)
+    s += f'<g>{vis}<circle r="70" fill="url(#gWarm)" opacity=".35">{move(route, T)}</circle><circle r="13" fill="{TEAL}" stroke="#0b0f14" stroke-opacity=".6" stroke-width="1.5">{move(route, T)}</circle></g>'
+    # the roll: a d20 pops over the boss room and lands on a natural 20
+    t_roll, t_crit = 6.8, 7.6
+    hx, hy, R = 1312, 236, 34
+    hexp = ' '.join(f'{hx + R * math.cos(math.radians(90 + 60 * k)):.1f},{hy + R * math.sin(math.radians(90 + 60 * k)):.1f}' for k in range(6))
+    s += (f'<g>{a("opacity", [(0, 0), (t_roll, 0), (t_roll + .2, 1), (9.9, 1), (10.4, 0)], T)}'
+          f'<animateTransform attributeName="transform" type="rotate" dur="{T}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;{t_roll / T:.4f};{t_crit / T:.4f};1" '
+          f'values="-540 {hx} {hy};-540 {hx} {hy};0 {hx} {hy};0 {hx} {hy}" keySplines="0 0 1 1;.2 .7 .3 1;0 0 1 1"/>'
+          f'<polygon points="{hexp}" fill="#141012" fill-opacity=".85" stroke="{GOLD}" stroke-width="2.5"/>'
+          f'<text x="{hx}" y="{hy + 8}" font-size="22" font-weight="900" font-family="Inter,Arial" text-anchor="middle" fill="{GOLD}">20</text></g>')
+    s += f'<circle cx="{hx}" cy="{hy}" fill="none" stroke="{GOLD}" stroke-width="2.5">{a("r", [(0, 30), (t_crit, 30), (t_crit + .8, 90)], T)}{a("opacity", [(0, 0), (t_crit - .01, 0), (t_crit, 1), (t_crit + .8, 0)], T)}</circle>'
+    for k in range(8):
+        ang = k / 8 * math.tau
+        s += f'<text font-size="14" fill="{GOLD}" text-anchor="middle">✦{a("x", [(0, hx), (t_crit, hx), (t_crit + .7, hx + 60 * math.cos(ang))], T)}{a("y", [(0, hy + 5), (t_crit, hy + 5), (t_crit + .7, hy + 5 + 60 * math.sin(ang))], T)}{a("opacity", [(0, 0), (t_crit - .01, 0), (t_crit + .05, 1), (t_crit + .7, 0)], T)}</text>'
+    return s
+
+
+SCENES = {'blight': blight, 'fable-pushpull': fable_pushpull, 'hotwheels': hotwheels, 'paw-notes': paw_notes, 'ship-factory': ship_factory, 'dnd-dungeon': dnd_dungeon}
 
 
 def header_scene(name):
