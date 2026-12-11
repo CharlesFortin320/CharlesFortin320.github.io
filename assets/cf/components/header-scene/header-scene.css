@@ -1,0 +1,60 @@
+/* ==========================================================================
+   CF.HeaderScene: animated project header.
+   Layers, bottom to top (all inside the header's own stacking context):
+     1. gradient      header background (per project)
+     2. grid          32 px grid, centred
+     3. scene--back   SVG art under the shade
+     4. shade         keeps the title readable
+     5. scene--over   SVG art beside / under the title, softened on the left
+     6. content       back link, eyebrow, title, tagline
+   The SVG is never scaled. It is 1440 x 460 and sits at x = --cf-hs-x; the
+   grid starts at the same x, so a grid line always falls on the SVG's
+   x = 0, 32, 64 ... At 1440 px and wider --cf-hs-x is 0 and the scene keeps
+   the approved composition next to the title. Narrower, header-scene.js
+   slides it left (snapped to the grid) so its centre stays on screen.
+   ========================================================================== */
+.cf-hs {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+}
+.cf-hs__grid,
+.cf-hs__shade {
+  position: absolute;
+  inset: 0;
+  z-index: var(--cf-z-back);
+  pointer-events: none;
+}
+.cf-hs__grid {
+  background-image: linear-gradient(var(--cf-grid-strong) 1px, transparent 1px), linear-gradient(90deg, var(--cf-grid-strong) 1px, transparent 1px);
+  background-size: var(--cf-grid-size) var(--cf-grid-size);
+  background-position: var(--cf-hs-x, 0px) 0;
+}
+.cf-hs__scene {
+  position: absolute;
+  top: 0;
+  left: var(--cf-hs-x, 0px);
+  width: 1440px;
+  height: 460px;
+  z-index: var(--cf-z-back);
+  pointer-events: none;
+}
+.cf-hs__shade {
+  background:
+    linear-gradient(90deg, rgb(18 22 31 / .8) 0, rgb(18 22 31 / .4) 45%, transparent 70%),
+    linear-gradient(0deg, var(--cf-bg) 0, transparent 40%);
+}
+.cf-hs__scene--over {
+  -webkit-mask-image: linear-gradient(90deg, #0008 0, #0008 48%, #000 70%);
+  mask-image: linear-gradient(90deg, #0008 0, #0008 48%, #000 70%);
+}
+.cf-hs__content {
+  position: relative;
+  z-index: var(--cf-z-content);
+}
+@media (max-width: 900px) {
+  .cf-hs__scene { opacity: .35; }
+}

@@ -2,9 +2,13 @@
 # media item: (kind, src, title, desc)  kind: v=video, i=image, w=image on white, y=youtube id
 E = H.escape
 
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location('cf_scenes', HERE + 'components/header-scene/scenes.py')
+SCENES = _ilu.module_from_spec(_spec); _spec.loader.exec_module(SCENES)
+
 PROJECTS = [
   dict(slug='blight-survival', title='Blight: Survival', meta='AAA · BEHAVIOUR INTERACTIVE', years='2026 – now', role='Senior Level Designer',
-       studio='Behaviour Interactive', platform='PC', engine='Unreal Engine 5', hero=None, hero_bg='linear-gradient(135deg,#141012,#3a1c19 45%,#8f3424)',
+       studio='Behaviour Interactive', platform='PC', engine='Unreal Engine 5', hero=None, hero_bg='linear-gradient(135deg,#141012,#3a1c19 45%,#8f3424)', scene='blight', still=2.5,
        tagline='A co-op medieval action-horror game: knights, a plague and a lot of very angry dead.',
        intro='At Behaviour Interactive I work as a Senior Level Designer on Blight: Survival, developed by Haenir Studio and published by Behaviour. My focus is co-op level flow and horror pacing.',
        stats=[('#5', 'most wishlisted game on Steam'), ('1.5M+', 'Steam wishlists')],
@@ -18,7 +22,7 @@ PROJECTS = [
        ]),
 
   dict(slug='fable', title='Fable', meta='AAA · EIDOS-MONTRÉAL × PLAYGROUND GAMES', years='2023 – 2024', role='Level Designer',
-       studio='Eidos-Montréal', platform='Console · PC', engine='Proprietary engine', hero=None,
+       studio='Eidos-Montréal', platform='Console · PC', engine='Proprietary engine', hero=None, scene='fable-pushpull', still=4.7,
        tagline='Open-world level design for the hub city of a flagship AAA RPG.',
        intro='At Eidos-Montréal I worked on Fable in co-development with Playground Games. My area was a hub city: the streets, the fights and the small puzzles that make a city feel alive between quests.',
        stats=[('#4', 'most wishlisted game on Steam'), ('4', 'combat zones'), ('10', 'traversal puzzles'), ('15', 'search-and-find puzzles'), ('5', 'designers coached')],
@@ -161,6 +165,17 @@ def project_page(i, p):
     bullets = ''.join(f'<li style="margin-bottom:10px">{E(b)}</li>' for b in p['bullets'])
     note = (f'<div style="margin-top:28px;background:#242b39;border-left:3px solid #f97316;padding:16px 18px;border-radius:6px;font-size:16px;color:#eef1f6">{E(p["note"])}</div>' if p['note'] else '')
     sections = ''.join(section_html(k, s) for k, s in enumerate(p['sections']))
+    if p.get('scene'):   # CF.HeaderScene: gradient > grid > back art > shade > over art > text
+        back, over = SCENES.header_scene(p['scene'])
+        header_open = (f'<header class="cf-hs" data-still="{p.get("still", 0)}" style="{hero_bg}">\n<div class="cf-hs__grid"></div>\n{back}\n'
+                       f'<div class="cf-hs__shade"></div>\n{over}\n<div class="cf-hs__content" style="padding:0 5vw 64px;width:100%;box-sizing:border-box">')
+        scene_css = cf_css(['core/tokens.css', 'components/header-scene/header-scene.css'])
+        scene_js = cf_js(['components/header-scene/header-scene.js'])
+    else:
+        header_open = (f'<header style="position:relative;min-height:460px;display:flex;align-items:flex-end;{hero_bg}">\n'
+                       '<div style="position:absolute;inset:0;background:linear-gradient(180deg,#12161f22 0%,#12161fcc 60%,#12161f 100%)"></div>\n'
+                       '<div style="position:relative;padding:0 5vw 44px;width:100%;box-sizing:border-box">')
+        scene_css = scene_js = ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -173,7 +188,7 @@ def project_page(i, p):
 <meta property="og:image" content="https://charlesfortin320.github.io/{p['hero'] or 'assets/img/og.jpg'}">
 <link rel="icon" href="assets/favicon.svg">
 {HELMET}
-<style>html{{scroll-behavior:smooth}}nav{{position:sticky;top:0;z-index:50;background:#12161fe0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}[id]{{scroll-margin-top:84px}}details summary::marker{{color:#f97316}}@media (max-width:640px){{nav>div:last-child{{gap:16px!important;font-size:14px!important}}.mgrid{{grid-template-columns:1fr!important}}}}</style>
+{scene_css}<style>html{{scroll-behavior:smooth}}nav{{position:sticky;top:0;z-index:50;background:#12161fe0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}[id]{{scroll-margin-top:84px}}details summary::marker{{color:#f97316}}@media (max-width:640px){{nav>div:last-child{{gap:16px!important;font-size:14px!important}}.mgrid{{grid-template-columns:1fr!important}}}}</style>
 </head>
 <body>
 <div style="font-family:Inter,sans-serif;color:#eef1f6;background:#12161f;min-height:100vh">
@@ -182,9 +197,7 @@ def project_page(i, p):
 <div style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px">
 {nav('Projects')}</div>
 </nav>
-<header style="position:relative;min-height:460px;display:flex;align-items:flex-end;{hero_bg}">
-<div style="position:absolute;inset:0;background:linear-gradient(180deg,#12161f22 0%,#12161fcc 60%,#12161f 100%)"></div>
-<div style="position:relative;padding:0 5vw 44px;width:100%;box-sizing:border-box">
+{header_open}
 <a href="index.html#quests" style="font-size:14px;text-decoration:none;font-weight:700">← All projects</a>
 <div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700;margin-top:20px">◆ {E(p['meta'])}</div>
 <h1 style="font-size:clamp(46px,6vw,76px);line-height:1;margin:12px 0 14px;font-weight:900;letter-spacing:-2px">{E(p['title'])}</h1>
@@ -215,7 +228,7 @@ def project_page(i, p):
 <span><a href="mailto:charles.fortin320@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/charles-fortin-762724114/">LinkedIn</a></span>
 </footer>
 </div>
-</body>
+{scene_js}</body>
 </html>
 '''
 

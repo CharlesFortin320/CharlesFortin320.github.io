@@ -10,6 +10,9 @@ src/
   components/   one folder per reusable component: its .js and .css, nothing page specific
     flowmap/    CF.FlowMap: animated level-flow map (hero carousel, later case-study maps)
     d20/        d20 widget (roll for a fact) + d20-3d.js (3D die renderer, prototype)
+    header-scene/  CF.HeaderScene: animated project headers. scenes.py builds the SVG at build time
+                (one function per game, set with scene='…' in pages/projects.py); the SVG is never
+                scaled and shares its x origin with the grid, so the art stays on the 32 px grid
   data/         content the components read: hero-paths.json, d20-facts.js
   pages/        page wiring (home.js) and page generators (projects.py)
   mockups/      page layouts exported from the design canvas
