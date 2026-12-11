@@ -10,11 +10,10 @@ PROJECTS = [
   dict(slug='blight-survival', title='Blight: Survival', meta='AAA · BEHAVIOUR INTERACTIVE', years='2026 – now', role='Senior Level Designer',
        studio='Behaviour Interactive', platform='PC', engine='Unreal Engine 5', hero=None, hero_bg='linear-gradient(135deg,#141012,#3a1c19 45%,#8f3424)', scene='blight', still=2.5,
        tagline='A co-op medieval action-horror game: knights, a plague and a lot of very angry dead.',
-       intro='At Behaviour Interactive I work as a Senior Level Designer on Blight: Survival, developed by Haenir Studio and published by Behaviour. My focus is co-op level flow and horror pacing.',
+       intro='More info coming soon.',
        stats=[('#5', 'most wishlisted game on Steam'), ('1.5M+', 'Steam wishlists')],
-       bullets=['Level design on a co-op medieval action-horror game.',
-                'Co-op level flow and horror pacing, on a team with a very large community waiting for the game.'],
-       note='Blight: Survival is still in development. The detailed breakdown of my work will go live once the game is out.',
+       bullets=[],
+       note='',
        sections=[
          dict(label='TRAILER', title='Official trailer',
               text='The latest trailer, released when the game passed 1.5 million wishlists on Steam.',
@@ -24,12 +23,10 @@ PROJECTS = [
   dict(slug='fable', title='Fable', meta='AAA · EIDOS-MONTRÉAL × PLAYGROUND GAMES', years='2023 – 2024', role='Level Designer',
        studio='Eidos-Montréal', platform='Console · PC', engine='Proprietary engine', hero=None, scene='fable-pushpull', still=4.7,
        tagline='Open-world level design for the hub city of a flagship AAA RPG.',
-       intro='At Eidos-Montréal I worked on Fable in co-development with Playground Games. My area was a hub city: the streets, the fights and the small puzzles that make a city feel alive between quests.',
+       intro='More info coming soon.',
        stats=[('#4', 'most wishlisted game on Steam'), ('4', 'combat zones'), ('10', 'traversal puzzles'), ('15', 'search-and-find puzzles'), ('5', 'designers coached')],
-       bullets=['Open-world level design on a hub city: 4 combat zones, 10 traversal puzzles and 15 search-and-find puzzles, plus shops and crowd life.',
-                'Scripted the combat manager, AI behaviour, crowd life and scripted sequences.',
-                'Coached 3 junior and 2 intermediate level designers on layout, readability and presenting their work.'],
-       note='Fable launches in 2027. Out of respect for the NDA, the detailed breakdown with maps and footage will go live after launch.',
+       bullets=[],
+       note='',
        sections=[]),
 
   dict(slug='the-spaceship-factory', title='The Spaceship Factory', meta='ACTION-ADVENTURE · AA', years='', role='', studio='', platform='', engine='',
@@ -184,6 +181,7 @@ def project_page(i, p):
     stats = ''.join(f'<div style="flex:1 1 180px;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:12px;padding:18px 20px"><div style="font-size:32px;font-weight:900;color:var(--cf-accent)">{E(n)}</div><div style="color:var(--cf-text-3);font-size:14px;margin-top:4px">{E(t)}</div></div>' for n, t in p['stats'])
     facts = ''.join(f'<div style="flex:1 1 160px"><div style="font-size:12px;letter-spacing:2px;color:var(--cf-muted);font-weight:700">{k}</div><div style="font-size:17px;font-weight:800;margin-top:6px">{E(v)}</div></div>' for k, v in (('ROLE', p['role']), ('STUDIO', p['studio']), ('YEARS', p['years']), ('PLATFORM', p['platform']), ('TOOLS', p['engine'])) if v)
     bullets = ''.join(f'<li style="margin-bottom:10px">{E(b)}</li>' for b in p['bullets'])
+    bullets = f'<ul style="margin:0;padding-left:20px;font-size:17px;line-height:1.6;color:var(--cf-text)">{bullets}</ul>' if bullets else ''
     note = (f'<div style="margin-top:28px;background:var(--cf-surface-3);border-left:3px solid var(--cf-accent);padding:16px 18px;border-radius:6px;font-size:16px;color:var(--cf-text)">{E(p["note"])}</div>' if p['note'] else '')
     sections = ''.join(section_html(k, s) for k, s in enumerate(p['sections']))
     # facts and results are optional: a project under NDA shows only what is public
@@ -235,7 +233,7 @@ def project_page(i, p):
 <div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ OVERVIEW</div>
 <h2 style="font-size:40px;margin:6px 0 18px;font-weight:900">My role</h2>
 <p style="font-size:18px;line-height:1.65;color:var(--cf-text-2);margin:0 0 20px">{E(p['intro'])}</p>
-<ul style="margin:0;padding-left:20px;font-size:17px;line-height:1.6;color:var(--cf-text)">{bullets}</ul>
+{bullets}
 {note}
 </div>
 {results}</section>
