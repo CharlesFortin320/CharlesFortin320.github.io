@@ -49,6 +49,7 @@ PROJECTS = [
                 'Designed toy-based track pieces, each built around one mechanic.',
                 'Designed the hint system that helps kids get unstuck.'],
        note='',
+       trailer=('y', 'jPHa4kOQIvQ', 'Hot Wheels Unlimited trailer'),
        sections=[
          dict(label='GAME DESIGN', title='The hint button',
               text='Puzzles are incomplete race tracks, and some have more than one solution. Instead of showing a fixed answer, the hint button looks at what the player has already built and points to the best solution from there. It recharges over time, so it helps without replacing the puzzle.',
@@ -89,6 +90,7 @@ PROJECTS = [
        bullets=['Designed open-world activities and mini-games for preschool players.',
                 'Sketched Adventure Bay zones in 2D, then blocked them out in 3D in Maya.'],
        note='',
+       trailer=('y', 'uURDqigP6u8', 'PAW Patrol Rescue World trailer'),
        sections=[
          dict(label='GAME DESIGN', title='Open-world activities',
               text='Small, readable activities built for four-year-olds.',
