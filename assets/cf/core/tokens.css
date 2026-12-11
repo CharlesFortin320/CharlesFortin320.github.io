@@ -69,6 +69,7 @@
 
   /* motion */
   --cf-ease-out: cubic-bezier(.2, .8, .2, 1);
+  --cf-reveal: .6s;   /* fade-in of animated art once it is ready (no flash on load) */
 }
 
 .cf-grid {

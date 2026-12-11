@@ -14,11 +14,10 @@ PROJECTS = [
        stats=[('#5', 'most wishlisted game on Steam'), ('1.5M+', 'Steam wishlists')],
        bullets=[],
        note='',
-       sections=[
-         dict(label='TRAILER', title='Official trailer',
-              text='The latest trailer, released when the game passed 1.5 million wishlists on Steam.',
-              media=[('y', 'MFwlyEzBR5s', 'Blight: Survival', 'Future Games Show 2026.')]),
-       ]),
+       # prototype layout (Blight only, for approval): the trailer comes first, centred,
+       # with no heading or caption; My role follows without the Overview label
+       trailer=('y', 'MFwlyEzBR5s', 'Blight: Survival trailer'),
+       sections=[]),
 
   dict(slug='fable', title='Fable', meta='AAA · EIDOS-MONTRÉAL × PLAYGROUND GAMES', years='2023 – 2024', role='Level Designer',
        studio='Eidos-Montréal', platform='Console · PC', engine='Proprietary engine', hero=None, scene='fable-pushpull', still=4.7,
@@ -154,6 +153,18 @@ def media_html(m):
     return f'<figure style="margin:0;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:12px;overflow:hidden">{el}<figcaption style="padding:14px 16px"><div style="font-weight:800;font-size:16px">{E(title)}</div>{d}</figcaption></figure>'
 
 
+def trailer_html(t):
+    """Featured trailer: centred under the facts bar, no heading, no caption, no grid."""
+    kind, src, title = t
+    if kind == 'y':
+        el = f'<iframe src="https://www.youtube-nocookie.com/embed/{src}" title="{E(title)}" loading="lazy" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;display:block"></iframe>'
+    else:
+        el = f'<video src="{src}" controls playsinline preload="metadata" style="width:100%;display:block;aspect-ratio:16/9;background:var(--cf-black)"></video>'
+    return (f'<section class="cf-trailer" style="padding:64px 5vw 0;background:var(--cf-bg)">'
+            f'<div style="max-width:1120px;margin:0 auto;border:1px solid var(--cf-border);border-radius:12px;overflow:hidden;background:var(--cf-black)">{el}</div>'
+            f'</section>\n')
+
+
 def section_html(k, sec):
     bg = var('surface-alt') if k % 2 == 0 else var('bg')
     media = sec['media']
@@ -189,6 +200,8 @@ def project_page(i, p):
     results = (f'<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px">\n'
                f'<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ RESULTS</div>\n'
                f'<div style="display:flex;flex-wrap:wrap;gap:14px">{stats}</div>\n</div>\n' if stats else '')
+    trailer = trailer_html(p['trailer']) if p.get('trailer') else ''
+    overview = '' if trailer else '<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ OVERVIEW</div>\n'
     if p.get('scene'):   # CF.HeaderScene: gradient > grid > back art > shade > over art > text
         back, over = SCENES.header_scene(p['scene'])
         header_open = (f'<header class="cf-hs" data-still="{p.get("still", 0)}" style="{hero_bg}">\n<div class="cf-hs__grid"></div>\n{back}\n'
@@ -228,10 +241,9 @@ def project_page(i, p):
 <p style="font-size:20px;color:var(--cf-text-2);max-width:760px;line-height:1.5;margin:0">{E(p['tagline'])}</p>
 </div>
 </header>
-{facts_bar}<section style="padding:64px 5vw;display:flex;flex-wrap:wrap;gap:48px">
+{facts_bar}{trailer}<section style="padding:64px 5vw;display:flex;flex-wrap:wrap;gap:48px">
 <div style="flex:1.4 1 520px;min-width:0">
-<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ OVERVIEW</div>
-<h2 style="font-size:40px;margin:6px 0 18px;font-weight:900">My role</h2>
+{overview}<h2 style="font-size:40px;margin:6px 0 18px;font-weight:900">My role</h2>
 <p style="font-size:18px;line-height:1.65;color:var(--cf-text-2);margin:0 0 20px">{E(p['intro'])}</p>
 {bullets}
 {note}

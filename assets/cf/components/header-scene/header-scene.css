@@ -7,6 +7,9 @@
      4. shade         keeps the title readable
      5. scene--over   SVG art beside / under the title, softened on the left
      6. content       back link, eyebrow, title, tagline
+   The scene layers start hidden: header-scene.js places them, restarts their
+   timeline at 0 and only then adds .is-ready, which fades them in. So the
+   art never shows half-built frames or a jump while the page loads.
    The SVG is never scaled. It is 1440 x 460 and sits at x = --cf-hs-x; the
    grid starts at the same x, so a grid line always falls on the SVG's
    x = 0, 32, 64 ... At 1440 px and wider --cf-hs-x is 0 and the scene keeps
@@ -42,7 +45,10 @@
   z-index: var(--cf-z-back);
   pointer-events: none;
   overflow: visible;   /* art may run past the 1440 board (e.g. endless staff lines) */
+  opacity: 0;          /* hidden until header-scene.js has placed it and restarted its timeline */
+  transition: opacity var(--cf-reveal) var(--cf-ease-out);
 }
+.cf-hs.is-ready .cf-hs__scene { opacity: 1; }
 .cf-hs__shade {
   background:
     linear-gradient(90deg, color-mix(in srgb, var(--cf-bg) 80%, transparent) 0, color-mix(in srgb, var(--cf-bg) 40%, transparent) 45%, transparent 70%),
@@ -57,5 +63,8 @@
   z-index: var(--cf-z-content);
 }
 @media (max-width: 900px) {
-  .cf-hs__scene { opacity: .35; }
+  .cf-hs.is-ready .cf-hs__scene { opacity: .35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-hs__scene { transition: none; }
 }
