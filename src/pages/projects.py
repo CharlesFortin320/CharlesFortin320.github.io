@@ -32,6 +32,17 @@ PROJECTS = [
        note='Fable launches in 2027. Out of respect for the NDA, the detailed breakdown with maps and footage will go live after launch.',
        sections=[]),
 
+  dict(slug='the-spaceship-factory', title='The Spaceship Factory', meta='ACTION-ADVENTURE · AA', years='', role='', studio='', platform='', engine='',
+       hero=None, hero_bg='linear-gradient(135deg,#07090f,#141a33 50%,#2b3a6b)', scene='ship-stealth', still=6.0,
+       tagline='A 90-minute action-adventure dungeon: shifting rooms, platforming and puzzles.',
+       intro='A 90-minute dungeon built from shifting rooms, platforming and puzzles, taken from a molecular map all the way to a playable greybox.',
+       stats=[],
+       bullets=['Dungeon flow planned as a molecular map before any blockout.',
+                'Shifting rooms, platforming and puzzles paced over a 90-minute run.',
+                'Taken all the way to a playable greybox.'],
+       note='The full case study, with maps and greybox footage, is coming soon.',
+       sections=[]),
+
   dict(slug='hot-wheels-unlimited', title='Hot Wheels Unlimited', meta='MOBILE · BUDGE STUDIOS', years='2020 – 2022', role='Game / Level Designer',
        studio='Budge Studios', platform='iOS · Android', engine='Unity', hero='assets/img/hwu.jpg', scene='hotwheels', still=5.6, hero_bg='linear-gradient(135deg,#0b1830,#123d6e 50%,#1f73c4)',
        tagline='Build your own race tracks, drive on them, solve puzzles and win races to unlock new cars and track pieces.',
@@ -117,7 +128,17 @@ PROJECTS = [
               text='Sphere patterns follow the track and get harder along the ride.',
               media=[('i', 'assets/p/storm/Vignette01.jpg', 'Easy pattern', ''),
                      ('i', 'assets/p/storm/Vignette02.jpg', 'Harder pattern', '')]),
-       ])
+       ]),
+
+  dict(slug='dnd-campaign', title='My D&D campaign', meta='TABLETOP · PERSONAL', years='Ongoing', role='Game master', studio='Personal', platform='Tabletop', engine='Dungeondraft',
+       hero=None, hero_bg='linear-gradient(135deg,#120d09,#2a1d13 50%,#5c3d22)', scene='dnd-multipath', still=9.5,
+       tagline='Mines, stealth missions and side quests, mapped in Dungeondraft and playtested every session.',
+       intro='I run a home D&D campaign and map its dungeons in Dungeondraft, with the same rigour as a work level. Every session is a playtest for quest and puzzle ideas, on very honest players.',
+       stats=[],
+       bullets=['Mines, stealth missions and side quests, each mapped in Dungeondraft.',
+                'Quest and puzzle ideas tested at the table, then reworked from what the players actually did.'],
+       note='',
+       sections=[]),
 
 ]
 
@@ -161,10 +182,15 @@ def project_page(i, p):
     hero_bg = (f"background:url({p['hero']}) center/cover" if p['hero'] and not p.get('scene') else
                "background:" + p.get('hero_bg', 'linear-gradient(135deg,#2a2f22,#4a5a3a 45%,#c9a35a)'))
     stats = ''.join(f'<div style="flex:1 1 180px;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:12px;padding:18px 20px"><div style="font-size:32px;font-weight:900;color:var(--cf-accent)">{E(n)}</div><div style="color:var(--cf-text-3);font-size:14px;margin-top:4px">{E(t)}</div></div>' for n, t in p['stats'])
-    facts = ''.join(f'<div style="flex:1 1 160px"><div style="font-size:12px;letter-spacing:2px;color:var(--cf-muted);font-weight:700">{k}</div><div style="font-size:17px;font-weight:800;margin-top:6px">{E(v)}</div></div>' for k, v in (('ROLE', p['role']), ('STUDIO', p['studio']), ('YEARS', p['years']), ('PLATFORM', p['platform']), ('TOOLS', p['engine'])))
+    facts = ''.join(f'<div style="flex:1 1 160px"><div style="font-size:12px;letter-spacing:2px;color:var(--cf-muted);font-weight:700">{k}</div><div style="font-size:17px;font-weight:800;margin-top:6px">{E(v)}</div></div>' for k, v in (('ROLE', p['role']), ('STUDIO', p['studio']), ('YEARS', p['years']), ('PLATFORM', p['platform']), ('TOOLS', p['engine'])) if v)
     bullets = ''.join(f'<li style="margin-bottom:10px">{E(b)}</li>' for b in p['bullets'])
     note = (f'<div style="margin-top:28px;background:var(--cf-surface-3);border-left:3px solid var(--cf-accent);padding:16px 18px;border-radius:6px;font-size:16px;color:var(--cf-text)">{E(p["note"])}</div>' if p['note'] else '')
     sections = ''.join(section_html(k, s) for k, s in enumerate(p['sections']))
+    # facts and results are optional: a project under NDA shows only what is public
+    facts_bar = (f'<section style="padding:28px 5vw;display:flex;flex-wrap:wrap;gap:20px;background:var(--cf-surface-alt);border-bottom:1px solid var(--cf-grid-strong)">{facts}</section>\n' if facts else '')
+    results = (f'<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px">\n'
+               f'<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ RESULTS</div>\n'
+               f'<div style="display:flex;flex-wrap:wrap;gap:14px">{stats}</div>\n</div>\n' if stats else '')
     if p.get('scene'):   # CF.HeaderScene: gradient > grid > back art > shade > over art > text
         back, over = SCENES.header_scene(p['scene'])
         header_open = (f'<header class="cf-hs" data-still="{p.get("still", 0)}" style="{hero_bg}">\n<div class="cf-hs__grid"></div>\n{back}\n'
@@ -204,8 +230,7 @@ def project_page(i, p):
 <p style="font-size:20px;color:var(--cf-text-2);max-width:760px;line-height:1.5;margin:0">{E(p['tagline'])}</p>
 </div>
 </header>
-<section style="padding:28px 5vw;display:flex;flex-wrap:wrap;gap:20px;background:var(--cf-surface-alt);border-bottom:1px solid var(--cf-grid-strong)">{facts}</section>
-<section style="padding:64px 5vw;display:flex;flex-wrap:wrap;gap:48px">
+{facts_bar}<section style="padding:64px 5vw;display:flex;flex-wrap:wrap;gap:48px">
 <div style="flex:1.4 1 520px;min-width:0">
 <div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ OVERVIEW</div>
 <h2 style="font-size:40px;margin:6px 0 18px;font-weight:900">My role</h2>
@@ -213,11 +238,7 @@ def project_page(i, p):
 <ul style="margin:0;padding-left:20px;font-size:17px;line-height:1.6;color:var(--cf-text)">{bullets}</ul>
 {note}
 </div>
-<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px">
-<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ RESULTS</div>
-<div style="display:flex;flex-wrap:wrap;gap:14px">{stats}</div>
-</div>
-</section>
+{results}</section>
 {sections}
 <section style="padding:48px 5vw;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;border-top:1px solid var(--cf-grid)">
 <a href="{prev_p['slug']}.html" style="flex:1 1 320px;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:12px;padding:22px 24px;text-decoration:none;color:var(--cf-text)"><div style="font-size:12px;letter-spacing:2px;color:var(--cf-muted);font-weight:700">← PREVIOUS PROJECT</div><div style="font-size:20px;font-weight:800;margin-top:4px">{E(prev_p['title'])}</div></a>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Spaceship Factory – Charles Fortin</title>
+<meta name="description" content="A 90-minute action-adventure dungeon: shifting rooms, platforming and puzzles.">
+<meta property="og:title" content="The Spaceship Factory – Charles Fortin">
+<meta property="og:description" content="A 90-minute action-adventure dungeon: shifting rooms, platforming and puzzles.">
+<meta property="og:image" content="https://charlesfortin320.github.io/assets/img/og.jpg">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--cf-bg)}
+a{color:var(--cf-accent)}a:hover{color:var(--cf-accent-hi)}
+.gridbg{background-image:linear-gradient(var(--cf-grid) 1px,transparent 1px),linear-gradient(90deg,var(--cf-grid) 1px,transparent 1px);background-size:32px 32px}
+.img-hwu{background:url(assets/img/hwu.jpg) center/cover}
+.img-storm{background:url(assets/img/storm.jpg) center/cover}
+.img-pprw{background:url(assets/img/pprw.jpg) center/cover}
+.cut{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+.hex{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.tab{cursor:pointer}
+.qcard{transition:transform .2s,border-color .2s}.qcard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--cf-accent) 53%,transparent)!important}
+.qmedia{position:relative;overflow:hidden}.qmedia>*{transition:transform .4s}
+.qcard:hover .mv{animation:kb 4s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.loop{position:absolute;top:12px;right:12px;background:color-mix(in srgb,var(--cf-black) 69%,transparent);color:var(--cf-white);font-size:11px;font-weight:800;letter-spacing:1px;padding:5px 9px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}
+.qcard:hover .loop{opacity:1}
+.die svg{transition:transform .25s}.die:hover svg{transform:rotate(-8deg) scale(1.04)}
+</style>
+<link rel="stylesheet" href="assets/cf/core/tokens.css?v=a8ecff87">
+<link rel="stylesheet" href="assets/cf/components/header-scene/header-scene.css?v=4bec9b5e">
+<style>html{scroll-behavior:smooth}nav{position:sticky;top:0;z-index:var(--cf-z-nav);background:color-mix(in srgb,var(--cf-bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}[id]{scroll-margin-top:84px}details summary::marker{color:var(--cf-accent)}@media (max-width:640px){nav>div:last-child{gap:16px!important;font-size:14px!important}.mgrid{grid-template-columns:1fr!important}}</style>
+</head>
+<body>
+<div style="font-family:Inter,sans-serif;color:var(--cf-text);background:var(--cf-bg);min-height:100vh">
+<nav style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid var(--cf-border)">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;color:var(--cf-text);text-decoration:none"><div class="hex" style="width:34px;height:34px;background:var(--cf-accent);display:grid;place-items:center;color:var(--cf-bg);font-size:13px;font-weight:900">20</div>CHARLES FORTIN</a>
+<div style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px">
+<a href="index.html#quests" style="color:var(--cf-accent);text-decoration:none;font-weight:700">Projects</a>
+<a href="about.html" style="color:var(--cf-muted);text-decoration:none;font-weight:500">About</a>
+<a href="resume.html" style="color:var(--cf-muted);text-decoration:none;font-weight:500">Resume</a>
+<a href="resume.html#contact" style="color:var(--cf-muted);text-decoration:none;font-weight:500">Contact</a>
+</div>
+</nav>
+<header class="cf-hs" data-still="6.0" style="background:linear-gradient(135deg,#07090f,#141a33 50%,#2b3a6b)">
+<div class="cf-hs__grid"></div>
+<svg class="cf-hs__scene cf-hs__scene--back" viewBox="0 0 1440 460" width="1440" height="460" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="gTeal"><stop offset="0" stop-color="#E6FFFB"/><stop offset=".45" stop-color="#2EC4B6"/><stop offset="1" stop-color="#2EC4B6" stop-opacity="0"/></radialGradient>
+<radialGradient id="gRed"><stop offset="0" stop-color="#FFD9D2"/><stop offset=".45" stop-color="#D9483B"/><stop offset="1" stop-color="#D9483B" stop-opacity="0"/></radialGradient>
+<radialGradient id="gGold"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".45" stop-color="#F5C26B"/><stop offset="1" stop-color="#F5C26B" stop-opacity="0"/></radialGradient>
+<radialGradient id="gWarm"><stop offset="0" stop-color="#FFF6DC" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="cf-hs__shade"></div>
+<svg class="cf-hs__scene cf-hs__scene--over" viewBox="0 0 1440 460" width="1440" height="460" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="gTeal"><stop offset="0" stop-color="#E6FFFB"/><stop offset=".45" stop-color="#2EC4B6"/><stop offset="1" stop-color="#2EC4B6" stop-opacity="0"/></radialGradient>
+<radialGradient id="gRed"><stop offset="0" stop-color="#FFD9D2"/><stop offset=".45" stop-color="#D9483B"/><stop offset="1" stop-color="#D9483B" stop-opacity="0"/></radialGradient>
+<radialGradient id="gGold"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".45" stop-color="#F5C26B"/><stop offset="1" stop-color="#F5C26B" stop-opacity="0"/></radialGradient>
+<radialGradient id="gWarm"><stop offset="0" stop-color="#FFF6DC" stop-opacity=".9"/><stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/></radialGradient>
+</defs><defs><radialGradient id="gCone" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="176"><stop offset="0" stop-color="#D9483B" stop-opacity=".42"/><stop offset="1" stop-color="#D9483B" stop-opacity=".04"/></radialGradient></defs><rect x="640" y="32" width="64" height="32" rx="3" fill="#232a3a" fill-opacity=".7" stroke="#ffffff" stroke-opacity=".1"/><rect x="960" y="352" width="64" height="32" rx="3" fill="#232a3a" fill-opacity=".7" stroke="#ffffff" stroke-opacity=".1"/><rect x="1280" y="64" width="64" height="32" rx="3" fill="#232a3a" fill-opacity=".7" stroke="#ffffff" stroke-opacity=".1"/><rect x="1280" y="352" width="64" height="32" rx="3" fill="#232a3a" fill-opacity=".7" stroke="#ffffff" stroke-opacity=".1"/><rect x="256" y="64" width="32" height="64" rx="3" fill="#2b3142" fill-opacity=".85" stroke="#ffffff" stroke-opacity=".18"/><line x1="262" y1="70" x2="282" y2="122" stroke="#ffffff" stroke-opacity=".1"/><rect x="800" y="64" width="32" height="64" rx="3" fill="#2b3142" fill-opacity=".85" stroke="#ffffff" stroke-opacity=".18"/><line x1="806" y1="70" x2="826" y2="122" stroke="#ffffff" stroke-opacity=".1"/><rect x="1056" y="256" width="32" height="64" rx="3" fill="#2b3142" fill-opacity=".85" stroke="#ffffff" stroke-opacity=".18"/><line x1="1062" y1="262" x2="1082" y2="314" stroke="#ffffff" stroke-opacity=".1"/><rect x="1400" y="192" width="12" height="64" rx="3" fill="#2EC4B6" fill-opacity=".35" stroke="#2EC4B6" stroke-width="1.5"/><circle cx="1406" cy="224" r="44" fill="url(#gTeal)"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.7250;0.7500;0.8167;1.0000" values="0;0;0.7;0;0"/></circle><polyline points="-32,96 224,96 224,96 512,96 768,96 768,96 864,224 1024,288 1024,288 1024,224 1376,224" fill="none" stroke="#2EC4B6" stroke-width="3" stroke-linejoin="round" stroke-opacity=".45" pathLength="1" stroke-dasharray="1 1"><animate attributeName="stroke-dashoffset" dur="12s" repeatCount="indefinite" calcMode="spline" keyTimes="0.0000;0.0833;0.2583;0.3500;0.4167;0.4667;0.5333;0.5833;0.6667;0.6917;0.7500;0.8833;0.8842;1.0000" values="1.0000;0.8347;0.8347;0.6487;0.4833;0.4833;0.3800;0.2687;0.2687;0.2273;0.0000;0;1;1" keySplines=".45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.8000;0.8750;0.8833;0.8875;1.0000" values="1;1;0;0;1;1"/></polyline><g><animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite" calcMode="spline" keyTimes="0.0000;0.1250;0.2500;0.3333;1.0000" values="576 160;416 160;416 160;576 160;576 160" keySplines=".45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1"/><g><animateTransform attributeName="transform" type="rotate" dur="12s" repeatCount="indefinite" calcMode="spline" keyTimes="0.0000;0.1333;0.1667;0.2083;0.2333;0.2500;0.5000;0.5250;1.0000" values="180;180;155;205;180;0;0;180;180" keySplines=".45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1"/><path d="M0,0 L116.0,-54.1 A128,128 0 0 1 116.0,54.1 Z" fill="url(#gCone)" stroke="#D9483B" stroke-opacity=".35" stroke-width="1"/></g><circle r="33.0" fill="url(#gRed)" opacity=".55"/><circle r="15" fill="#B23A2E" stroke="#0b0f14" stroke-opacity=".6" stroke-width="1.5"/><text font-size="13" font-weight="900" font-family="Inter,Arial" text-anchor="middle" dominant-baseline="central" fill="#0b0f14">M</text></g><g><animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite" calcMode="spline" keyTimes="0.0000;0.1167;0.1417;0.3333;0.3583;0.5000;0.5250;0.6667;0.8333;1.0000" values="1184 288;1184 96;1184 96;1184 384;1184 384;1184 128;1184 128;1184 384;1184 384;1184 288" keySplines=".45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1"/><g><animateTransform attributeName="transform" type="rotate" dur="12s" repeatCount="indefinite" calcMode="spline" keyTimes="0.0000;0.1167;0.1417;0.3333;0.3583;0.5000;0.5250;0.7500;0.7750;0.8250;0.8500;1.0000" values="-90;-90;-270;-270;-90;-90;-270;-270;-360;-360;-450;-450" keySplines=".45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1"/><path d="M0,0 L116.0,-54.1 A128,128 0 0 1 116.0,54.1 Z" fill="url(#gCone)" stroke="#D9483B" stroke-opacity=".35" stroke-width="1"/></g><circle r="33.0" fill="url(#gRed)" opacity=".55"/><circle r="15" fill="#B23A2E" stroke="#0b0f14" stroke-opacity=".6" stroke-width="1.5"/><text font-size="13" font-weight="900" font-family="Inter,Arial" text-anchor="middle" dominant-baseline="central" fill="#0b0f14">M</text><text y="-30" font-size="22" font-weight="900" font-family="Inter,Arial" text-anchor="middle" fill="#F5C26B">?<animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.7708;0.7792;0.8333;0.8583;1.0000" values="0;0;1;1;0;0"/></text></g><g><animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite" calcMode="spline" keyTimes="0.0000;0.0833;0.2583;0.3500;0.4167;0.4667;0.5333;0.5833;0.6667;0.6917;0.7500;0.9167;0.9175;1.0000" values="-32 96;224 96;224 96;512 96;768 96;768 96;864 224;1024 288;1024 288;1024 224;1376 224;1376 224;-32 96;-32 96" keySplines=".45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1;.45 0 .25 1"/><g><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.7500;0.7750;0.9583;0.9667;1.0000" values="1;1;0;0;1;1"/><circle r="35.2" fill="url(#gTeal)" opacity=".55"/><circle r="16" fill="#2EC4B6" stroke="#0b0f14" stroke-opacity=".6" stroke-width="1.5"/><text font-size="11" font-weight="900" font-family="Inter,Arial" text-anchor="middle" dominant-baseline="central" fill="#0b0f14">P1</text></g></g></svg>
+<div class="cf-hs__content" style="padding:0 5vw 64px;width:100%;box-sizing:border-box">
+<a href="index.html#quests" style="font-size:14px;text-decoration:none;font-weight:700">← All projects</a>
+<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700;margin-top:20px">◆ ACTION-ADVENTURE · AA</div>
+<h1 style="font-size:clamp(46px,6vw,76px);line-height:1;margin:12px 0 14px;font-weight:900;letter-spacing:-2px">The Spaceship Factory</h1>
+<p style="font-size:20px;color:var(--cf-text-2);max-width:760px;line-height:1.5;margin:0">A 90-minute action-adventure dungeon: shifting rooms, platforming and puzzles.</p>
+</div>
+</header>
+<section style="padding:64px 5vw;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1.4 1 520px;min-width:0">
+<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ OVERVIEW</div>
+<h2 style="font-size:40px;margin:6px 0 18px;font-weight:900">My role</h2>
+<p style="font-size:18px;line-height:1.65;color:var(--cf-text-2);margin:0 0 20px">A 90-minute dungeon built from shifting rooms, platforming and puzzles, taken from a molecular map all the way to a playable greybox.</p>
+<ul style="margin:0;padding-left:20px;font-size:17px;line-height:1.6;color:var(--cf-text)"><li style="margin-bottom:10px">Dungeon flow planned as a molecular map before any blockout.</li><li style="margin-bottom:10px">Shifting rooms, platforming and puzzles paced over a 90-minute run.</li><li style="margin-bottom:10px">Taken all the way to a playable greybox.</li></ul>
+<div style="margin-top:28px;background:var(--cf-surface-3);border-left:3px solid var(--cf-accent);padding:16px 18px;border-radius:6px;font-size:16px;color:var(--cf-text)">The full case study, with maps and greybox footage, is coming soon.</div>
+</div>
+</section>
+
+<section style="padding:48px 5vw;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;border-top:1px solid var(--cf-grid)">
+<a href="fable.html" style="flex:1 1 320px;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:12px;padding:22px 24px;text-decoration:none;color:var(--cf-text)"><div style="font-size:12px;letter-spacing:2px;color:var(--cf-muted);font-weight:700">← PREVIOUS PROJECT</div><div style="font-size:20px;font-weight:800;margin-top:4px">Fable</div></a>
+<a href="hot-wheels-unlimited.html" style="flex:1 1 320px;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:12px;padding:22px 24px;text-decoration:none;color:var(--cf-text);text-align:right"><div style="font-size:12px;letter-spacing:2px;color:var(--cf-muted);font-weight:700">NEXT PROJECT →</div><div style="font-size:20px;font-weight:800;margin-top:4px">Hot Wheels Unlimited</div></a>
+</section>
+<footer style="padding:40px 5vw;border-top:1px solid var(--cf-border);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--cf-dim);font-size:14px">
+<span>Charles Fortin · Lead Level &amp; Quest Designer · Montréal</span>
+<span><a href="mailto:charles.fortin320@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/charles-fortin-762724114/">LinkedIn</a></span>
+</footer>
+</div>
+<script src="assets/cf/components/header-scene/header-scene.js?v=6089593e"></script>
+</body>
+</html>
