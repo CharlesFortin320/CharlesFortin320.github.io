@@ -201,6 +201,15 @@ def project_page(i, p):
                f'<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ RESULTS</div>\n'
                f'<div style="display:flex;flex-wrap:wrap;gap:14px">{stats}</div>\n</div>\n' if stats else '')
     trailer = trailer_html(p['trailer']) if p.get('trailer') else ''
+    # new layout (Blight prototype): Results float over the header, right-anchored,
+    # like the d20 panel on the home page
+    head_results = ''
+    if trailer and stats:
+        tiles = ''.join(f'<div style="flex:1 1 170px;background:var(--cf-surface);border:1px solid var(--cf-line);border-radius:14px;padding:18px 20px"><div style="font-size:32px;font-weight:900;color:var(--cf-accent);line-height:1">{E(n)}</div><div style="color:var(--cf-text-3);font-size:14px;margin-top:6px;line-height:1.35">{E(t)}</div></div>' for n, t in p['stats'])
+        head_results = (f'<aside class="cf-panel" style="position:relative;z-index:var(--cf-z-panel);flex:0 1 440px;margin-left:auto">'
+                        f'<div style="color:var(--cf-gold);font-size:12px;letter-spacing:3px;font-weight:800">◆ RESULTS</div>'
+                        f'<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px">{tiles}</div></aside>')
+        results = ''
     overview = '' if trailer else '<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ OVERVIEW</div>\n'
     if p.get('scene'):   # CF.HeaderScene: gradient > grid > back art > shade > over art > text
         back, over = SCENES.header_scene(p['scene'])
@@ -235,11 +244,11 @@ def project_page(i, p):
 {nav('Projects')}</div>
 </nav>
 {header_open}
-<a href="index.html#quests" style="font-size:14px;text-decoration:none;font-weight:700">← All projects</a>
+{'<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:32px 48px"><div style="flex:1 1 520px;min-width:0">' if head_results else ''}<a href="index.html#quests" style="font-size:14px;text-decoration:none;font-weight:700">← All projects</a>
 <div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700;margin-top:20px">◆ {E(p['meta'])}</div>
 <h1 style="font-size:clamp(46px,6vw,76px);line-height:1;margin:12px 0 14px;font-weight:900;letter-spacing:-2px">{E(p['title'])}</h1>
 <p style="font-size:20px;color:var(--cf-text-2);max-width:760px;line-height:1.5;margin:0">{E(p['tagline'])}</p>
-</div>
+{('</div>' + head_results + '</div>') if head_results else ''}</div>
 </header>
 {facts_bar}{trailer}<section style="padding:64px 5vw;display:flex;flex-wrap:wrap;gap:48px">
 <div style="flex:1.4 1 520px;min-width:0">
