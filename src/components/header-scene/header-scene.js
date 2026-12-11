@@ -1,7 +1,8 @@
 /* CF.HeaderScene: the scene SVGs are built at build time (scenes.py) and play
    with SMIL on their own. This only manages them:
-   - load: the scene stays hidden (CSS) until it is placed and restarted at 0,
-     then .is-ready fades it in, so no half-built frame flashes on load
+   - load: the scene stays hidden (CSS) until its SMIL clock is running (it only
+     starts after the document's load event), then it is restarted at 0 and
+     .is-ready fades it in, so no un-animated frame flashes on load
    - reduced motion: jump to a readable still frame (data-still, seconds) and pause
    - layout: under 1440 px, slide the scene left by a whole number of grid
      cells so its centre stays on screen (grid and scene share --cf-hs-x)
@@ -19,19 +20,22 @@
       };
       place();
       window.addEventListener('resize', place);
-      // reveal only once the art is placed and its first real frame is drawn
+      // SMIL only starts its timeline once the whole document has loaded (images,
+      // iframes...). Before that the art shows its raw, un-animated attributes, so
+      // the scene stays hidden until its clock is really running.
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var still = parseFloat(root.getAttribute('data-still')) || 0;
+      var started = function () { return svgs[0].getCurrentTime() > 0; };
       var reveal = function () {
+        svgs.forEach(function (s) {
+          s.setCurrentTime(reduce ? still : 0);   // in sync, from the first frame
+          if (reduce) s.pauseAnimations();
+        });
         requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-ready'); }); });
       };
-      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var still = parseFloat(root.getAttribute('data-still')) || 0;
-        svgs.forEach(function (s) { s.setCurrentTime(still); s.pauseAnimations(); });
-        reveal();
-        return;
-      }
-      // start every scene from 0 at the moment it appears, in sync
-      svgs.forEach(function (s) { s.setCurrentTime(0); });
-      reveal();
+      var wait = function () { started() ? reveal() : requestAnimationFrame(wait); };
+      wait();
+      if (reduce) return;
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) {
           es.forEach(function (e) {

@@ -14,8 +14,8 @@ PROJECTS = [
        stats=[('#5', 'most wishlisted game on Steam'), ('1.5M+', 'Steam wishlists')],
        bullets=[],
        note='',
-       # prototype layout (Blight only, for approval): the trailer comes first, centred,
-       # with no heading or caption; My role follows without the Overview label
+       # trailer: only a real trailer goes here (centred under the facts bar, no heading
+       # or caption); gameplay clips and GIFs stay in the sections, case by case
        trailer=('y', 'MFwlyEzBR5s', 'Blight: Survival trailer'),
        sections=[]),
 
@@ -201,16 +201,14 @@ def project_page(i, p):
                f'<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ RESULTS</div>\n'
                f'<div style="display:flex;flex-wrap:wrap;gap:14px">{stats}</div>\n</div>\n' if stats else '')
     trailer = trailer_html(p['trailer']) if p.get('trailer') else ''
-    # new layout (Blight prototype): Results float over the header, right-anchored,
-    # like the d20 panel on the home page
+    # Results float over the header, right-anchored, like the d20 panel on the home page
     head_results = ''
-    if trailer and stats:
-        tiles = ''.join(f'<div style="flex:1 1 170px;background:var(--cf-surface);border:1px solid var(--cf-line);border-radius:14px;padding:18px 20px"><div style="font-size:32px;font-weight:900;color:var(--cf-accent);line-height:1">{E(n)}</div><div style="color:var(--cf-text-3);font-size:14px;margin-top:6px;line-height:1.35">{E(t)}</div></div>' for n, t in p['stats'])
-        head_results = (f'<aside class="cf-panel" style="position:relative;z-index:var(--cf-z-panel);flex:0 1 440px;margin-left:auto">'
+    if stats:
+        tiles = ''.join(f'<div style="flex:1 1 130px;background:var(--cf-surface);border:1px solid var(--cf-line);border-radius:14px;padding:18px 20px"><div style="font-size:32px;font-weight:900;color:var(--cf-accent);line-height:1">{E(n)}</div><div style="color:var(--cf-text-3);font-size:14px;margin-top:6px;line-height:1.35">{E(t)}</div></div>' for n, t in p['stats'])
+        head_results = (f'<aside class="cf-panel" style="position:relative;z-index:var(--cf-z-panel);flex:0 1 {len(p["stats"]) * 210 + 20}px;margin-left:auto">'
                         f'<div style="color:var(--cf-gold);font-size:12px;letter-spacing:3px;font-weight:800">◆ RESULTS</div>'
                         f'<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px">{tiles}</div></aside>')
         results = ''
-    overview = '' if trailer else '<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ OVERVIEW</div>\n'
     if p.get('scene'):   # CF.HeaderScene: gradient > grid > back art > shade > over art > text
         back, over = SCENES.header_scene(p['scene'])
         header_open = (f'<header class="cf-hs" data-still="{p.get("still", 0)}" style="{hero_bg}">\n<div class="cf-hs__grid"></div>\n{back}\n'
@@ -252,7 +250,7 @@ def project_page(i, p):
 </header>
 {facts_bar}{trailer}<section style="padding:64px 5vw;display:flex;flex-wrap:wrap;gap:48px">
 <div style="flex:1.4 1 520px;min-width:0">
-{overview}<h2 style="font-size:40px;margin:6px 0 18px;font-weight:900">My role</h2>
+<h2 style="font-size:40px;margin:6px 0 18px;font-weight:900">My role</h2>
 <p style="font-size:18px;line-height:1.65;color:var(--cf-text-2);margin:0 0 20px">{E(p['intro'])}</p>
 {bullets}
 {note}
