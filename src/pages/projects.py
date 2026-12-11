@@ -26,6 +26,7 @@ PROJECTS = [
        stats=[('#4', 'most wishlisted game on Steam'), ('5', 'designers coached')],
        bullets=[],
        note='',
+       trailer=('y', 'FuJjIgntefE', 'Fable trailer'),
        sections=[]),
 
   dict(slug='the-spaceship-factory', title='The Spaceship Factory', meta='ACTION-ADVENTURE · AA', years='', role='', studio='', platform='', engine='',
