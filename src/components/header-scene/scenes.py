@@ -9,6 +9,7 @@ A scene returns its markup; the text '@@OVER@@' splits it in two layers:
   over  = drawn above the shade, under the text (art that lives beside the title)
 Approved in the canvas on 2026-12-10: Blight (7 s fight), Fable (push-pull room).
 Hot Wheels (track builder, 11 s) and PAW Patrol (note sequencer, 9 s) approved the same day.
+Spaceship Factory (stealth run, 12 s) and D&D (two-path dungeon, 12 s) approved on 2026-12-11.
 Pure SMIL; header-scene.js only pauses it for reduced motion.
 """
 import math, os, importlib.util as _ilu
@@ -297,110 +298,195 @@ def paw_notes():
     return s
 
 
-# ---------------- Spaceship Factory: modules roll in, snap into a blueprint, the ship launches (10 s) ----------------
-def ship_factory():
-    T = 10.0
-    U, ox, oy = 64, 64, 32
-    AMB = '#FFB547'
-    import random
-    rnd = random.Random(11)
+# ---------------- Spaceship Factory: stealth run, P1 crosses the factory floor past two monsters (12 s) ----------------
+def ship_stealth():
+    """Same top-down language as Blight: grid cover, units as letter tokens.
+    P1 hides behind crates, slips behind a patrolling monster and leaves by
+    the exit just as the second monster turns. Generic level
+    furniture only: nothing from the real level is shown."""
+    T = 12.0
+    RED = '#D9483B'
     s = DEFS
-    # back layer: a few stars twinkling on grid intersections
-    for k in range(26):
-        x, y = 32 * rnd.randint(1, 44), 32 * rnd.randint(1, 13)
-        t0 = rnd.random() * T
-        s += f'<circle cx="{x}" cy="{y}" r="{rnd.choice([1.2, 1.6, 2.2])}" fill="#ffffff">{a("opacity", [(0, .25), (t0, .25), (min(t0 + .4, T), .9), (min(t0 + 1.0, T), .25)], T)}</circle>'
     s += '@@OVER@@'
-    cell = lambda c, r: (ox + c * U, oy + r * U)
-    # conveyor along the top row, dashes scrolling right
-    cy = oy + U - 4
-    s += f'<line x1="-4000" y1="{cy}" x2="{ox + 18 * U}" y2="{cy}" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/>'
-    s += f'<line x1="-4000" y1="{cy + 6}" x2="{ox + 18 * U}" y2="{cy + 6}" stroke="#ffffff" stroke-opacity=".3" stroke-width="3" stroke-dasharray="6 26">{a("stroke-dashoffset", [(0, 0), (T, -320)], T)}</line>'
-    # blueprint of the ship: dashed slots, pointing right
-    slots = [(14, 2, 'body'), (15, 1, 'wing'), (15, 3, 'wing'), (15, 2, 'body'), (16, 2, 'body'), (17, 2, 'nose')]
-    for c, r, kind in slots:
-        x, y = cell(c, r)
-        s += f'<rect x="{x + 4}" y="{y + 4}" width="{U - 8}" height="{U - 8}" rx="3" fill="none" stroke="#9FD8FF" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 5"/>'
-    def shape(kind, x, y):
-        if kind == 'nose':
-            return f'<path d="M{x + 4},{y + 4} L{x + U - 6},{y + U / 2} L{x + 4},{y + U - 4} Z" fill="{AMB}" fill-opacity=".35" stroke="{AMB}" stroke-width="1.5" stroke-linejoin="round"/>'
-        if kind == 'wing':
-            return (f'<rect x="{x + 4}" y="{y + 4}" width="{U - 8}" height="{U - 8}" rx="3" fill="{AMB}" fill-opacity=".22" stroke="{AMB}" stroke-width="1.5"/>'
-                    f'<line x1="{x + 12}" y1="{y + U - 12}" x2="{x + U - 12}" y2="{y + 12}" stroke="{AMB}" stroke-opacity=".6" stroke-width="1.5"/>')
-        return (f'<rect x="{x + 4}" y="{y + 4}" width="{U - 8}" height="{U - 8}" rx="3" fill="{AMB}" fill-opacity=".35" stroke="{AMB}" stroke-width="1.5"/>'
-                f'<circle cx="{x + U / 2}" cy="{y + U / 2}" r="7" fill="none" stroke="#FFF6DC" stroke-opacity=".7" stroke-width="1.5"/>')
-    # modules: ride the conveyor from off-board, stop above their column, drop into the slot
-    t_launch, t_gone = 6.8, 8.0
-    mods = ''
-    for k, (c, r, kind) in enumerate(slots):
-        t0 = .3 + k * .8
-        x1, y1 = cell(c, r)
-        xs = [(0, -U), (t0, -U), (t0 + .9, x1), (T, x1)]
-        ys = [(0, oy), (t0 + .9, oy), (t0 + 1.25, y1), (T, y1)]
-        mods += (f'<g>{a("opacity", [(0, 0), (t0, 0), (t0 + .1, 1), (8.9, 1), (9.4, 0)], T)}'
-                 f'<g><animateTransform attributeName="transform" type="translate" dur="{T}s" repeatCount="indefinite" calcMode="spline" '
-                 f'keyTimes="0;{t0 / T:.4f};{(t0 + .9) / T:.4f};{(t0 + 1.25) / T:.4f};1" values="{-U - x1} {oy - y1};{-U - x1} {oy - y1};0 {oy - y1};0 0;0 0" keySplines="0 0 1 1;.4 0 .6 1;.5 0 .9 .6;0 0 1 1"/>'
-                 f'{shape(kind, x1, y1)}</g>'
-                 f'<rect x="{x1 + 1}" y="{y1 + 1}" width="{U - 2}" height="{U - 2}" rx="4" fill="url(#gGold)" stroke="#FFF6DC" stroke-width="2">{a("opacity", [(0, 0), (t0 + 1.2, 0), (t0 + 1.27, .8), (t0 + 1.9, 0)], T)}</rect></g>')
-    # thruster at the tail, then the whole ship leaves to the right
-    tx, ty = cell(14, 2)
-    flame = (f'<path d="M{tx + 4},{ty + 18} L{tx - 40},{ty + U / 2} L{tx + 4},{ty + U - 18} Z" fill="url(#gWarm)">'
-             f'{a("opacity", [(0, 0), (5.9, 0), (6.2, .9), (8.0, .9), (8.2, 0)], T)}'
-             f'<animateTransform attributeName="transform" type="scale" additive="sum" dur=".25s" repeatCount="indefinite" values="1 1;1 1.15;1 1"/></path>')
-    trail = (f'<rect x="{tx - 300}" y="{ty + U / 2 - 2}" width="300" height="4" rx="2" fill="#FFF6DC">{a("opacity", [(0, 0), (t_launch, 0), (t_launch + .3, .5), (t_gone, 0)], T)}</rect>')
-    s += (f'<g><animateTransform attributeName="transform" type="translate" dur="{T}s" repeatCount="indefinite" calcMode="spline" '
-          f'keyTimes="0;{t_launch / T:.4f};{t_gone / T:.4f};{(t_gone + .01) / T:.4f};1" values="0 0;0 0;760 -40;0 0;0 0" keySplines="0 0 1 1;.6 0 .9 .5;0 0 1 1;0 0 1 1"/>'
-          f'{trail}{flame}{mods}</g>')
+    s += (f'<defs><radialGradient id="gCone" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="176">'
+          f'<stop offset="0" stop-color="{RED}" stop-opacity=".42"/><stop offset="1" stop-color="{RED}" stop-opacity=".04"/></radialGradient></defs>')
+    def tf(kind, stops, spline=EASE):
+        if stops[0][0] > 0: stops = [(0, stops[0][1])] + stops
+        if stops[-1][0] < T: stops = stops + [(T, stops[-1][1])]
+        kt = ';'.join(f'{t / T:.4f}' for t, _ in stops)
+        vs = ';'.join(str(v) for _, v in stops)
+        return (f'<animateTransform attributeName="transform" type="{kind}" dur="{T:g}s" repeatCount="indefinite" calcMode="spline" '
+                f'keyTimes="{kt}" values="{vs}" keySplines="{";".join([spline] * (len(stops) - 1))}"/>')
+    def cone(L, half):
+        x, y = L * math.cos(math.radians(half)), L * math.sin(math.radians(half))
+        return (f'<path d="M0,0 L{x:.1f},{-y:.1f} A{L},{L} 0 0 1 {x:.1f},{y:.1f} Z" fill="url(#gCone)" '
+                f'stroke="{RED}" stroke-opacity=".35" stroke-width="1"/>')
+    def token(r, core, letter, ink='#0b0f14', grad='gRed'):
+        return (f'<circle r="{r * 2.2}" fill="url(#{grad})" opacity=".55"/>'
+                f'<circle r="{r}" fill="{core}" stroke="#0b0f14" stroke-opacity=".6" stroke-width="1.5"/>'
+                f'<text font-size="{11 if len(letter) > 1 else 13}" font-weight="900" font-family="Inter,Arial" text-anchor="middle" dominant-baseline="central" fill="{ink}">{letter}</text>')
+    def monster(pos, ang, extra=''):
+        """pos: (t, x, y), ang: (t, degrees; 0 = right, 90 = down). The cone turns, the token stays upright."""
+        return (f'<g>{tf("translate", [(t, f"{x} {y}") for t, x, y in pos])}'
+                f'<g>{tf("rotate", ang)}{cone(128, 25)}</g>{token(15, "#B23A2E", "M")}{extra}</g>')
+    # ---- level furniture: cover crates, machines, the exit ----
+    crates = [(256, 64, 32, 64), (800, 64, 32, 64), (1056, 256, 32, 64)]
+    deco = [(640, 32, 64, 32), (960, 352, 64, 32), (1280, 64, 64, 32), (1280, 352, 64, 32)]
+    for x, y, w, h in deco:
+        s += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#232a3a" fill-opacity=".7" stroke="#ffffff" stroke-opacity=".1"/>'
+    for x, y, w, h in crates:
+        s += (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#2b3142" fill-opacity=".85" stroke="#ffffff" stroke-opacity=".18"/>'
+              f'<line x1="{x + 6}" y1="{y + 6}" x2="{x + w - 6}" y2="{y + h - 6}" stroke="#ffffff" stroke-opacity=".1"/>')
+    # exit door on the right wall, lights up when P1 reaches it
+    s += f'<rect x="1400" y="192" width="12" height="64" rx="3" fill="{TEAL}" fill-opacity=".35" stroke="{TEAL}" stroke-width="1.5"/>'
+    s += f'<circle cx="1406" cy="224" r="44" fill="url(#gTeal)">{a("opacity", [(0, 0), (8.7, 0), (9.0, .7), (9.8, 0)], T)}</circle>'
+    # ---- P1 route, drawn behind it as it goes ----
+    route = [(0, -32, 96), (1.0, 224, 96), (3.1, 224, 96), (4.2, 512, 96), (5.0, 768, 96), (5.6, 768, 96), (6.4, 864, 224),
+             (7.0, 1024, 288), (8.0, 1024, 288), (8.3, 1024, 224), (9.0, 1376, 224)]
+    pts = [(x, y) for _, x, y in route]
+    seg = [0.0]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        seg.append(seg[-1] + math.hypot(x1 - x0, y1 - y0))
+    prog = [(t, f'{1 - d / seg[-1]:.4f}') for (t, _, _), d in zip(route, seg)] + [(10.6, 0), (10.61, 1)]
+    s += (f'<polyline points="{" ".join(f"{x},{y}" for x, y in pts)}" fill="none" stroke="{TEAL}" stroke-width="3" stroke-linejoin="round" '
+          f'stroke-opacity=".45" pathLength="1" stroke-dasharray="1 1">{a("stroke-dashoffset", prog, T, spline=EASE)}'
+          f'{a("opacity", [(0, 1), (9.6, 1), (10.5, 0), (10.6, 0), (10.65, 1)], T)}</polyline>')
+    # ---- M1: patrols on the left, looks at the crate P1 hides behind, then walks away ----
+    s += monster([(0, 576, 160), (1.5, 416, 160), (3.0, 416, 160), (4.0, 576, 160)],
+               [(0, 180), (1.6, 180), (2.0, 155), (2.5, 205), (2.8, 180), (3.0, 0), (6.0, 0), (6.3, 180)])
+    # ---- M2: vertical patrol on the right; turns toward the exit just after it closes ----
+    huh = (f'<text y="-30" font-size="22" font-weight="900" font-family="Inter,Arial" text-anchor="middle" fill="{GOLD}">?'
+           f'{a("opacity", [(0, 0), (9.25, 0), (9.35, 1), (10.0, 1), (10.3, 0)], T)}</text>')
+    s += monster([(0, 1184, 288), (1.4, 1184, 96), (1.7, 1184, 96), (4.0, 1184, 384), (4.3, 1184, 384), (6.0, 1184, 128), (6.3, 1184, 128),
+                (8.0, 1184, 384), (10.0, 1184, 384), (12.0, 1184, 288)],
+               [(0, -90), (1.4, -90), (1.7, -270), (4.0, -270), (4.3, -90), (6.0, -90), (6.3, -270), (9.0, -270), (9.3, -360), (9.9, -360), (10.2, -450)], huh)
+    # ---- P1 ----
+    pmove = route + [(11.0, 1376, 224), (11.01, -32, 96)]
+    s += (f'<g>{tf("translate", [(t, f"{x} {y}") for t, x, y in pmove])}'
+          f'<g>{a("opacity", [(0, 1), (9.0, 1), (9.3, 0), (11.5, 0), (11.6, 1)], T)}{token(16, TEAL, "P1", grad="gTeal")}</g></g>')
     return s
 
 
-# ---------------- D&D campaign: a token explores a fogged dungeon, the boss room ends on a natural 20 (11 s) ----------------
-def dnd_dungeon():
-    T = 11.0
-    INK, WALL = '#0c0806', '#E9CFA0'
+# ---------------- D&D campaign: two paths through a fogged dungeon, with surprises, both end at the boss (12 s) ----------------
+def dnd_multipath():
+    """Battle-map look (Dungeondraft). The party splits at the entrance:
+    P1 takes the upper path (mimic chest, secret door, skeleton ambush),
+    P2 the lower one, which runs under the title (spike trap). They meet in
+    the boss room, where a d20 lands on a natural 20."""
+    T = 12.0
+    INK, WALL, FLOOR, RED = '#0c0806', '#E9CFA0', '#3a2a1c', '#D9483B'
     s = DEFS
-    # rooms (x, y, w, h) on the 32 px grid, and the corridors that join them
-    rooms = [(352, 64, 160, 128), (608, 32, 192, 192), (896, 64, 192, 160), (928, 288, 224, 128), (1216, 160, 192, 224)]
-    halls = [(512, 112, 96, 32), (800, 112, 96, 32), (960, 224, 32, 64), (1152, 320, 64, 32)]
+    def lift(t):
+        return a('opacity', [(0, .92), (max(t - .25, 0), .92), (t + .35, 0), (10.4, 0), (11.1, .92)], T)
+    def room(x, y, w, h):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="{FLOOR}" fill-opacity=".55" stroke="{WALL}" stroke-opacity=".75" stroke-width="3"/>'
+    def hall(x, y, w, h):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{FLOOR}" fill-opacity=".55"/>'
+    def fog_room(x, y, w, h, t):
+        return f'<rect x="{x - 4}" y="{y - 4}" width="{w + 8}" height="{h + 8}" rx="4" fill="{INK}">{lift(t)}</rect>'
+    def fog_hall(x, y, w, h, t):
+        if h == 32: y, h = y + 4, h - 8
+        else: x, w = x + 4, w - 8
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{INK}">{lift(t)}</rect>'
+    def bang(x, y, t, col=GOLD):
+        return (f'<text x="{x}" y="{y}" font-size="22" font-weight="900" font-family="Inter,Arial" text-anchor="middle" fill="{col}">!'
+                f'{a("opacity", [(0, 0), (t - .01, 0), (t, 1), (t + .6, 1), (t + .8, 0)], T)}</text>')
+    def burst(x, y, t, col):
+        out = ''
+        for k in range(8):
+            ang = k / 8 * math.tau
+            out += f'<circle cx="{x}" cy="{y}" r="2.5" fill="{col}">{a("cx", [(0, x), (t, x), (t + .35, x + 26 * math.cos(ang))], T)}{a("cy", [(0, y), (t, y), (t + .35, y + 26 * math.sin(ang))], T)}{a("opacity", [(0, 0), (t - .01, 0), (t, 1), (t + .35, 0)], T)}</circle>'
+        return out
+    def slash(cx, cy, ang, t):
+        r = 30
+        a0, a1 = math.radians(ang - 55), math.radians(ang + 55)
+        d = f'M{cx + r * math.cos(a0):.1f},{cy + r * math.sin(a0):.1f} A{r},{r} 0 0 1 {cx + r * math.cos(a1):.1f},{cy + r * math.sin(a1):.1f}'
+        return f'<path d="{d}" fill="none" stroke="#E6FFFB" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1">{a("stroke-dashoffset", [(0, 1), (t, 1), (t + .14, 0)], T)}{a("opacity", [(0, 0), (t - .01, 0), (t, 1), (t + .2, 1), (t + .35, 0)], T)}</path>'
+    def foe(x, y, r, letter, t_in, t_die, pop=True):
+        sc = (f'<animateTransform attributeName="transform" type="scale" additive="sum" dur="{T:g}s" repeatCount="indefinite" '
+              f'keyTimes="0;{t_in / T:.4f};{(t_in + .25) / T:.4f};1" values="0;0;1;1"/>') if pop else ''
+        return (f'<g>{a("opacity", [(0, 0), (t_in - .05, 0), (t_in, 1), (t_die, 1), (t_die + .25, 0)], T)}'
+                f'<g transform="translate({x},{y})"><g>{sc}<circle r="{r * 2.2}" fill="url(#gRed)" opacity=".55"/>'
+                f'<circle r="{r}" fill="#B23A2E" stroke="#0b0f14" stroke-opacity=".6" stroke-width="1.5"/>'
+                f'<text font-size="13" font-weight="900" font-family="Inter,Arial" text-anchor="middle" dominant-baseline="central" fill="#0b0f14">{letter}</text></g></g></g>')
+
+    # ---- lower path, under the title: drawn under the shade ----
+    under_halls = [((160, 160, 32, 96), .8), ((288, 352, 128, 32), 2.2)]
+    under_rooms = [((96, 256, 192, 160), 1.4), ((416, 288, 224, 144), 2.6)]
+    for r, _ in under_halls: s += hall(*r)
+    for r, _ in under_rooms: s += room(*r).replace('stroke-opacity=".75"', 'stroke-opacity="1"')   # brighter: it sits under the shade
+    s += f'<circle cx="528" cy="336" r="10" fill="none" stroke="{WALL}" stroke-opacity=".45" stroke-dasharray="3 4"/>'
+    for r, t in under_rooms: s += fog_room(*r, t)
+    for r, t in under_halls: s += fog_hall(*r, t)
     s += '@@OVER@@'
-    for x, y, w, h in halls:
-        s += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#3a2a1c" fill-opacity=".55"/>'
-    for x, y, w, h in rooms:
-        s += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="#3a2a1c" fill-opacity=".55" stroke="{WALL}" stroke-opacity=".75" stroke-width="3"/>'
-    # props, revealed with their room
-    s += f'<rect x="{640}" y="{64}" width="32" height="32" rx="3" fill="none" stroke="{WALL}" stroke-opacity=".5"/><rect x="{736}" y="{160}" width="32" height="32" rx="3" fill="none" stroke="{WALL}" stroke-opacity=".5"/>'
-    s += f'<circle cx="1008" cy="128" r="14" fill="none" stroke="{WALL}" stroke-opacity=".5" stroke-dasharray="3 4"/>'
-    s += f'<text x="1312" y="282" font-size="34" text-anchor="middle" fill="#D9483B" fill-opacity=".85">☠</text>'
-    # token route through room centres and corridors, one stop per room
-    route = [(0, 432, 128), (.4, 432, 128), (1.4, 704, 128), (2.1, 704, 128), (3.0, 992, 128), (3.6, 992, 128), (4.1, 992, 256), (4.6, 1040, 352), (5.2, 1040, 352),
-             (5.8, 1184, 336), (6.3, 1280, 320), (T, 1280, 320)]
-    enter = [.4, 1.4, 3.0, 4.6, 6.3]
-    # fog: each room (and the corridor leading to it) is dark until the token walks in
-    lift = lambda t: a('opacity', [(0, .92), (max(t - .25, 0), .92), (t + .35, 0), (9.9, 0), (10.6, .92)], T)
-    for (x, y, w, h), t in zip(rooms, enter):
-        s += f'<rect x="{x - 4}" y="{y - 4}" width="{w + 8}" height="{h + 8}" rx="4" fill="{INK}">{lift(t)}</rect>'
-    for (x, y, w, h), t in zip(halls, [1.0, 2.6, 3.8, 5.8]):
-        s += f'<rect x="{x}" y="{y + 4 if h == 32 else y}" width="{w}" height="{h - 8 if h == 32 else h}" fill="{INK}">{lift(t)}</rect>'
-    # torch light + token
-    vis = a('opacity', [(0, 0), (.3, 1), (9.9, 1), (10.5, 0)], T)
-    s += f'<g>{vis}<circle r="70" fill="url(#gWarm)" opacity=".35">{move(route, T)}</circle><circle r="13" fill="{TEAL}" stroke="#0b0f14" stroke-opacity=".6" stroke-width="1.5">{move(route, T)}</circle></g>'
-    # the roll: a d20 pops over the boss room and lands on a natural 20
-    t_roll, t_crit = 6.8, 7.6
-    hx, hy, R = 1312, 236, 34
+
+    # ---- upper path and the right side ----
+    halls = [((256, 80, 96, 32), .9), ((512, 80, 128, 32), 3.0), ((1120, 144, 64, 32), 6.0),
+             ((640, 352, 128, 32), 3.6), ((960, 320, 224, 32), 5.4)]
+    rooms = [((352, 32, 160, 128), 1.2), ((928, 32, 192, 160), 4.7), ((768, 256, 192, 160), 3.9), ((1184, 128, 224, 256), 6.3)]
+    for r, _ in halls: s += hall(*r)
+    s += room(96, 32, 160, 128)                     # entrance, always lit
+    for r, _ in rooms: s += room(*r)
+    # R2 is drawn wall by wall: its right wall hides a secret door
+    s += hall(640, 32, 192, 128).replace('/>', ' rx="2"/>')
+    s += f'<path d="M832,112 L832,160 L640,160 L640,32 L832,32 L832,80" fill="none" stroke="{WALL}" stroke-opacity=".75" stroke-width="3"/>'
+    s += f'<rect x="832" y="80" width="96" height="32" fill="{FLOOR}" fill-opacity=".55" stroke="{GOLD}" stroke-opacity=".6" stroke-dasharray="4 5"/>'
+    s += f'<line x1="832" y1="78" x2="832" y2="114" stroke="{WALL}" stroke-opacity=".75" stroke-width="3">{a("opacity", [(0, 1), (4.0, 1), (4.3, 0), (11.0, 0), (11.01, 1)], T)}</line>'
+    s += f'<line x1="832" y1="78" x2="832" y2="114" stroke="{GOLD}" stroke-width="5" stroke-linecap="round">{a("opacity", [(0, 0), (3.7, 0), (3.85, 1), (4.3, 0)], T)}</line>'
+    s += f'<rect x="704" y="64" width="32" height="32" rx="3" fill="none" stroke="{WALL}" stroke-opacity=".5"/>'
+    # mimic: a chest in R1 that bites back
+    mx, my = 480, 96
+    s += (f'<g>{a("opacity", [(0, 1), (2.5, 1), (2.7, 0), (11.0, 0), (11.01, 1)], T)}'
+          f'<rect x="{mx - 14}" y="{my - 11}" width="28" height="22" rx="3" fill="#6b4a1f" stroke="{GOLD}" stroke-width="1.5">{a("fill", [(0, "#6b4a1f"), (1.55, "#6b4a1f"), (1.6, "#8f2a20")], T, mode="discrete")}</rect>'
+          f'<line x1="{mx - 14}" y1="{my - 3}" x2="{mx + 14}" y2="{my - 3}" stroke="{GOLD}" stroke-width="1.5"/>'
+          f'<polyline points="{mx - 12},{my - 3} {mx - 8},{my + 4} {mx - 4},{my - 3} {mx},{my + 4} {mx + 4},{my - 3} {mx + 8},{my + 4} {mx + 12},{my - 3}" fill="none" stroke="#FFF6DC" stroke-width="1.5">'
+          f'{a("opacity", [(0, 0), (1.55, 0), (1.6, 1)], T)}</polyline></g>')
+    # spike trap in R6, on P2's way
+    for k in range(3):
+        tx, ty = 816 + 32 * k, 352
+        s += (f'<g>{a("opacity", [(0, .0), (4.25, 0), (4.3, 1), (4.9, .45), (10.4, .45), (10.6, 0)], T)}'
+              f'<rect x="{tx + 2}" y="{ty + 2}" width="28" height="28" rx="2" fill="{RED}" fill-opacity=".2"/>'
+              + ''.join(f'<path d="M{tx + dx},{ty + 24} L{tx + dx + 4},{ty + 10} L{tx + dx + 8},{ty + 24} Z" fill="{RED}" fill-opacity=".85"/>' for dx in (4, 12, 20))
+              + '</g>')
+    # foes revealed with their room: skeleton ambush in R3, the boss
+    s += foe(1056, 96, 14, 'S', 4.85, 5.55)
+    s += foe(1344, 256, 22, 'B', 6.3, 8.4, pop=False)
+    for r, t in rooms: s += fog_room(*r, t)
+    for r, t in halls: s += fog_hall(*r, t)
+    s += fog_room(640, 32, 192, 128, 3.2)
+    s += f'<rect x="834" y="76" width="94" height="40" fill="{INK}">{lift(4.1)}</rect>'   # secret passage: hide its outline too
+
+    # ---- the party ----
+    p1 = [(0, 160, 96), (.6, 160, 96), (1.5, 432, 96), (1.75, 400, 96), (2.2, 400, 96), (2.35, 448, 96), (2.8, 448, 96),
+          (3.6, 736, 96), (4.3, 736, 96), (5.0, 976, 112), (5.8, 976, 112), (6.2, 1088, 160), (6.8, 1248, 192), (10.8, 1248, 192), (11.2, 160, 96)]
+    p2 = [(0, 208, 96), (.6, 208, 96), (1.0, 176, 208), (1.7, 192, 336), (2.0, 192, 336), (2.4, 320, 368), (3.0, 528, 368), (3.3, 528, 368),
+          (4.25, 832, 368), (4.45, 848, 336), (4.65, 880, 344), (5.4, 880, 344), (5.6, 944, 336), (6.6, 1248, 320), (10.8, 1248, 320), (11.2, 208, 96)]
+    vis = a('opacity', [(0, 1), (10.4, 1), (10.7, 0), (11.4, 0), (11.8, 1)], T)
+    for route, lbl in ((p1, 'P1'), (p2, 'P2')):
+        s += (f'<g>{vis}<circle r="64" fill="url(#gWarm)" opacity=".3">{move(route, T)}</circle>'
+              f'<circle r="14" fill="{TEAL}" stroke="#0b0f14" stroke-opacity=".6" stroke-width="1.5">{move(route, T)}</circle>'
+              f'<text font-size="11" font-weight="900" font-family="Inter,Arial" text-anchor="middle" dominant-baseline="central" fill="#0b0f14">'
+              f'{a("x", [(t, x) for t, x, y in route], T, spline=EASE)}{a("y", [(t, y) for t, x, y in route], T, spline=EASE)}{lbl}</text></g>')
+    # surprise beats
+    s += bang(400, 68, 1.6) + slash(400, 96, 0, 2.3) + burst(mx, my, 2.5, '#FFB4A8')
+    s += f'<text x="832" y="66" font-size="16" fill="{GOLD}" text-anchor="middle">✦{a("opacity", [(0, 0), (3.8, 0), (3.9, 1), (4.5, 0)], T)}</text>'
+    s += bang(976, 84, 4.95) + slash(976, 112, -20, 5.4) + burst(1056, 96, 5.55, '#FFB4A8')
+    s += bang(832, 340, 4.3)
+    # the roll: a d20 between the party lands on a natural 20, the boss falls
+    t_roll, t_crit = 7.0, 7.8
+    hx, hy, R = 1248, 256, 30
     hexp = ' '.join(f'{hx + R * math.cos(math.radians(90 + 60 * k)):.1f},{hy + R * math.sin(math.radians(90 + 60 * k)):.1f}' for k in range(6))
-    s += (f'<g>{a("opacity", [(0, 0), (t_roll, 0), (t_roll + .2, 1), (9.9, 1), (10.4, 0)], T)}'
-          f'<animateTransform attributeName="transform" type="rotate" dur="{T}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;{t_roll / T:.4f};{t_crit / T:.4f};1" '
+    s += (f'<g>{a("opacity", [(0, 0), (t_roll, 0), (t_roll + .2, 1), (10.2, 1), (10.6, 0)], T)}'
+          f'<animateTransform attributeName="transform" type="rotate" dur="{T:g}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;{t_roll / T:.4f};{t_crit / T:.4f};1" '
           f'values="-540 {hx} {hy};-540 {hx} {hy};0 {hx} {hy};0 {hx} {hy}" keySplines="0 0 1 1;.2 .7 .3 1;0 0 1 1"/>'
-          f'<polygon points="{hexp}" fill="#141012" fill-opacity=".85" stroke="{GOLD}" stroke-width="2.5"/>'
-          f'<text x="{hx}" y="{hy + 8}" font-size="22" font-weight="900" font-family="Inter,Arial" text-anchor="middle" fill="{GOLD}">20</text></g>')
-    s += f'<circle cx="{hx}" cy="{hy}" fill="none" stroke="{GOLD}" stroke-width="2.5">{a("r", [(0, 30), (t_crit, 30), (t_crit + .8, 90)], T)}{a("opacity", [(0, 0), (t_crit - .01, 0), (t_crit, 1), (t_crit + .8, 0)], T)}</circle>'
-    for k in range(8):
-        ang = k / 8 * math.tau
-        s += f'<text font-size="14" fill="{GOLD}" text-anchor="middle">✦{a("x", [(0, hx), (t_crit, hx), (t_crit + .7, hx + 60 * math.cos(ang))], T)}{a("y", [(0, hy + 5), (t_crit, hy + 5), (t_crit + .7, hy + 5 + 60 * math.sin(ang))], T)}{a("opacity", [(0, 0), (t_crit - .01, 0), (t_crit + .05, 1), (t_crit + .7, 0)], T)}</text>'
+          f'<polygon points="{hexp}" fill="#141012" fill-opacity=".9" stroke="{GOLD}" stroke-width="2.5"/>'
+          f'<text x="{hx}" y="{hy + 7}" font-size="20" font-weight="900" font-family="Inter,Arial" text-anchor="middle" fill="{GOLD}">20</text></g>')
+    s += f'<circle cx="{hx}" cy="{hy}" fill="none" stroke="{GOLD}" stroke-width="2.5">{a("r", [(0, 28), (t_crit, 28), (t_crit + .8, 84)], T)}{a("opacity", [(0, 0), (t_crit - .01, 0), (t_crit, 1), (t_crit + .8, 0)], T)}</circle>'
+    s += slash(1248, 192, 30, 8.1) + slash(1248, 320, -30, 8.2) + burst(1344, 256, 8.4, '#FFE6B0') + burst(1344, 256, 8.45, GOLD)
     return s
 
 
-SCENES = {'blight': blight, 'fable-pushpull': fable_pushpull, 'hotwheels': hotwheels, 'paw-notes': paw_notes, 'ship-factory': ship_factory, 'dnd-dungeon': dnd_dungeon}
+SCENES = {'blight': blight, 'fable-pushpull': fable_pushpull, 'hotwheels': hotwheels, 'paw-notes': paw_notes, 'ship-stealth': ship_stealth, 'dnd-multipath': dnd_multipath}
 
 
 def header_scene(name):

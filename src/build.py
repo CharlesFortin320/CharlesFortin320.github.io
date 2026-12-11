@@ -117,7 +117,7 @@ home_edits = [
     ('<div class="loop">▶ 4 S LOOP · MP4</div>', '<sc-if value="{{ q.hasVideo }}" hint-placeholder-val="{{ false }}"><video class="qvid" src="{{ q.video }}" muted loop playsinline preload="none" aria-hidden="true"></video></sc-if>'),
     # Lv601 card: no public assets yet
     ("{ cat:'aaa', kind:'map', meta:'ACTION-ADVENTURE', badge:'LV. 601', title:'The Spaceship Factory',",
-     "{ cat:'aaa', kind:'seal', seal:'CASE\\nSTUDY\\nSOON', meta:'ACTION-ADVENTURE · AA', badge:'LV. 601', title:'The Spaceship Factory',"),
+     "{ cat:'aaa', kind:'seal', url:'the-spaceship-factory.html', seal:'CASE\\nSTUDY\\nSOON', meta:'ACTION-ADVENTURE · AA', badge:'LV. 601', title:'The Spaceship Factory',"),
     ("{ cat:'mobile', kind:'img', img:'img-hwu',", "{ cat:'mobile', kind:'img', img:'img-hwu', video:'assets/video/hwu_loop.mp4', url:'hot-wheels-unlimited.html',"),
     ('style="height:190px"', 'style="aspect-ratio:16/9"'),
     ('class="mv" style="height:190px;', 'class="mv" style="aspect-ratio:16/9;'),
@@ -129,6 +129,7 @@ home_edits = [
     ("{ cat:'aaa', kind:'trailer', bg:'linear-gradient(135deg,#2a2f22", "{ cat:'aaa', kind:'trailer', url:'fable.html', bg:'linear-gradient(135deg,#2a2f22"),
     ("{ cat:'mobile', kind:'img', img:'img-pprw',", "{ cat:'mobile', kind:'img', img:'img-pprw', video:'assets/video/pprw_loop.mp4', url:'paw-patrol-rescue-world.html',"),
     ("{ cat:'arcade', kind:'img', img:'img-storm',", "{ cat:'arcade', kind:'img', img:'img-storm', url:'storm.html',"),
+    ("{ cat:'side', kind:'seal', seal:'TABLE\\nTOP',", "{ cat:'side', kind:'seal', url:'dnd-campaign.html', seal:'TABLE\\nTOP',"),
 
     ("isSeal: q.kind === 'seal',", "isSeal: q.kind === 'seal', hasVideo: !!q.video, hasPage: !!q.url, url: q.url || 'about.html',"),
     ('<a href="#quests" style="color:#eef1f6;text-decoration:none">Projects</a>\n<a href="#sheet" style="color:#9aa3b2;text-decoration:none">Skills</a>\n<a href="#party" style="color:#9aa3b2;text-decoration:none">Leadership</a>\n',
