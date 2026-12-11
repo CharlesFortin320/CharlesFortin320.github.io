@@ -400,7 +400,82 @@ def dnd_dungeon():
     return s
 
 
-SCENES = {'blight': blight, 'fable-pushpull': fable_pushpull, 'hotwheels': hotwheels, 'paw-notes': paw_notes, 'ship-factory': ship_factory, 'dnd-dungeon': dnd_dungeon}
+# ---------------- Spaceship Factory B: stealth run, P1 crosses the factory floor unseen (12 s) ----------------
+def ship_stealth():
+    """Same top-down language as Blight: grid cover, units as letter tokens.
+    P1 hides behind crates, slips behind a patrol, times a security camera's
+    sweep and leaves by the exit just as the last guard turns. Generic level
+    furniture only: nothing from the real level is shown."""
+    T = 12.0
+    RED = '#D9483B'
+    s = DEFS
+    s += '@@OVER@@'
+    s += (f'<defs><radialGradient id="gCone" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="176">'
+          f'<stop offset="0" stop-color="{RED}" stop-opacity=".42"/><stop offset="1" stop-color="{RED}" stop-opacity=".04"/></radialGradient></defs>')
+    def tf(kind, stops, spline=EASE):
+        if stops[0][0] > 0: stops = [(0, stops[0][1])] + stops
+        if stops[-1][0] < T: stops = stops + [(T, stops[-1][1])]
+        kt = ';'.join(f'{t / T:.4f}' for t, _ in stops)
+        vs = ';'.join(str(v) for _, v in stops)
+        return (f'<animateTransform attributeName="transform" type="{kind}" dur="{T:g}s" repeatCount="indefinite" calcMode="spline" '
+                f'keyTimes="{kt}" values="{vs}" keySplines="{";".join([spline] * (len(stops) - 1))}"/>')
+    def cone(L, half):
+        x, y = L * math.cos(math.radians(half)), L * math.sin(math.radians(half))
+        return (f'<path d="M0,0 L{x:.1f},{-y:.1f} A{L},{L} 0 0 1 {x:.1f},{y:.1f} Z" fill="url(#gCone)" '
+                f'stroke="{RED}" stroke-opacity=".35" stroke-width="1"/>')
+    def token(r, core, letter, ink='#0b0f14', grad='gRed'):
+        return (f'<circle r="{r * 2.2}" fill="url(#{grad})" opacity=".55"/>'
+                f'<circle r="{r}" fill="{core}" stroke="#0b0f14" stroke-opacity=".6" stroke-width="1.5"/>'
+                f'<text font-size="{11 if len(letter) > 1 else 13}" font-weight="900" font-family="Inter,Arial" text-anchor="middle" dominant-baseline="central" fill="{ink}">{letter}</text>')
+    def guard(pos, ang, extra=''):
+        """pos: (t, x, y), ang: (t, degrees; 0 = right, 90 = down). The cone turns, the token stays upright."""
+        return (f'<g>{tf("translate", [(t, f"{x} {y}") for t, x, y in pos])}'
+                f'<g>{tf("rotate", ang)}{cone(128, 25)}</g>{token(15, "#B23A2E", "G")}{extra}</g>')
+    # ---- level furniture: cover crates, machines, the exit ----
+    crates = [(256, 64, 32, 64), (800, 64, 32, 64), (1056, 256, 32, 64)]
+    deco = [(640, 32, 64, 32), (960, 352, 64, 32), (1280, 64, 64, 32), (1280, 352, 64, 32)]
+    for x, y, w, h in deco:
+        s += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#232a3a" fill-opacity=".7" stroke="#ffffff" stroke-opacity=".1"/>'
+    for x, y, w, h in crates:
+        s += (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#2b3142" fill-opacity=".85" stroke="#ffffff" stroke-opacity=".18"/>'
+              f'<line x1="{x + 6}" y1="{y + 6}" x2="{x + w - 6}" y2="{y + h - 6}" stroke="#ffffff" stroke-opacity=".1"/>')
+    # exit door on the right wall, lights up when P1 reaches it
+    s += f'<rect x="1400" y="192" width="12" height="64" rx="3" fill="{TEAL}" fill-opacity=".35" stroke="{TEAL}" stroke-width="1.5"/>'
+    s += f'<circle cx="1406" cy="224" r="44" fill="url(#gTeal)">{a("opacity", [(0, 0), (8.7, 0), (9.0, .7), (9.8, 0)], T)}</circle>'
+    # ---- P1 route, drawn behind it as it goes ----
+    route = [(0, -32, 96), (1.0, 224, 96), (3.1, 224, 96), (4.2, 512, 96), (5.0, 768, 96), (5.6, 768, 96), (6.4, 864, 224),
+             (7.0, 1024, 288), (8.0, 1024, 288), (8.3, 1024, 224), (9.0, 1376, 224)]
+    pts = [(x, y) for _, x, y in route]
+    seg = [0.0]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        seg.append(seg[-1] + math.hypot(x1 - x0, y1 - y0))
+    prog = [(t, f'{1 - d / seg[-1]:.4f}') for (t, _, _), d in zip(route, seg)] + [(10.6, 0), (10.61, 1)]
+    s += (f'<polyline points="{" ".join(f"{x},{y}" for x, y in pts)}" fill="none" stroke="{TEAL}" stroke-width="3" stroke-linejoin="round" '
+          f'stroke-opacity=".45" pathLength="1" stroke-dasharray="1 1">{a("stroke-dashoffset", prog, T, spline=EASE)}'
+          f'{a("opacity", [(0, 1), (9.6, 1), (10.5, 0), (10.6, 0), (10.65, 1)], T)}</polyline>')
+    # ---- G1: patrol on the left, looks at the crate P1 hides behind, then walks away ----
+    s += guard([(0, 576, 160), (1.5, 416, 160), (3.0, 416, 160), (4.0, 576, 160)],
+               [(0, 180), (1.6, 180), (2.0, 155), (2.5, 205), (2.8, 180), (3.0, 0), (6.0, 0), (6.3, 180)])
+    # ---- security camera on the top wall, sweeping (P1 dashes while it looks right) ----
+    cx, cy = 928, 32
+    s += f'<line x1="{cx}" y1="0" x2="{cx}" y2="{cy}" stroke="#ffffff" stroke-opacity=".25" stroke-width="3"/>'
+    cam = [(t, f'{ang} {cx} {cy}') for t, ang in [(0, 135), (2, 45), (4, 135), (6, 45), (8, 135), (10, 45), (12, 135)]]
+    s += f'<g>{tf("rotate", cam)}<g transform="translate({cx},{cy})">{cone(176, 22)}<rect x="-6" y="-7" width="18" height="14" rx="3" fill="#2b3142" stroke="#ffffff" stroke-opacity=".35"/></g></g>'
+    s += f'<circle cx="{cx}" cy="{cy}" r="3" fill="{RED}">{a("opacity", [(0, 1), (.5, .2), (1, 1), (1.5, .2), (2, 1), (2.5, .2), (3, 1), (3.5, .2), (4, 1), (4.5, .2), (5, 1), (5.5, .2), (6, 1), (6.5, .2), (7, 1), (7.5, .2), (8, 1), (8.5, .2), (9, 1), (9.5, .2), (10, 1), (10.5, .2), (11, 1), (11.5, .2)], T)}</circle>'
+    # ---- G2: vertical patrol on the right; turns toward the exit just after it closes ----
+    huh = (f'<text y="-30" font-size="22" font-weight="900" font-family="Inter,Arial" text-anchor="middle" fill="{GOLD}">?'
+           f'{a("opacity", [(0, 0), (9.25, 0), (9.35, 1), (10.0, 1), (10.3, 0)], T)}</text>')
+    s += guard([(0, 1184, 288), (1.4, 1184, 96), (1.7, 1184, 96), (4.0, 1184, 384), (4.3, 1184, 384), (6.0, 1184, 128), (6.3, 1184, 128),
+                (8.0, 1184, 384), (10.0, 1184, 384), (12.0, 1184, 288)],
+               [(0, -90), (1.4, -90), (1.7, -270), (4.0, -270), (4.3, -90), (6.0, -90), (6.3, -270), (9.0, -270), (9.3, -360), (9.9, -360), (10.2, -450)], huh)
+    # ---- P1 ----
+    pmove = route + [(11.0, 1376, 224), (11.01, -32, 96)]
+    s += (f'<g>{tf("translate", [(t, f"{x} {y}") for t, x, y in pmove])}'
+          f'<g>{a("opacity", [(0, 1), (9.0, 1), (9.3, 0), (11.5, 0), (11.6, 1)], T)}{token(16, TEAL, "P1", grad="gTeal")}</g></g>')
+    return s
+
+
+SCENES = {'blight': blight, 'fable-pushpull': fable_pushpull, 'hotwheels': hotwheels, 'paw-notes': paw_notes, 'ship-factory': ship_factory, 'ship-stealth': ship_stealth, 'dnd-dungeon': dnd_dungeon}
 
 
 def header_scene(name):
