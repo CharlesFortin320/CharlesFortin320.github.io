@@ -8,6 +8,7 @@ A scene returns its markup; the text '@@OVER@@' splits it in two layers:
   back  = drawn under the shade (right-hand art)
   over  = drawn above the shade, under the text (art that lives beside the title)
 Approved in the canvas on 2026-12-10: Blight (7 s fight), Fable (push-pull room).
+Hot Wheels (track builder, 11 s) and PAW Patrol (note sequencer, 9 s) approved the same day.
 Pure SMIL; header-scene.js only pauses it for reduced motion.
 """
 import math
@@ -144,7 +145,153 @@ def fable_pushpull():
     return s
 
 
-SCENES = {'blight': blight, 'fable-pushpull': fable_pushpull}
+# ---------------- Hot Wheels: finish the track, then race it (11 s) ----------------
+def hotwheels():
+    T = 11.0
+    U, ox, oy = 64, 64, 32
+    P = lambda c, r: (ox + c * U + U / 2, oy + r * U + U / 2)
+    OLD, NEW = '#E07A2E', '#FFD54A'
+    s = DEFS + '@@OVER@@'
+    # flat tiles, same language as the Blight cover blocks: thin outline, translucent fill, small radius
+    def tile(c, r, col, fo=.32):
+        x, y = ox + c * U, oy + r * U
+        return f'<rect x="{x + 3}" y="{y + 3}" width="{U - 6}" height="{U - 6}" rx="3" fill="{col}" fill-opacity="{fo}" stroke="{col}" stroke-opacity=".9" stroke-width="1.5"/>'
+    # the whole route, in driving order; None marks where a placed piece goes
+    A = [(0, 0), (1, 0), (1, 1), (2, 1), (3, 1)]
+    P1 = [(4, 1), (5, 1)]                                   # straight, 2 tiles
+    B = [(6, 1), (6, 0), (7, 0), (8, 0)]
+    P2 = [(9, 0), (10, 0), (10, 1)]                         # elbow, 3 tiles
+    C = [(10, 2), (11, 2), (12, 2), (12, 1), (13, 1), (14, 1)]
+    P3 = [(15, 1)]                                          # catapult, last piece
+    D = [(18, 3), (19, 3), (19, 4), (20, 4)]                # landing, after the pit
+    for c, r in A + B + C + D:
+        s += tile(c, r, OLD)
+    # the pit: a hatched no-go zone the car can only cross by air
+    px, py, pw, ph = ox + 16 * U, oy, 2 * U, 6 * U
+    s += f'<clipPath id="hwPit"><rect x="{px + 4}" y="{py + 4}" width="{pw - 8}" height="{ph - 8}" rx="3"/></clipPath>'
+    s += f'<rect x="{px + 4}" y="{py + 4}" width="{pw - 8}" height="{ph - 8}" rx="3" fill="#050b16" fill-opacity=".55" stroke="#D9483B" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="6 6"/>'
+    s += '<g clip-path="url(#hwPit)">' + ''.join(f'<line x1="{px + k * 24}" y1="{py}" x2="{px + k * 24 + ph}" y2="{py + ph}" stroke="#D9483B" stroke-opacity=".14" stroke-width="6"/>' for k in range(-17, 6)) + '</g>'
+    # lane: a faint dotted centre line along the finished route
+    lane = [P(c, r) for c, r in A + P1 + B + P2 + C + P3]
+    s += f'<polyline points="{" ".join(f"{x:g},{y:g}" for x, y in lane)}" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>'
+    s += f'<polyline points="{" ".join(f"{x:g},{y:g}" for x, y in [P(c, r) for c, r in D])}" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>'
+    # finish: one thin line across the last tile, it brightens when the car crosses
+    fx = ox + 20 * U + U / 2
+    t_end = 9.4
+    s += f'<line x1="{fx}" y1="{oy + 4 * U + 8}" x2="{fx}" y2="{oy + 5 * U - 8}" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 4">{a("stroke-opacity", [(0, .45), (t_end - .1, .45), (t_end, 1), (t_end + .9, .45)], T)}</line>'
+    s += f'<circle cx="{fx}" cy="{oy + 4.5 * U}" fill="none" stroke="#ffffff" stroke-width="1.5">{a("r", [(0, 8), (t_end, 8), (t_end + .7, 40)], T)}{a("opacity", [(0, 0), (t_end - .01, 0), (t_end, .6), (t_end + .7, 0)], T)}</circle>'
+    fade = [(10.2, 1), (10.7, 0)]
+    def piece(cells, t0, extra=''):
+        body = ''.join(tile(c, r, NEW, .42) for c, r in cells) + extra
+        drop = (f'<animateTransform attributeName="transform" type="translate" dur="{T}s" repeatCount="indefinite" calcMode="spline" '
+                f'keyTimes="0;{t0 / T:.4f};{(t0 + .45) / T:.4f};1" values="0 -48;0 -48;0 0;0 0" keySplines="0 0 1 1;.3 1.3 .5 1;0 0 1 1"/>')
+        flash = ''.join(f'<rect x="{ox + c * U + 1}" y="{oy + r * U + 1}" width="{U - 2}" height="{U - 2}" rx="4" fill="none" stroke="#FFF6DC" stroke-width="2">{a("opacity", [(0, 0), (t0 + .4, 0), (t0 + .45, 1), (t0 + .9, 0)], T)}</rect>' for c, r in cells)
+        return f'<g>{a("opacity", [(0, 0), (t0, 0), (t0 + .2, 1)] + fade, T)}<g>{drop}{body}</g>{flash}</g>'
+    s += piece(P1, .5)
+    s += piece(P2, 1.3)
+    t_go, t_launch, t_air, t_land = 3.0, 7.2, 7.4, 8.4
+    cx0, cy0 = ox + 15 * U, oy + 1 * U
+    hinge = f'{cx0 + 10} {cy0 + 40}'
+    arm = (f'<g><animateTransform attributeName="transform" type="rotate" dur="{T}s" repeatCount="indefinite" calcMode="spline" '
+           f'keyTimes="0;{t_launch / T:.4f};{t_air / T:.4f};{(t_air + .8) / T:.4f};1" values="0 {hinge};0 {hinge};-40 {hinge};0 {hinge};0 {hinge}" '
+           f'keySplines="0 0 1 1;.2 .9 .3 1;.45 0 .55 1;0 0 1 1"/>'
+           f'<rect x="{cx0 + 8}" y="{cy0 + 36}" width="50" height="8" rx="2" fill="{NEW}" fill-opacity=".25" stroke="#FFF6DC" stroke-width="1.5"/>'
+           f'<circle cx="{cx0 + 10}" cy="{cy0 + 40}" r="3.5" fill="#FFF6DC"/></g>')
+    s += piece(P3, 2.1, arm)
+    # the car: ground run (steady), launch arc over the pit, landing, roll to the finish
+    g1 = lane
+    land, end = P(18, 3), (fx + 24, oy + 4.5 * U)
+    g3 = [land, P(19, 3), P(19, 4), end]
+    ctrl = ((g1[-1][0] + land[0]) / 2, oy - 48)
+    def qlen(p0, c, p1, n=200):
+        pts = [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1]) for t in (k / n for k in range(n + 1))]
+        return sum(math.dist(pts[k], pts[k + 1]) for k in range(n))
+    pl = lambda pts: sum(math.dist(pts[k], pts[k + 1]) for k in range(len(pts) - 1))
+    L1, L2, L3 = pl(g1), qlen(g1[-1], ctrl, land), pl(g3)
+    Lt = L1 + L2 + L3
+    path = ('M' + ' L'.join(f'{x:g},{y:g}' for x, y in g1) + f' Q{ctrl[0]:g},{ctrl[1]:g} {land[0]:g},{land[1]:g} '
+            + ' '.join(f'L{x:g},{y:g}' for x, y in g3[1:]))
+    f1, f2 = L1 / Lt, (L1 + L2) / Lt
+    kt = [0, t_go, t_launch, t_air, t_land, t_end + .25, T]
+    kp = [0, 0, f1, f1, f2, 1, 1]
+    motion = (f'<animateMotion dur="{T}s" repeatCount="indefinite" path="{path}" calcMode="spline" keyTimes="{";".join(f"{t / T:.4f}" for t in kt)}" '
+              f'keyPoints="{";".join(f"{k:.4f}" for k in kp)}" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;.3 .1 .7 .9;.2 .6 .4 1;0 0 1 1"/>')
+    # tile glow: each tile lights up as the car rolls over it (ground run is linear, landing roll eases out)
+    def bez_x_for_y(y, x1, y1, x2, y2):
+        lo, hi = 0.0, 1.0
+        for _ in range(40):
+            u = (lo + hi) / 2
+            by = 3 * (1 - u) ** 2 * u * y1 + 3 * (1 - u) * u * u * y2 + u ** 3
+            lo, hi = (u, hi) if by < y else (lo, u)
+        return 3 * (1 - u) ** 2 * u * x1 + 3 * (1 - u) * u * u * x2 + u ** 3
+    def glow(c, r, t, col):
+        x, y = P(c, r)
+        return (f'<rect x="{x - U / 2 + 1}" y="{y - U / 2 + 1}" width="{U - 2}" height="{U - 2}" rx="4" fill="url(#gGold)" stroke="#FFF6DC" stroke-width="2">'
+                f'{a("opacity", [(0, 0), (t - .08, 0), (t, .75), (t + .9, 0)], T)}</rect>')
+    d = 0.0
+    route = A + P1 + B + P2 + C + P3
+    for k, (c, r) in enumerate(route):
+        if k: d += math.dist(P(*route[k - 1]), P(c, r))
+        s += glow(c, r, t_go + d / L1 * (t_launch - t_go), NEW)
+    d = 0.0
+    for k, (c, r) in enumerate(D):
+        if k: d += math.dist(P(*D[k - 1]), P(c, r))
+        y = d / L3
+        s += glow(c, r, t_land + bez_x_for_y(y, .2, .6, .4, 1) * (t_end + .25 - t_land), OLD)
+    vis = a('opacity', [(0, 0), (t_go - .3, 0), (t_go, 1), (10.2, 1), (10.7, 0)], T)
+    s += f'<g>{vis}<circle r="30" fill="url(#gTeal)" opacity=".55"/><circle r="13" fill="{TEAL}" stroke="#0b0f14" stroke-opacity=".6" stroke-width="1.5"/>{motion}</g>'
+    for k in range(6):
+        ang = math.pi + k / 5 * math.pi
+        s += (f'<circle cx="{land[0]}" cy="{land[1]}" r="2.5" fill="#FFF6DC">{a("cx", [(0, land[0]), (t_land, land[0]), (t_land + .4, land[0] + 28 * math.cos(ang))], T)}'
+              f'{a("cy", [(0, land[1]), (t_land, land[1]), (t_land + .4, land[1] + 28 * math.sin(ang))], T)}{a("opacity", [(0, 0), (t_land - .01, 0), (t_land, 1), (t_land + .4, 0)], T)}</circle>')
+    return s
+
+
+# ---------------- PAW Patrol: notes on a sequencer grid, a playhead plays them (9 s) ----------------
+def paw_notes():
+    T = 9.0
+    U, ox, oy, cols, rows = 64, 64, 32, 20, 6
+    COLS = ['#FF6B9A', '#FFC83D', '#2EC4B6', '#7C8CFF', '#FF8A3D', '#9BE15D']
+    s = DEFS   # staff goes in the back layer: the over layer is masked, and a mask would cut the endless lines
+    # sequencer frame: pitch rows, a stronger line every 4 steps (one bar)
+    # staff: pitch rows run edge to edge (the SVG overflows the board, so they never end)
+    FAR = 4000
+    for r in range(rows):
+        if r % 2 == 0:
+            s += f'<rect x="{-FAR}" y="{oy + r * U}" width="{2 * FAR + W}" height="{U}" fill="#ffffff" fill-opacity=".035"/>'
+    for r in range(rows + 1):
+        s += f'<line x1="{-FAR}" y1="{oy + r * U}" x2="{W + FAR}" y2="{oy + r * U}" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.5"/>'
+    for c in range(0, cols + 1, 4):
+        s += f'<line x1="{ox + c * U}" y1="{oy}" x2="{ox + c * U}" y2="{oy + rows * U}" stroke="#ffffff" stroke-opacity=".16" stroke-width="2"/>'
+    s += '@@OVER@@'
+    s += '<defs>' + ''.join(f'<radialGradient id="pawG{k}"><stop offset="0" stop-color="{c}" stop-opacity=".9"/><stop offset=".4" stop-color="{c}" stop-opacity=".45"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>' for k, c in enumerate(COLS)) + '</defs>'
+    melody = [4, 3, 2, None, 1, 2, 3, None, 4, 2, 0, None, 1, 3, 5, None, 2, 1, 0, 0]
+    notes = [(c, r) for c, r in enumerate(melody) if r is not None] + [(8, 5), (16, 4), (10, 2)]
+    notes.sort()
+    t_sweep0, t_sweep1 = 2.8, 7.8
+    x0, x1 = ox, ox + cols * U
+    for k, (c, r) in enumerate(notes):
+        cx, cy = ox + c * U + U / 2, oy + r * U + U / 2
+        col = COLS[r]
+        tin = .2 + k * (2.2 / len(notes))
+        th = t_sweep0 + (cx - x0) / (x1 - x0) * (t_sweep1 - t_sweep0)
+        s += (f'<g>{a("opacity", [(0, 0), (tin, 0), (tin + .15, 1), (8.2, 1), (8.7, 0)], T)}'
+              f'<circle cx="{cx}" cy="{cy}" r="58" fill="url(#pawG{r})">{a("opacity", [(0, 0), (th - .02, 0), (th + .08, 1), (th + .9, 0)], T)}</circle>'
+              f'<circle cx="{cx}" cy="{cy}" fill="{col}" fill-opacity=".35">{a("r", [(0, 0), (tin, 0), (th, 26), (th + .05, 26), (th + .5, 0)], T)}{a("opacity", [(0, 0), (th - .01, 0), (th, 1), (th + .5, 0)], T)}</circle>'
+              f'<circle cx="{cx}" cy="{cy}" fill="{col}" stroke="#ffffff" stroke-opacity=".7" stroke-width="2">'
+              f'{a("r", [(0, 0), (tin, 0), (tin + .18, 21), (tin + .3, 17), (th, 17), (th + .08, 23), (th + .35, 17)], T)}</circle>'
+              f'<circle cx="{cx}" cy="{cy}" fill="none" stroke="{col}" stroke-width="2.5">{a("r", [(0, 17), (th, 17), (th + .6, 48)], T)}{a("opacity", [(0, 0), (th - .01, 0), (th, 1), (th + .6, 0)], T)}</circle>'
+              f'<text x="{cx}" font-size="18" font-weight="700" text-anchor="middle" fill="{col}">♪{a("y", [(0, cy - 26), (th, cy - 26), (th + .7, cy - 62)], T)}{a("opacity", [(0, 0), (th, 0), (th + .1, 1), (th + .7, 0)], T)}</text></g>')
+    # playhead
+    vis = [(0, 0), (t_sweep0 - .15, 0), (t_sweep0, 1), (t_sweep1, 1), (t_sweep1 + .2, 0)]
+    xs = [(0, x0), (t_sweep0, x0), (t_sweep1, x1), (T, x1)]
+    s += f'<rect y="{oy}" width="{U}" height="{rows * U}" fill="#ffffff" fill-opacity=".07">{a("x", [(t, x - U) for t, x in xs], T)}{a("opacity", vis, T)}</rect>'
+    s += f'<line y1="{oy - 8}" y2="{oy + rows * U + 8}" stroke="#FFF6DC" stroke-width="3" stroke-linecap="round">{a("x1", xs, T)}{a("x2", xs, T)}{a("opacity", vis, T)}</line>'
+    s += f'<path d="M-9,{oy - 14} L9,{oy - 14} L0,{oy - 2} Z" fill="#FFF6DC">{a("opacity", vis, T)}<animateTransform attributeName="transform" type="translate" dur="{T}s" repeatCount="indefinite" keyTimes="0;{t_sweep0 / T:.4f};{t_sweep1 / T:.4f};1" values="{x0} 0;{x0} 0;{x1} 0;{x1} 0"/></path>'
+    return s
+
+
+SCENES = {'blight': blight, 'fable-pushpull': fable_pushpull, 'hotwheels': hotwheels, 'paw-notes': paw_notes}
 
 
 def header_scene(name):

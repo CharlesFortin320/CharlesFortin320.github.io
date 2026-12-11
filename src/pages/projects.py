@@ -33,7 +33,7 @@ PROJECTS = [
        sections=[]),
 
   dict(slug='hot-wheels-unlimited', title='Hot Wheels Unlimited', meta='MOBILE · BUDGE STUDIOS', years='2020 – 2022', role='Game / Level Designer',
-       studio='Budge Studios', platform='iOS · Android', engine='Unity', hero='assets/img/hwu.jpg',
+       studio='Budge Studios', platform='iOS · Android', engine='Unity', hero='assets/img/hwu.jpg', scene='hotwheels', still=5.6, hero_bg='linear-gradient(135deg,#0b1830,#123d6e 50%,#1f73c4)',
        tagline='Build your own race tracks, drive on them, solve puzzles and win races to unlock new cars and track pieces.',
        intro='Hot Wheels Unlimited lets kids build and race tracks made of pieces inspired by the real toys. I designed puzzles, race tracks, toy-based track pieces and the hint system.',
        stats=[('80+', 'race tracks'), ('250+', 'puzzles'), ('4.4★', 'App Store, 157K ratings')],
@@ -74,7 +74,7 @@ PROJECTS = [
        ]),
 
   dict(slug='paw-patrol-rescue-world', title='PAW Patrol Rescue World', meta='MOBILE · BUDGE STUDIOS', years='2020 – 2022', role='Game / Level Designer',
-       studio='Budge Studios', platform='iOS · Android', engine='Unity · Maya', hero='assets/img/pprw.jpg',
+       studio='Budge Studios', platform='iOS · Android', engine='Unity · Maya', hero='assets/img/pprw.jpg', scene='paw-notes', still=5.4, hero_bg='linear-gradient(135deg,#17122e,#33205e 50%,#6a3aa0)',
        tagline='An open-world sandbox where players become the PAW Patrol pups and help Adventure Bay through good deeds.',
        intro='PAW Patrol Rescue World is a sandbox of small activities for four-year-olds. I designed open-world activities and built parts of Adventure Bay, from 2D sketch to 3D blockout. It was a team effort: every activity was refined with other designers and specialists.',
        stats=[('20+', 'open-world activities'), ('3+', 'mini-games'), ('4.3★', 'App Store, 577K ratings')],
@@ -158,7 +158,7 @@ def section_html(k, sec):
 
 def project_page(i, p):
     prev_p = PROJECTS[i - 1]; next_p = PROJECTS[(i + 1) % len(PROJECTS)]
-    hero_bg = (f"background:url({p['hero']}) center/cover" if p['hero'] else
+    hero_bg = (f"background:url({p['hero']}) center/cover" if p['hero'] and not p.get('scene') else
                "background:" + p.get('hero_bg', 'linear-gradient(135deg,#2a2f22,#4a5a3a 45%,#c9a35a)'))
     stats = ''.join(f'<div style="flex:1 1 180px;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:18px 20px"><div style="font-size:32px;font-weight:900;color:#f97316">{E(n)}</div><div style="color:#aab2bf;font-size:14px;margin-top:4px">{E(t)}</div></div>' for n, t in p['stats'])
     facts = ''.join(f'<div style="flex:1 1 160px"><div style="font-size:12px;letter-spacing:2px;color:#9aa3b2;font-weight:700">{k}</div><div style="font-size:17px;font-weight:800;margin-top:6px">{E(v)}</div></div>' for k, v in (('ROLE', p['role']), ('STUDIO', p['studio']), ('YEARS', p['years']), ('PLATFORM', p['platform']), ('TOOLS', p['engine'])))

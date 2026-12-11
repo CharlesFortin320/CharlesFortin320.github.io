@@ -41,6 +41,7 @@
   height: 460px;
   z-index: var(--cf-z-back);
   pointer-events: none;
+  overflow: visible;   /* art may run past the 1440 board (e.g. endless staff lines) */
 }
 .cf-hs__shade {
   background:
