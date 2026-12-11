@@ -1,4 +1,4 @@
-.d20card{background:var(--cf-surface);border:1px solid #ffffff17;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:box-shadow .4s,border-color .4s}
+.d20card{background:var(--cf-surface);border:1px solid var(--cf-line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:box-shadow .4s,border-color .4s}
 .d20eyebrow{font-size:12px;letter-spacing:3px;font-weight:800;color:var(--cf-gold)}
 .d20title{font-size:24px;line-height:1.2;font-weight:900;margin-top:6px;color:var(--cf-text)}
 .d20hint{font-size:15px;color:var(--cf-muted);margin-top:8px}
@@ -9,8 +9,8 @@
 .d20die{position:relative;z-index:2;width:132px;height:148px;border:none;background:none;padding:0;cursor:pointer;transition:transform .25s}
 .d20die:hover{transform:rotate(-6deg) scale(1.04)}
 .d20die:focus-visible{outline:2px solid var(--cf-gold);outline-offset:4px;border-radius:12px}
-.d20die svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 14px #0007)}
-.d20num{font:900 25px Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:#0005;stroke-width:1.5px;transform-box:fill-box;transform-origin:center}
+.d20die svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 14px color-mix(in srgb,var(--cf-black) 47%,transparent))}
+.d20num{font:900 25px Inter,sans-serif;fill:var(--cf-white);paint-order:stroke;stroke:color-mix(in srgb,var(--cf-black) 33%,transparent);stroke-width:1.5px;transform-box:fill-box;transform-origin:center}
 .d20num.pop{animation:d20pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes d20pop{0%{transform:scale(3.2);opacity:0}45%{opacity:1}100%{transform:scale(1)}}
 .d20die svg{will-change:transform}
@@ -25,7 +25,7 @@
 .d20fact{margin:0;font-size:20px;line-height:1.45;font-weight:500;font-style:italic;color:var(--cf-text);min-height:58px}
 .d20fact:not(:empty):before{content:"\201C";color:var(--cf-gold);font-weight:900;margin-right:2px}
 .d20card.is-done .d20fact:after{content:"\201D";color:var(--cf-gold);font-weight:900;margin-left:2px}
-.d20link{align-self:flex-start;font-size:14px;font-weight:800;color:var(--cf-accent);text-decoration:none;border-bottom:2px solid var(--cf-accent)55;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none}
+.d20link{align-self:flex-start;font-size:14px;font-weight:800;color:var(--cf-accent);text-decoration:none;border-bottom:2px solid color-mix(in srgb,var(--cf-accent) 33%,transparent);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none}
 .d20link.show{opacity:1;transform:none;pointer-events:auto}
 .d20link:hover{border-color:var(--cf-accent)}
 .d20foot{padding:0 22px 18px}
@@ -35,20 +35,20 @@
 .d20bar .seg:first-child b{border-radius:4px 0 0 4px}.d20bar .seg:last-child b{border-radius:0 4px 4px 0}
 .d20bar span{margin-top:6px;font-size:11px;letter-spacing:1px;color:var(--cf-muted);font-weight:800;white-space:nowrap}
 /* nat 20 */
-.d20rays{position:absolute;inset:-40px;z-index:1;border-radius:50%;opacity:0;pointer-events:none;background:repeating-conic-gradient(from 0deg,var(--cf-gold)55 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
-.d20card.is-crit{border-color:var(--cf-gold);box-shadow:0 0 0 1px var(--cf-gold)55,0 0 40px var(--cf-gold)33}
+.d20rays{position:absolute;inset:-40px;z-index:1;border-radius:50%;opacity:0;pointer-events:none;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--cf-gold) 33%,transparent) 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.d20card.is-crit{border-color:var(--cf-gold);box-shadow:0 0 0 1px color-mix(in srgb,var(--cf-gold) 33%,transparent),0 0 40px color-mix(in srgb,var(--cf-gold) 20%,transparent)}
 .d20card.is-crit .d20rays{opacity:1;animation:d20spin 6s linear infinite,d20fade .6s ease-out}
-.d20card.is-crit .d20die svg{filter:drop-shadow(0 0 18px var(--cf-gold)cc)}
+.d20card.is-crit .d20die svg{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--cf-gold) 80%,transparent))}
 @keyframes d20spin{to{transform:rotate(360deg)}}
 @keyframes d20fade{from{opacity:0;transform:scale(.4)}}
 .d20sparks{position:absolute;left:50%;top:50%;z-index:3;pointer-events:none}
 .d20sparks i{position:absolute;width:7px;height:7px;border-radius:2px;background:var(--cf-gold);opacity:0;animation:d20spark .9s ease-out forwards}
-.d20sparks i:nth-child(3n){background:#fff}.d20sparks i:nth-child(3n+1){background:var(--cf-accent)}
+.d20sparks i:nth-child(3n){background:var(--cf-white)}.d20sparks i:nth-child(3n+1){background:var(--cf-accent)}
 @keyframes d20spark{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg)}}
-.d20card.is-crit .d20label{text-shadow:0 0 12px var(--cf-gold)99}
+.d20card.is-crit .d20label{text-shadow:0 0 12px color-mix(in srgb,var(--cf-gold) 60%,transparent)}
 /* nat 1 */
-.d20bubble{position:absolute;z-index:3;left:-14px;top:-18px;background:#fff;color:var(--cf-bg);font:900 13px/1.05 Inter,sans-serif;letter-spacing:1px;text-align:center;padding:8px 10px;border-radius:14px;transform:rotate(-12deg) scale(0);opacity:0;pointer-events:none}
-.d20bubble:after{content:"";position:absolute;right:12px;bottom:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.d20bubble{position:absolute;z-index:3;left:-14px;top:-18px;background:var(--cf-white);color:var(--cf-bg);font:900 13px/1.05 Inter,sans-serif;letter-spacing:1px;text-align:center;padding:8px 10px;border-radius:14px;transform:rotate(-12deg) scale(0);opacity:0;pointer-events:none}
+.d20bubble:after{content:"";position:absolute;right:12px;bottom:-8px;border:8px solid transparent;border-top-color:var(--cf-white);border-bottom:0}
 .d20card.is-fail .d20bubble{animation:d20bubble .5s cubic-bezier(.2,1.6,.4,1) forwards}
 @keyframes d20bubble{to{transform:rotate(-12deg) scale(1);opacity:1}}
 .d20card.is-fail .d20die{animation:d20droop .7s ease-out forwards}
@@ -63,5 +63,5 @@
 .d20bar.rolling{opacity:.12}
 .d20bar.landed .seg span{opacity:.5}.d20bar.landed .seg.on span{color:var(--cf-text);opacity:1}
 .d20bar .seg b{transition:box-shadow .3s}
-.d20mark{position:absolute;z-index:2;top:-9px;left:0;width:3px;height:34px;margin-left:-1.5px;border-radius:2px;background:#fff;opacity:0;box-shadow:0 0 8px #ffffffaa;pointer-events:none}
+.d20mark{position:absolute;z-index:2;top:-9px;left:0;width:3px;height:34px;margin-left:-1.5px;border-radius:2px;background:var(--cf-white);opacity:0;box-shadow:0 0 8px color-mix(in srgb,var(--cf-white) 67%,transparent);pointer-events:none}
 .d20bar.landed .d20mark{opacity:1}

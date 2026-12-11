@@ -12,125 +12,125 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#12161f}
-a{color:#2EC4B6}a:hover{color:#5ED6CB}
-.gridbg{background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:32px 32px}
+body{margin:0;background:var(--cf-bg)}
+a{color:var(--cf-accent)}a:hover{color:var(--cf-accent-hi)}
+.gridbg{background-image:linear-gradient(var(--cf-grid) 1px,transparent 1px),linear-gradient(90deg,var(--cf-grid) 1px,transparent 1px);background-size:32px 32px}
 .img-hwu{background:url(assets/img/hwu.jpg) center/cover}
 .img-storm{background:url(assets/img/storm.jpg) center/cover}
 .img-pprw{background:url(assets/img/pprw.jpg) center/cover}
 .cut{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
 .hex{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .tab{cursor:pointer}
-.qcard{transition:transform .2s,border-color .2s}.qcard:hover{transform:translateY(-4px);border-color:#2EC4B688!important}
+.qcard{transition:transform .2s,border-color .2s}.qcard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--cf-accent) 53%,transparent)!important}
 .qmedia{position:relative;overflow:hidden}.qmedia>*{transition:transform .4s}
 .qcard:hover .mv{animation:kb 4s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
-.loop{position:absolute;top:12px;right:12px;background:#000000b0;color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:5px 9px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}
+.loop{position:absolute;top:12px;right:12px;background:color-mix(in srgb,var(--cf-black) 69%,transparent);color:var(--cf-white);font-size:11px;font-weight:800;letter-spacing:1px;padding:5px 9px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}
 .qcard:hover .loop{opacity:1}
 .qvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none}.qcard:hover .qvid{opacity:1}
 .die svg{transition:transform .25s}.die:hover svg{transform:rotate(-8deg) scale(1.04)}
 </style>
-<style>html{scroll-behavior:smooth}nav{position:sticky;top:0;z-index:50;background:#12161fe0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}[id]{scroll-margin-top:84px}img,video{max-width:100%}@media (max-width:640px){nav>div:last-child{gap:16px!important;font-size:14px!important}}</style>
-<link rel="stylesheet" href="assets/cf/core/tokens.css?v=1796954460">
-<link rel="stylesheet" href="assets/cf/components/d20/d20.css?v=1796954460">
-<link rel="stylesheet" href="assets/cf/components/flowmap/flowmap.css?v=1796954460">
+<link rel="stylesheet" href="assets/cf/core/tokens.css?v=a8ecff87">
+<style>html{scroll-behavior:smooth}nav{position:sticky;top:0;z-index:var(--cf-z-nav);background:color-mix(in srgb,var(--cf-bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}[id]{scroll-margin-top:84px}img,video{max-width:100%}@media (max-width:640px){nav>div:last-child{gap:16px!important;font-size:14px!important}}</style>
+<link rel="stylesheet" href="assets/cf/components/d20/d20.css?v=80c8f911">
+<link rel="stylesheet" href="assets/cf/components/flowmap/flowmap.css?v=db9d14f1">
 </head>
 <body>
 <div id="app"></div>
 <template id="dc">
-<div style="font-family:Inter,sans-serif;color:#eef1f6;background:#12161f;min-height:100vh">
+<div style="font-family:Inter,sans-serif;color:var(--cf-text);background:var(--cf-bg);min-height:100vh">
 
-<nav style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid #ffffff14">
-<a href="index.html" style="display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;color:#eef1f6;text-decoration:none">
-<div class="hex" style="width:34px;height:34px;background:#2EC4B6;display:grid;place-items:center;color:#12161f;font-size:13px;font-weight:900">20</div>CHARLES FORTIN</a>
+<nav style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid var(--cf-border)">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;color:var(--cf-text);text-decoration:none">
+<div class="hex" style="width:34px;height:34px;background:var(--cf-accent);display:grid;place-items:center;color:var(--cf-bg);font-size:13px;font-weight:900">20</div>CHARLES FORTIN</a>
 <div style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px">
-<a href="#quests" style="color:#2EC4B6;text-decoration:none;font-weight:700">Projects</a>
-<a href="about.html" style="color:#9aa3b2;text-decoration:none">About</a>
-<a href="resume.html" style="color:#9aa3b2;text-decoration:none">Resume</a>
-<a href="resume.html#contact" style="color:#9aa3b2;text-decoration:none">Contact</a>
+<a href="#quests" style="color:var(--cf-accent);text-decoration:none;font-weight:700">Projects</a>
+<a href="about.html" style="color:var(--cf-muted);text-decoration:none">About</a>
+<a href="resume.html" style="color:var(--cf-muted);text-decoration:none">Resume</a>
+<a href="resume.html#contact" style="color:var(--cf-muted);text-decoration:none">Contact</a>
 </div>
 </nav>
 
 <header class="gridbg cf-hero" style="padding:80px 5vw 64px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
 <div style="flex:1 1 520px;min-width:0">
-<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ LEVEL &amp; QUEST DESIGNER · MONTRÉAL</div>
+<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ LEVEL &amp; QUEST DESIGNER · MONTRÉAL</div>
 <h1 style="font-size:clamp(56px,7vw,88px);line-height:.95;margin:14px 0 10px;font-weight:900;letter-spacing:-2px">Charles Fortin</h1>
-<div style="font-size:26px;color:#F5C26B;font-weight:700">Lead Level &amp; Quest Designer</div>
-<p style="font-size:19px;color:#c8cdd7;line-height:1.55;margin:22px 0 32px;max-width:600px">I design levels and quests that tell a story, and I lead the teams that build them. 8 years across AAA, AA, mobile and VR arcade.</p>
+<div style="font-size:26px;color:var(--cf-gold);font-weight:700">Lead Level &amp; Quest Designer</div>
+<p style="font-size:19px;color:var(--cf-text-2);line-height:1.55;margin:22px 0 32px;max-width:600px">I design levels and quests that tell a story, and I lead the teams that build them. 8 years across AAA, AA, mobile and VR arcade.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
-<a href="#quests" class="cut" style="background:#2EC4B6;color:#12161f;padding:16px 34px;font-weight:800;text-decoration:none">View projects</a>
-<a href="resume.html" style="border:2px solid #ffffff38;color:#eef1f6;padding:14px 26px;font-weight:700;text-decoration:none;border-radius:6px">Resume</a>
+<a href="#quests" class="cut" style="background:var(--cf-accent);color:var(--cf-bg);padding:16px 34px;font-weight:800;text-decoration:none">View projects</a>
+<a href="resume.html" style="border:2px solid var(--cf-border-heavy);color:var(--cf-text);padding:14px 26px;font-weight:700;text-decoration:none;border-radius:6px">Resume</a>
 </div>
 </div>
 <div id="d20-slot" class="cf-panel" style="flex:1 1 420px;min-width:0"></div>
 </header>
 
-<div style="background:#242b39;border-bottom:4px solid #1A9E92;padding:16px 5vw;font-weight:700;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center">
-<span style="color:#2EC4B6;letter-spacing:2px;font-size:13px">CREDITS</span>
-<span>Fable (2027)</span><span style="color:#2EC4B6">/</span><span>Blight: Survival</span><span style="color:#2EC4B6">/</span><span>Hot Wheels Unlimited</span><span style="color:#2EC4B6">/</span><span>PAW Patrol Rescue World</span><span style="color:#2EC4B6">/</span><span>Storm</span>
+<div style="background:var(--cf-surface-3);border-bottom:4px solid var(--cf-accent-mid);padding:16px 5vw;font-weight:700;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center">
+<span style="color:var(--cf-accent);letter-spacing:2px;font-size:13px">CREDITS</span>
+<span>Fable (2027)</span><span style="color:var(--cf-accent)">/</span><span>Blight: Survival</span><span style="color:var(--cf-accent)">/</span><span>Hot Wheels Unlimited</span><span style="color:var(--cf-accent)">/</span><span>PAW Patrol Rescue World</span><span style="color:var(--cf-accent)">/</span><span>Storm</span>
 </div>
 
 <section id="quests" style="padding:72px 5vw">
 <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end;margin-bottom:28px">
-<div><div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ PROJECTS</div><h2 style="font-size:44px;margin:6px 0 0;font-weight:900">Selected work</h2></div>
+<div><div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ PROJECTS</div><h2 style="font-size:44px;margin:6px 0 0;font-weight:900">Selected work</h2></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px">
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
-<sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ t.pick }}" class="tab" style="font-family:Inter,sans-serif;font-size:14px;font-weight:700;padding:10px 16px;border-radius:6px;border:1px solid #2EC4B6;background:#2EC4B6;color:#12161f">{{ t.label }}</button></sc-if>
-<sc-if value="{{ t.off }}" hint-placeholder-val="{{ true }}"><button onClick="{{ t.pick }}" class="tab" style="font-family:Inter,sans-serif;font-size:14px;font-weight:700;padding:10px 16px;border-radius:6px;border:1px solid #ffffff26;background:transparent;color:#eef1f6">{{ t.label }}</button></sc-if>
+<sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ t.pick }}" class="tab" style="font-family:Inter,sans-serif;font-size:14px;font-weight:700;padding:10px 16px;border-radius:6px;border:1px solid var(--cf-accent);background:var(--cf-accent);color:var(--cf-bg)">{{ t.label }}</button></sc-if>
+<sc-if value="{{ t.off }}" hint-placeholder-val="{{ true }}"><button onClick="{{ t.pick }}" class="tab" style="font-family:Inter,sans-serif;font-size:14px;font-weight:700;padding:10px 16px;border-radius:6px;border:1px solid var(--cf-border-strong);background:transparent;color:var(--cf-text)">{{ t.label }}</button></sc-if>
 </sc-for>
 </div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px">
 <sc-for list="{{ quests }}" as="q" hint-placeholder-count="6">
-<a href="{{ q.url }}" class="qcard" style="text-decoration:none;color:inherit;background:#1b2130;border-radius:12px;overflow:hidden;border:1px solid #ffffff14;display:flex;flex-direction:column">
+<a href="{{ q.url }}" class="qcard" style="text-decoration:none;color:inherit;background:var(--cf-surface);border-radius:12px;overflow:hidden;border:1px solid var(--cf-border);display:flex;flex-direction:column">
 <div class="qmedia">
 <sc-if value="{{ q.isImg }}" hint-placeholder-val="{{ true }}"><div class="mv"><div class="{{ q.img }}" style="aspect-ratio:16/9"></div></div></sc-if>
-<sc-if value="{{ q.isTrailer }}" hint-placeholder-val="{{ false }}"><div class="mv" style="aspect-ratio:16/9;background:{{ q.bg }};position:relative;display:grid;place-items:center"><div style="width:0;height:0;border-left:34px solid #fff;border-top:21px solid transparent;border-bottom:21px solid transparent;margin-left:8px"></div><span style="position:absolute;left:14px;bottom:12px;background:#000000b0;font-size:12px;font-weight:700;padding:5px 9px;border-radius:4px">{{ q.tlabel }}</span></div></sc-if>
-<sc-if value="{{ q.isMap }}" hint-placeholder-val="{{ false }}"><div class="gridbg mv" style="aspect-ratio:16/9;background-color:#1f2636;display:grid;place-items:center;color:#9aa3b2;font-weight:700;letter-spacing:2px;font-size:14px">[ REDRAWN 2D MAP ]</div></sc-if>
-<sc-if value="{{ q.isSeal }}" hint-placeholder-val="{{ false }}"><div class="mv" style="aspect-ratio:16/9;background:repeating-linear-gradient(45deg,#1b2130,#1b2130 14px,#202839 14px,#202839 28px);display:grid;place-items:center"><div class="hex" style="width:96px;height:96px;background:linear-gradient(135deg,#2EC4B6,#0E6B63);display:grid;place-items:center;text-align:center;font-weight:900;font-size:12px;letter-spacing:1px;line-height:1.2">{{ q.seal }}</div></div></sc-if>
+<sc-if value="{{ q.isTrailer }}" hint-placeholder-val="{{ false }}"><div class="mv" style="aspect-ratio:16/9;background:{{ q.bg }};position:relative;display:grid;place-items:center"><div style="width:0;height:0;border-left:34px solid var(--cf-white);border-top:21px solid transparent;border-bottom:21px solid transparent;margin-left:8px"></div><span style="position:absolute;left:14px;bottom:12px;background:color-mix(in srgb,var(--cf-black) 69%,transparent);font-size:12px;font-weight:700;padding:5px 9px;border-radius:4px">{{ q.tlabel }}</span></div></sc-if>
+<sc-if value="{{ q.isMap }}" hint-placeholder-val="{{ false }}"><div class="gridbg mv" style="aspect-ratio:16/9;background-color:#1f2636;display:grid;place-items:center;color:var(--cf-muted);font-weight:700;letter-spacing:2px;font-size:14px">[ REDRAWN 2D MAP ]</div></sc-if>
+<sc-if value="{{ q.isSeal }}" hint-placeholder-val="{{ false }}"><div class="mv" style="aspect-ratio:16/9;background:repeating-linear-gradient(45deg,var(--cf-surface),var(--cf-surface) 14px,#202839 14px,#202839 28px);display:grid;place-items:center"><div class="hex" style="width:96px;height:96px;background:linear-gradient(135deg,var(--cf-accent),var(--cf-accent-deep));display:grid;place-items:center;text-align:center;font-weight:900;font-size:12px;letter-spacing:1px;line-height:1.2">{{ q.seal }}</div></div></sc-if>
 <sc-if value="{{ q.hasVideo }}" hint-placeholder-val="{{ false }}"><video class="qvid" src="{{ q.video }}" muted loop playsinline preload="none" aria-hidden="true"></video></sc-if>
 </div>
 <div style="padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px">
-<div style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;color:#f5c26b;font-weight:700"><span>{{ q.meta }}</span><span>{{ q.badge }}</span></div>
+<div style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;color:var(--cf-gold);font-weight:700"><span>{{ q.meta }}</span><span>{{ q.badge }}</span></div>
 <h3 style="font-size:22px;margin:0">{{ q.title }}</h3>
-<p style="color:#aab2bf;font-size:15px;line-height:1.5;margin:0">{{ q.text }}</p>
-<sc-if value="{{ q.hasPage }}" hint-placeholder-val="{{ true }}"><span style="color:#2EC4B6;font-weight:800;font-size:14px;margin-top:4px">View project →</span></sc-if>
+<p style="color:var(--cf-text-3);font-size:15px;line-height:1.5;margin:0">{{ q.text }}</p>
+<sc-if value="{{ q.hasPage }}" hint-placeholder-val="{{ true }}"><span style="color:var(--cf-accent);font-weight:800;font-size:14px;margin-top:4px">View project →</span></sc-if>
 </div>
 </a>
 </sc-for>
 </div>
 </section>
 
-<section id="sheet" class="gridbg" style="padding:72px 5vw;background-color:#171c27">
-<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ SKILLS</div>
+<section id="sheet" class="gridbg" style="padding:72px 5vw;background-color:var(--cf-surface-alt)">
+<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ SKILLS</div>
 <h2 style="font-size:44px;margin:6px 0 6px;font-weight:900">What I bring to a team</h2>
-<p style="color:#aab2bf;font-size:17px;margin:0 0 32px">Each skill, with the proof behind it.</p>
+<p style="color:var(--cf-text-3);font-size:17px;margin:0 0 32px">Each skill, with the proof behind it.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:18px">
 <sc-for list="{{ stats }}" as="s" hint-placeholder-count="6">
-<div style="background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:20px;display:flex;gap:18px;align-items:center">
-<div class="hex" style="flex:none;width:14px;height:16px;background:#2EC4B6;align-self:flex-start;margin-top:6px"></div>
-<div><div style="font-size:20px;font-weight:800">{{ s.skill }}</div><div style="color:#aab2bf;font-size:15px;line-height:1.45;margin-top:4px">{{ s.proof }}</div></div>
+<div style="background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:12px;padding:20px;display:flex;gap:18px;align-items:center">
+<div class="hex" style="flex:none;width:14px;height:16px;background:var(--cf-accent);align-self:flex-start;margin-top:6px"></div>
+<div><div style="font-size:20px;font-weight:800">{{ s.skill }}</div><div style="color:var(--cf-text-3);font-size:15px;line-height:1.45;margin-top:4px">{{ s.proof }}</div></div>
 </div>
 </sc-for>
 </div>
 </section>
 
-<section id="party" style="padding:72px 5vw;display:flex;flex-wrap:wrap;gap:40px;align-items:center;background:#1b2130">
-<div style="flex:1 1 440px;min-width:0"><div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ LEADERSHIP</div>
-<p style="font-size:30px;line-height:1.35;margin:16px 0 0;font-weight:700">A lead is both <span style="color:#2EC4B6">umbrella</span> and <span style="color:#2EC4B6">doormat</span>: the chaos stays off the team, and nothing messy reaches upper management unfiltered.</p></div>
+<section id="party" style="padding:72px 5vw;display:flex;flex-wrap:wrap;gap:40px;align-items:center;background:var(--cf-surface)">
+<div style="flex:1 1 440px;min-width:0"><div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ LEADERSHIP</div>
+<p style="font-size:30px;line-height:1.35;margin:16px 0 0;font-weight:700">A lead is both <span style="color:var(--cf-accent)">umbrella</span> and <span style="color:var(--cf-accent)">doormat</span>: the chaos stays off the team, and nothing messy reaches upper management unfiltered.</p></div>
 <div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:14px">
-<div style="background:#242b39;padding:16px 20px;border-radius:8px"><div style="font-weight:800;font-size:17px">Coaching</div><div style="color:#aab2bf;font-size:15px;margin-top:4px">I ask questions until designers ask them on their own, before every review.</div></div>
-<div style="background:#242b39;padding:16px 20px;border-radius:8px"><div style="font-weight:800;font-size:17px">Pipelines and tools</div><div style="color:#aab2bf;font-size:15px;margin-top:4px">LD pipelines, templates and tools adopted by the team and approved by direction.</div></div>
-<div style="background:#242b39;padding:16px 20px;border-radius:8px"><div style="font-weight:800;font-size:17px">Career growth</div><div style="color:#aab2bf;font-size:15px;margin-top:4px">Performance reviews and career plans that grow juniors into seniors.</div></div>
+<div style="background:var(--cf-surface-3);padding:16px 20px;border-radius:8px"><div style="font-weight:800;font-size:17px">Coaching</div><div style="color:var(--cf-text-3);font-size:15px;margin-top:4px">I ask questions until designers ask them on their own, before every review.</div></div>
+<div style="background:var(--cf-surface-3);padding:16px 20px;border-radius:8px"><div style="font-weight:800;font-size:17px">Pipelines and tools</div><div style="color:var(--cf-text-3);font-size:15px;margin-top:4px">LD pipelines, templates and tools adopted by the team and approved by direction.</div></div>
+<div style="background:var(--cf-surface-3);padding:16px 20px;border-radius:8px"><div style="font-weight:800;font-size:17px">Career growth</div><div style="color:var(--cf-text-3);font-size:15px;margin-top:4px">Performance reviews and career plans that grow juniors into seniors.</div></div>
 </div>
 </section>
 
 <footer id="contact" style="padding:72px 5vw;text-align:center">
 <h2 style="font-size:42px;margin:0 0 10px;font-weight:900">Roll for initiative</h2>
-<p style="color:#aab2bf;margin:0 0 26px;font-size:17px">Looking for a Lead Level or Quest Designer in Montréal or remote? Let's talk.</p>
+<p style="color:var(--cf-text-3);margin:0 0 26px;font-size:17px">Looking for a Lead Level or Quest Designer in Montréal or remote? Let's talk.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center">
-<a href="mailto:charles.fortin320@gmail.com" class="cut" style="background:#2EC4B6;color:#12161f;padding:16px 34px;font-weight:800;text-decoration:none">charles.fortin320@gmail.com</a>
-<a href="https://www.linkedin.com/in/charles-fortin-762724114/" style="border:2px solid #ffffff38;color:#eef1f6;padding:14px 26px;font-weight:700;text-decoration:none;border-radius:6px">LinkedIn</a>
+<a href="mailto:charles.fortin320@gmail.com" class="cut" style="background:var(--cf-accent);color:var(--cf-bg);padding:16px 34px;font-weight:800;text-decoration:none">charles.fortin320@gmail.com</a>
+<a href="https://www.linkedin.com/in/charles-fortin-762724114/" style="border:2px solid var(--cf-border-heavy);color:var(--cf-text);padding:14px 26px;font-weight:700;text-decoration:none;border-radius:6px">LinkedIn</a>
 </div>
 </footer>
 </div>
@@ -204,19 +204,23 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="assets/cf/core/dc.js?v=1796954460"></script>
-<script src="assets/cf/data/d20-facts.js?v=1796954460"></script>
-<script src="assets/cf/components/d20/d20.js?v=1796954460"></script>
-<script src="assets/cf/components/flowmap/flowmap.js?v=1796954460"></script>
-<script src="assets/cf/pages/home.js?v=1796954460"></script>
+<script src="assets/cf/core/dc.js?v=4093418a"></script>
+<script src="assets/cf/data/d20-facts.js?v=a82427b9"></script>
+<script src="assets/cf/components/d20/d20.js?v=e5ffada2"></script>
+<script src="assets/cf/components/flowmap/flowmap.js?v=18809e6b"></script>
+<script src="assets/cf/pages/home.js?v=ac96be97"></script>
 
 <script>
+// card preview clips: play on hover or keyboard focus, never with reduced motion
 document.addEventListener('dc:render', () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('.qcard').forEach(c => {
     const v = c.querySelector('video');
     if (!v) return;
-    c.addEventListener('mouseenter', () => v.play().catch(() => {}));
-    c.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; });
+    const play = () => v.play().catch(() => {});
+    const stop = () => { v.pause(); v.currentTime = 0; };
+    c.addEventListener('mouseenter', play); c.addEventListener('focus', play);
+    c.addEventListener('mouseleave', stop); c.addEventListener('blur', stop);
   });
 });
 </script>

@@ -33,12 +33,12 @@
       <svg viewBox="0 0 100 112" aria-hidden="true">
         <defs>
           <linearGradient id="d20o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--cf-accent-hi)"/><stop offset="1" style="stop-color:var(--cf-accent-deep)"/></linearGradient>
-          <linearGradient id="d20g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient>
-          <linearGradient id="d20x" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b7280"/><stop offset="1" stop-color="#1f2937"/></linearGradient>
+          <linearGradient id="d20g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--cf-die-crit-hi)"/><stop offset="1" style="stop-color:var(--cf-die-crit-lo)"/></linearGradient>
+          <linearGradient id="d20x" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--cf-die-fail-hi)"/><stop offset="1" style="stop-color:var(--cf-die-fail-lo)"/></linearGradient>
         </defs>
         <polygon class="d20body-poly" points="50,2 96,29 96,83 50,110 4,83 4,29" fill="url(#d20o)"/>
-        <polygon points="50,24 82,76 18,76" fill="#ffffff22"/>
-        <g stroke="#12161f" stroke-opacity=".45" stroke-width="1.4" fill="none"><polygon points="50,24 82,76 18,76"/><path d="M50,2L50,24M4,29L50,24L96,29M96,29L82,76L96,83M82,76L50,110L18,76M4,29L18,76L4,83"/></g>
+        <polygon points="50,24 82,76 18,76" style="fill:color-mix(in srgb,var(--cf-white) 13%,transparent)"/>
+        <g style="stroke:var(--cf-bg)" stroke-opacity=".45" stroke-width="1.4" fill="none"><polygon points="50,24 82,76 18,76"/><path d="M50,2L50,24M4,29L50,24L96,29M96,29L82,76L96,83M82,76L50,110L18,76M4,29L18,76L4,83"/></g>
         <text class="d20num" x="50" y="60" text-anchor="middle" dominant-baseline="central">20</text>
       </svg>
     </button>

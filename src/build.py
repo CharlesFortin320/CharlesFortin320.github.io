@@ -1,8 +1,36 @@
-import re, shutil, os, time
-VER = str(int(time.time()))
-cf_css = lambda files: ''.join(f'<link rel="stylesheet" href="assets/cf/{f}?v={VER}">\n' for f in files)
-cf_js = lambda files: ''.join(f'<script src="assets/cf/{f}?v={VER}"></script>\n' for f in files)
+import re, shutil, os, hashlib
+import importlib.util as _ilu
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
+
+# design tokens, read from core/tokens.css (see core/tokens.py)
+_spec = _ilu.spec_from_file_location('cf_tokens', HERE + 'core/tokens.py')
+TOK = _ilu.module_from_spec(_spec); _spec.loader.exec_module(TOK)
+var, TOKENS = TOK.var, TOK.TOKENS
+
+# cache busting: the version is a hash of the file's content, so a rebuild
+# with no change leaves every URL (and the git diff) untouched
+def ver(f):
+    return hashlib.md5(open(HERE + f, 'rb').read()).hexdigest()[:8]
+cf_css = lambda files: ''.join(f'<link rel="stylesheet" href="assets/cf/{f}?v={ver(f)}">\n' for f in files)
+cf_js = lambda files: ''.join(f'<script src="assets/cf/{f}?v={ver(f)}"></script>\n' for f in files)
+
+# Legacy pages (index, about, resume) still come from the canvas mockups, which
+# were drawn in the old orange palette. They are mapped here, at conversion time,
+# onto palette C1; then every colour that matches a token becomes var(--cf-…).
+# Nothing else is recoloured after the build: other pages use tokens directly.
+LEGACY_PALETTE = [('font-size:26px;color:#f97316', 'font-size:26px;color:' + TOKENS['gold']),
+                  ('#fb923c', TOKENS['accent-hi']), ('#7c2d12', TOKENS['accent-deep']),
+                  ('#c2410c', TOKENS['accent-mid']), ('#2a2118', TOKENS['accent'] + '1f'),
+                  ('#f97316', TOKENS['accent'])]
+
+def legacy_palette(s):
+    for a_, b_ in LEGACY_PALETTE:
+        s = re.sub(re.escape(a_), b_, s, flags=re.I)
+    return TOK.tokenize_styles(s)
+
+NAV_CSS = ('html{scroll-behavior:smooth}'
+           f'nav{{position:sticky;top:0;z-index:var(--cf-z-nav);background:color-mix(in srgb,{var("bg")} 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}'
+           '[id]{scroll-margin-top:84px}')
 SRC = HERE + 'mockups/'          # page layouts exported from the design canvas
 OUT = os.path.dirname(HERE.rstrip('/')) + '/'   # repo root = published site
 
@@ -32,7 +60,7 @@ def convert(src_file, out_name, title, desc, edits):
 <meta property="og:image" content="https://charlesfortin320.github.io/assets/img/og.jpg">
 <link rel="icon" href="assets/favicon.svg">
 {helmet.strip()}
-<style>html{{scroll-behavior:smooth}}nav{{position:sticky;top:0;z-index:50;background:#12161fe0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}[id]{{scroll-margin-top:84px}}img,video{{max-width:100%}}@media (max-width:640px){{nav>div:last-child{{gap:16px!important;font-size:14px!important}}}}</style>
+{cf_css(['core/tokens.css'])}<style>{NAV_CSS}img,video{{max-width:100%}}@media (max-width:640px){{nav>div:last-child{{gap:16px!important;font-size:14px!important}}}}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -40,19 +68,23 @@ def convert(src_file, out_name, title, desc, edits):
 <script type="text/x-dc" id="dc-logic">{logic}</script>
 <script src="assets/cf/core/dc.js"></script>
 <script>
+// card preview clips: play on hover or keyboard focus, never with reduced motion
 document.addEventListener('dc:render', () => {{
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('.qcard').forEach(c => {{
     const v = c.querySelector('video');
     if (!v) return;
-    c.addEventListener('mouseenter', () => v.play().catch(() => {{}}));
-    c.addEventListener('mouseleave', () => {{ v.pause(); v.currentTime = 0; }});
+    const play = () => v.play().catch(() => {{}});
+    const stop = () => {{ v.pause(); v.currentTime = 0; }};
+    c.addEventListener('mouseenter', play); c.addEventListener('focus', play);
+    c.addEventListener('mouseleave', stop); c.addEventListener('blur', stop);
   }});
 }});
 </script>
 </body>
 </html>
 '''
-    open(OUT + out_name, 'w').write(html)
+    open(OUT + out_name, 'w').write(legacy_palette(html))
 
 NAV_SUB = [
     ('<a href="#" style="color:{c};text-decoration:none;font-weight:{w}">Projects</a>', 'index.html#quests'),
@@ -115,7 +147,7 @@ convert('Main.dc.html', 'index.html', 'Charles Fortin – Lead Level & Quest Des
 
 _ix = open(OUT + 'index.html').read()
 _ix = _ix.replace('<header class="gridbg"', '<header class="gridbg cf-hero"', 1)
-_ix = _ix.replace('</head>', cf_css(['core/tokens.css', 'components/d20/d20.css', 'components/flowmap/flowmap.css']) + '</head>', 1)
+_ix = _ix.replace('</head>', cf_css(['components/d20/d20.css', 'components/flowmap/flowmap.css']) + '</head>', 1)
 _ix = _ix.replace('<script src="assets/cf/core/dc.js"></script>', cf_js(['core/dc.js', 'data/d20-facts.js', 'components/d20/d20.js', 'components/flowmap/flowmap.js', 'pages/home.js']), 1)
 open(OUT + 'index.html', 'w').write(_ix)
 sub_common_about = safe(fix_sub_nav([]), 'About.dc.html') + [LOGO_HOME, LOGO_END]
@@ -148,7 +180,7 @@ for d in ['core', 'components', 'data', 'pages']:
     shutil.copytree(HERE + d, OUT + 'assets/cf/' + d, ignore=shutil.ignore_patterns('*.py', '__pycache__'))
 for f in ['d20.js', 'd20.css', 'd20_3d.js', 'dc.js']:   # old flat files, replaced by assets/cf/
     if os.path.exists(OUT + 'assets/' + f): os.remove(OUT + 'assets/' + f)
-open(OUT + 'assets/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112"><polygon points="50,2 96,29 96,83 50,110 4,83 4,29" fill="#f97316"/><text x="50" y="72" font-family="Arial" font-weight="900" font-size="40" text-anchor="middle" fill="#12161f">20</text></svg>')
+open(OUT + 'assets/favicon.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112"><polygon points="50,2 96,29 96,83 50,110 4,83 4,29" fill="{TOKENS["accent"]}"/><text x="50" y="72" font-family="Arial" font-weight="900" font-size="40" text-anchor="middle" fill="{TOKENS["accent-ink"]}">20</text></svg>')
 open(OUT + '.nojekyll', 'w').write('')
 print('built')
 
@@ -158,21 +190,10 @@ main_src = open(SRC + 'Main.dc.html').read()
 HELMET = re.search(r'<helmet>(.*?)</helmet>', main_src, re.S).group(1).strip()
 for k, v in BLOBS.items():
     HELMET = HELMET.replace('/_blob/' + k, v)
+HELMET = legacy_palette(HELMET)   # shared base styles, still from the Main mockup
 
 def nav(active):
     items = [('Projects', 'index.html#quests'), ('About', 'about.html'), ('Resume', 'resume.html'), ('Contact', 'resume.html#contact')]
-    return ''.join(f'<a href="{u}" style="color:{"#f97316" if l == active else "#9aa3b2"};text-decoration:none;font-weight:{"700" if l == active else "500"}">{l}</a>\n' for l, u in items)
+    return ''.join(f'<a href="{u}" style="color:{var("accent") if l == active else var("muted")};text-decoration:none;font-weight:{"700" if l == active else "500"}">{l}</a>\n' for l, u in items)
 
 exec(open(HERE + 'pages/projects.py').read())
-
-# ---- Palette C1: teal actions, gold title (approved Dec 10) ----
-import glob
-PAL = [('font-size:26px;color:#f97316', 'font-size:26px;color:#F5C26B'),
-       ('#fb923c', '#5ED6CB'), ('#7c2d12', '#0E6B63'), ('#c2410c', '#1A9E92'), ('#f97316', '#2EC4B6')]
-for f in glob.glob(OUT + '*.html') + [OUT + 'assets/favicon.svg']:
-    s = open(f).read()
-    for a_, b_ in PAL:
-        s = s.replace(a_, b_).replace(a_.upper(), b_)
-    open(f, 'w').write(s)
-print('palette C1 applied')
-

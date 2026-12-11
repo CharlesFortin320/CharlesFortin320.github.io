@@ -11,9 +11,13 @@ Approved in the canvas on 2026-12-10: Blight (7 s fight), Fable (push-pull room)
 Hot Wheels (track builder, 11 s) and PAW Patrol (note sequencer, 9 s) approved the same day.
 Pure SMIL; header-scene.js only pauses it for reduced motion.
 """
-import math
+import math, os, importlib.util as _ilu
+_spec = _ilu.spec_from_file_location('cf_tokens', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'core', 'tokens.py'))
+_tok = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_tok)
 W, H = 1440, 460
-TEAL, GOLD = '#2EC4B6', '#F5C26B'
+# brand colours come from core/tokens.css; the other colours in this file are
+# scene art (per-game palettes), like material parameters on a level's props
+TEAL, GOLD = _tok.TOKENS['accent'], _tok.TOKENS['gold']
 SLOW = 1.0
 
 def a(attr, stops, T, mode='linear', spline=None):

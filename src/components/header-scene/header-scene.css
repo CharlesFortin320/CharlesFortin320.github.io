@@ -45,7 +45,7 @@
 }
 .cf-hs__shade {
   background:
-    linear-gradient(90deg, rgb(18 22 31 / .8) 0, rgb(18 22 31 / .4) 45%, transparent 70%),
+    linear-gradient(90deg, color-mix(in srgb, var(--cf-bg) 80%, transparent) 0, color-mix(in srgb, var(--cf-bg) 40%, transparent) 45%, transparent 70%),
     linear-gradient(0deg, var(--cf-bg) 0, transparent 40%);
 }
 .cf-hs__scene--over {
