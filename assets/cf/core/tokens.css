@@ -1,6 +1,8 @@
 /* ==========================================================================
    Core design tokens: the single source of truth for every page and component.
    Components read these variables; they never hard-code colours or layers.
+   build.py also reads this file, so build-time art (favicon, header scenes)
+   uses the same values.
    Palette C1 (approved 2026-12-10): teal actions, gold titles.
    ========================================================================== */
 :root {
@@ -8,27 +10,46 @@
   --cf-bg: #12161f;
   --cf-surface: #1b2130;
   --cf-surface-2: #151a26;
+  --cf-surface-alt: #171c27;    /* alternating page sections */
+  --cf-surface-3: #242b39;      /* notes, raised blocks */
+  --cf-media-bg: #0d1118;       /* behind images while they load */
   --cf-line: #ffffff17;
+  --cf-border: #ffffff14;       /* cards, nav, footer */
+  --cf-border-strong: #ffffff26;
+  --cf-border-heavy: #ffffff38;
   --cf-grid: #ffffff0d;
   --cf-grid-strong: #ffffff12;  /* header grids */
+  --cf-white: #ffffff;
+  --cf-black: #000000;
 
   /* text */
   --cf-text: #eef1f6;
   --cf-text-2: #c8cdd7;
+  --cf-text-3: #aab2bf;        /* captions, stat labels */
   --cf-muted: #9aa3b2;
+  --cf-dim: #6b7487;           /* footer, placeholders */
 
   /* brand */
   --cf-accent: #2EC4B6;       /* actions, links, focus */
   --cf-accent-hi: #5ED6CB;    /* hover */
+  --cf-accent-mid: #1A9E92;   /* pressed edge */
+  --cf-accent-pale: #CFFAF5;  /* lit labels, glow centre */
+  --cf-accent-glow: #E6FFFB;  /* hot core of a glow */
   --cf-accent-deep: #0E6B63;  /* shadows, die gradient end */
   --cf-accent-ink: #12161f;   /* text on accent */
   --cf-gold: #F5C26B;         /* titles, eyebrows, crit */
+  --cf-gold-pale: #FFE6B0;    /* lit gold labels */
+  --cf-flow-label: #9FB4BF;   /* resting room labels on the flow map */
 
   /* d20 tiers */
   --cf-tier-fail: #ef4444;
   --cf-tier-lore: #a78bfa;
   --cf-tier-skill: var(--cf-accent);
   --cf-tier-crit: var(--cf-gold);
+  --cf-die-crit-hi: #fde68a;  /* nat 20 die gradient */
+  --cf-die-crit-lo: #b45309;
+  --cf-die-fail-hi: #6b7280;  /* nat 1 die gradient */
+  --cf-die-fail-lo: #1f2937;
 
   /* type */
   --cf-font: Inter, system-ui, sans-serif;

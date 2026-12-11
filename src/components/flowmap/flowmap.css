@@ -23,16 +23,16 @@
 .cf-flow__ring { fill: none; stroke: var(--cf-accent); stroke-width: 1.5; }
 .cf-flow__ring.is-gold { stroke: var(--cf-gold); }
 
-.cf-flow__lbl { font-family: var(--cf-font-mono); font-weight: 700; fill: #9FB4BF; fill-opacity: .45; text-anchor: middle; letter-spacing: .5px; }
+.cf-flow__lbl { font-family: var(--cf-font-mono); font-weight: 700; fill: var(--cf-flow-label); fill-opacity: .45; text-anchor: middle; letter-spacing: .5px; }
 .cf-flow__room.is-boss .cf-flow__lbl { fill: var(--cf-gold); fill-opacity: .55; }
-.cf-flow__lbl.is-on { fill: #CFFAF5; fill-opacity: .9; }
-.is-gold .cf-flow__lbl.is-on { fill: #FFE6B0; fill-opacity: .95; }
+.cf-flow__lbl.is-on { fill: var(--cf-accent-pale); fill-opacity: .9; }
+.is-gold .cf-flow__lbl.is-on { fill: var(--cf-gold-pale); fill-opacity: .95; }
 
 .cf-flow__lock rect, .cf-flow__lock path { fill: none; stroke: var(--cf-accent); stroke-opacity: .3; stroke-width: 1.5; }
 .cf-flow__lock.is-open rect, .cf-flow__lock.is-open path { stroke-opacity: .8; }
 .cf-flow__lockbg { fill: var(--cf-bg); stroke: none; }
 
-.cf-flow__core { fill: #E6FFFB; }
+.cf-flow__core { fill: var(--cf-accent-glow); }
 .cf-flow__glowmid { stop-color: var(--cf-accent); stop-opacity: .6; }
 .cf-flow__glowend { stop-color: var(--cf-accent); stop-opacity: 0; }
 

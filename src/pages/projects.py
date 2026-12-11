@@ -125,19 +125,19 @@ PROJECTS = [
 def media_html(m):
     kind, src, title, desc = m
     if kind == 'v':
-        el = f'<video src="{src}" muted loop playsinline autoplay preload="metadata" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000"></video>'
+        el = f'<video src="{src}" muted loop playsinline data-cf-autoplay preload="metadata" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--cf-black)"></video>'
     elif kind == 'y':
         el = f'<iframe src="https://www.youtube-nocookie.com/embed/{src}" title="{E(title)}" loading="lazy" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;display:block"></iframe>'
     elif kind == 'w':
-        el = f'<img src="{src}" alt="{E(title)}" loading="lazy" style="width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#fff">'
+        el = f'<img src="{src}" alt="{E(title)}" loading="lazy" style="width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:var(--cf-white)">'
     else:
-        el = f'<img src="{src}" alt="{E(title)}" loading="lazy" style="width:100%;display:block;background:#0d1118">'
-    d = f'<div style="color:#aab2bf;font-size:14px;line-height:1.5;margin-top:4px">{E(desc)}</div>' if desc else ''
-    return f'<figure style="margin:0;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;overflow:hidden">{el}<figcaption style="padding:14px 16px"><div style="font-weight:800;font-size:16px">{E(title)}</div>{d}</figcaption></figure>'
+        el = f'<img src="{src}" alt="{E(title)}" loading="lazy" style="width:100%;display:block;background:var(--cf-media-bg)">'
+    d = f'<div style="color:var(--cf-text-3);font-size:14px;line-height:1.5;margin-top:4px">{E(desc)}</div>' if desc else ''
+    return f'<figure style="margin:0;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:12px;overflow:hidden">{el}<figcaption style="padding:14px 16px"><div style="font-weight:800;font-size:16px">{E(title)}</div>{d}</figcaption></figure>'
 
 
 def section_html(k, sec):
-    bg = '#171c27' if k % 2 == 0 else '#12161f'
+    bg = var('surface-alt') if k % 2 == 0 else var('bg')
     media = sec['media']
     cols = 'minmax(420px,1fr)' if len(media) in (1, 2, 4) else 'minmax(320px,1fr)'
     grid = f'<div class="mgrid" style="display:grid;grid-template-columns:repeat(auto-fill,{cols});gap:20px;margin-top:28px">{"".join(media_html(m) for m in media)}</div>' if media else ''
@@ -145,13 +145,13 @@ def section_html(k, sec):
         grid = f'<div style="margin-top:28px;max-width:960px">{media_html(media[0])}</div>'
     table = ''
     if sec.get('table'):
-        rows = ''.join(f'<tr><td style="padding:10px 14px;font-weight:700">{E(a)}</td><td style="padding:10px 14px;text-align:center;color:#f97316;font-weight:800">{E(b)}</td><td style="padding:10px 14px;color:#c8cdd7">{E(c)}</td></tr>' for a, b, c in sec['table'])
-        table = f'''<details style="margin-top:24px;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:6px 10px"><summary style="cursor:pointer;padding:10px 6px;font-weight:800">All featured races ({len(sec['table'])})</summary>
-<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr style="color:#9aa3b2;font-size:12px;letter-spacing:2px;text-align:left"><th style="padding:10px 14px">RACE</th><th style="padding:10px 14px;text-align:center">LAPS</th><th style="padding:10px 14px">POINT OF INTEREST</th></tr></thead><tbody>{rows}</tbody></table></div></details>'''
-    return f'''<section class="gridbg" style="padding:64px 5vw;background-color:{bg};border-top:1px solid #ffffff0d">
-<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ {sec['label']}</div>
+        rows = ''.join(f'<tr><td style="padding:10px 14px;font-weight:700">{E(a)}</td><td style="padding:10px 14px;text-align:center;color:var(--cf-accent);font-weight:800">{E(b)}</td><td style="padding:10px 14px;color:var(--cf-text-2)">{E(c)}</td></tr>' for a, b, c in sec['table'])
+        table = f'''<details style="margin-top:24px;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:12px;padding:6px 10px"><summary style="cursor:pointer;padding:10px 6px;font-weight:800">All featured races ({len(sec['table'])})</summary>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><thead><tr style="color:var(--cf-muted);font-size:12px;letter-spacing:2px;text-align:left"><th style="padding:10px 14px">RACE</th><th style="padding:10px 14px;text-align:center">LAPS</th><th style="padding:10px 14px">POINT OF INTEREST</th></tr></thead><tbody>{rows}</tbody></table></div></details>'''
+    return f'''<section class="gridbg" style="padding:64px 5vw;background-color:{bg};border-top:1px solid var(--cf-grid)">
+<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ {sec['label']}</div>
 <h2 style="font-size:36px;margin:6px 0 14px;font-weight:900">{E(sec['title'])}</h2>
-<p style="font-size:18px;line-height:1.65;color:#c8cdd7;margin:0;max-width:820px">{E(sec['text'])}</p>
+<p style="font-size:18px;line-height:1.65;color:var(--cf-text-2);margin:0;max-width:820px">{E(sec['text'])}</p>
 {grid}{table}
 </section>'''
 
@@ -160,20 +160,20 @@ def project_page(i, p):
     prev_p = PROJECTS[i - 1]; next_p = PROJECTS[(i + 1) % len(PROJECTS)]
     hero_bg = (f"background:url({p['hero']}) center/cover" if p['hero'] and not p.get('scene') else
                "background:" + p.get('hero_bg', 'linear-gradient(135deg,#2a2f22,#4a5a3a 45%,#c9a35a)'))
-    stats = ''.join(f'<div style="flex:1 1 180px;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:18px 20px"><div style="font-size:32px;font-weight:900;color:#f97316">{E(n)}</div><div style="color:#aab2bf;font-size:14px;margin-top:4px">{E(t)}</div></div>' for n, t in p['stats'])
-    facts = ''.join(f'<div style="flex:1 1 160px"><div style="font-size:12px;letter-spacing:2px;color:#9aa3b2;font-weight:700">{k}</div><div style="font-size:17px;font-weight:800;margin-top:6px">{E(v)}</div></div>' for k, v in (('ROLE', p['role']), ('STUDIO', p['studio']), ('YEARS', p['years']), ('PLATFORM', p['platform']), ('TOOLS', p['engine'])))
+    stats = ''.join(f'<div style="flex:1 1 180px;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:12px;padding:18px 20px"><div style="font-size:32px;font-weight:900;color:var(--cf-accent)">{E(n)}</div><div style="color:var(--cf-text-3);font-size:14px;margin-top:4px">{E(t)}</div></div>' for n, t in p['stats'])
+    facts = ''.join(f'<div style="flex:1 1 160px"><div style="font-size:12px;letter-spacing:2px;color:var(--cf-muted);font-weight:700">{k}</div><div style="font-size:17px;font-weight:800;margin-top:6px">{E(v)}</div></div>' for k, v in (('ROLE', p['role']), ('STUDIO', p['studio']), ('YEARS', p['years']), ('PLATFORM', p['platform']), ('TOOLS', p['engine'])))
     bullets = ''.join(f'<li style="margin-bottom:10px">{E(b)}</li>' for b in p['bullets'])
-    note = (f'<div style="margin-top:28px;background:#242b39;border-left:3px solid #f97316;padding:16px 18px;border-radius:6px;font-size:16px;color:#eef1f6">{E(p["note"])}</div>' if p['note'] else '')
+    note = (f'<div style="margin-top:28px;background:var(--cf-surface-3);border-left:3px solid var(--cf-accent);padding:16px 18px;border-radius:6px;font-size:16px;color:var(--cf-text)">{E(p["note"])}</div>' if p['note'] else '')
     sections = ''.join(section_html(k, s) for k, s in enumerate(p['sections']))
     if p.get('scene'):   # CF.HeaderScene: gradient > grid > back art > shade > over art > text
         back, over = SCENES.header_scene(p['scene'])
         header_open = (f'<header class="cf-hs" data-still="{p.get("still", 0)}" style="{hero_bg}">\n<div class="cf-hs__grid"></div>\n{back}\n'
                        f'<div class="cf-hs__shade"></div>\n{over}\n<div class="cf-hs__content" style="padding:0 5vw 64px;width:100%;box-sizing:border-box">')
-        scene_css = cf_css(['core/tokens.css', 'components/header-scene/header-scene.css'])
+        scene_css = cf_css(['components/header-scene/header-scene.css'])
         scene_js = cf_js(['components/header-scene/header-scene.js'])
     else:
         header_open = (f'<header style="position:relative;min-height:460px;display:flex;align-items:flex-end;{hero_bg}">\n'
-                       '<div style="position:absolute;inset:0;background:linear-gradient(180deg,#12161f22 0%,#12161fcc 60%,#12161f 100%)"></div>\n'
+                       '<div style="position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--cf-bg) 13%,transparent) 0%,color-mix(in srgb,var(--cf-bg) 80%,transparent) 60%,var(--cf-bg) 100%)"></div>\n'
                        '<div style="position:relative;padding:0 5vw 44px;width:100%;box-sizing:border-box">')
         scene_css = scene_js = ''
     return f'''<!doctype html>
@@ -188,47 +188,47 @@ def project_page(i, p):
 <meta property="og:image" content="https://charlesfortin320.github.io/{p['hero'] or 'assets/img/og.jpg'}">
 <link rel="icon" href="assets/favicon.svg">
 {HELMET}
-{scene_css}<style>html{{scroll-behavior:smooth}}nav{{position:sticky;top:0;z-index:50;background:#12161fe0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}[id]{{scroll-margin-top:84px}}details summary::marker{{color:#f97316}}@media (max-width:640px){{nav>div:last-child{{gap:16px!important;font-size:14px!important}}.mgrid{{grid-template-columns:1fr!important}}}}</style>
+{cf_css(['core/tokens.css'])}{scene_css}<style>{NAV_CSS}details summary::marker{{color:var(--cf-accent)}}@media (max-width:640px){{nav>div:last-child{{gap:16px!important;font-size:14px!important}}.mgrid{{grid-template-columns:1fr!important}}}}</style>
 </head>
 <body>
-<div style="font-family:Inter,sans-serif;color:#eef1f6;background:#12161f;min-height:100vh">
-<nav style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid #ffffff14">
-<a href="index.html" style="display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;color:#eef1f6;text-decoration:none"><div class="hex" style="width:34px;height:34px;background:#f97316;display:grid;place-items:center;color:#12161f;font-size:13px;font-weight:900">20</div>CHARLES FORTIN</a>
+<div style="font-family:Inter,sans-serif;color:var(--cf-text);background:var(--cf-bg);min-height:100vh">
+<nav style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid var(--cf-border)">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;color:var(--cf-text);text-decoration:none"><div class="hex" style="width:34px;height:34px;background:var(--cf-accent);display:grid;place-items:center;color:var(--cf-bg);font-size:13px;font-weight:900">20</div>CHARLES FORTIN</a>
 <div style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px">
 {nav('Projects')}</div>
 </nav>
 {header_open}
 <a href="index.html#quests" style="font-size:14px;text-decoration:none;font-weight:700">← All projects</a>
-<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700;margin-top:20px">◆ {E(p['meta'])}</div>
+<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700;margin-top:20px">◆ {E(p['meta'])}</div>
 <h1 style="font-size:clamp(46px,6vw,76px);line-height:1;margin:12px 0 14px;font-weight:900;letter-spacing:-2px">{E(p['title'])}</h1>
-<p style="font-size:20px;color:#c8cdd7;max-width:760px;line-height:1.5;margin:0">{E(p['tagline'])}</p>
+<p style="font-size:20px;color:var(--cf-text-2);max-width:760px;line-height:1.5;margin:0">{E(p['tagline'])}</p>
 </div>
 </header>
-<section style="padding:28px 5vw;display:flex;flex-wrap:wrap;gap:20px;background:#171c27;border-bottom:1px solid #ffffff12">{facts}</section>
+<section style="padding:28px 5vw;display:flex;flex-wrap:wrap;gap:20px;background:var(--cf-surface-alt);border-bottom:1px solid var(--cf-grid-strong)">{facts}</section>
 <section style="padding:64px 5vw;display:flex;flex-wrap:wrap;gap:48px">
 <div style="flex:1.4 1 520px;min-width:0">
-<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ OVERVIEW</div>
+<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ OVERVIEW</div>
 <h2 style="font-size:40px;margin:6px 0 18px;font-weight:900">My role</h2>
-<p style="font-size:18px;line-height:1.65;color:#c8cdd7;margin:0 0 20px">{E(p['intro'])}</p>
-<ul style="margin:0;padding-left:20px;font-size:17px;line-height:1.6;color:#eef1f6">{bullets}</ul>
+<p style="font-size:18px;line-height:1.65;color:var(--cf-text-2);margin:0 0 20px">{E(p['intro'])}</p>
+<ul style="margin:0;padding-left:20px;font-size:17px;line-height:1.6;color:var(--cf-text)">{bullets}</ul>
 {note}
 </div>
 <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px">
-<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ RESULTS</div>
+<div style="color:var(--cf-gold);font-size:14px;letter-spacing:3px;font-weight:700">◆ RESULTS</div>
 <div style="display:flex;flex-wrap:wrap;gap:14px">{stats}</div>
 </div>
 </section>
 {sections}
-<section style="padding:48px 5vw;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;border-top:1px solid #ffffff0d">
-<a href="{prev_p['slug']}.html" style="flex:1 1 320px;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:22px 24px;text-decoration:none;color:#eef1f6"><div style="font-size:12px;letter-spacing:2px;color:#9aa3b2;font-weight:700">← PREVIOUS PROJECT</div><div style="font-size:20px;font-weight:800;margin-top:4px">{E(prev_p['title'])}</div></a>
-<a href="{next_p['slug']}.html" style="flex:1 1 320px;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:22px 24px;text-decoration:none;color:#eef1f6;text-align:right"><div style="font-size:12px;letter-spacing:2px;color:#9aa3b2;font-weight:700">NEXT PROJECT →</div><div style="font-size:20px;font-weight:800;margin-top:4px">{E(next_p['title'])}</div></a>
+<section style="padding:48px 5vw;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;border-top:1px solid var(--cf-grid)">
+<a href="{prev_p['slug']}.html" style="flex:1 1 320px;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:12px;padding:22px 24px;text-decoration:none;color:var(--cf-text)"><div style="font-size:12px;letter-spacing:2px;color:var(--cf-muted);font-weight:700">← PREVIOUS PROJECT</div><div style="font-size:20px;font-weight:800;margin-top:4px">{E(prev_p['title'])}</div></a>
+<a href="{next_p['slug']}.html" style="flex:1 1 320px;background:var(--cf-surface);border:1px solid var(--cf-border);border-radius:12px;padding:22px 24px;text-decoration:none;color:var(--cf-text);text-align:right"><div style="font-size:12px;letter-spacing:2px;color:var(--cf-muted);font-weight:700">NEXT PROJECT →</div><div style="font-size:20px;font-weight:800;margin-top:4px">{E(next_p['title'])}</div></a>
 </section>
-<footer style="padding:40px 5vw;border-top:1px solid #ffffff14;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:#6b7487;font-size:14px">
+<footer style="padding:40px 5vw;border-top:1px solid var(--cf-border);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--cf-dim);font-size:14px">
 <span>Charles Fortin · Lead Level &amp; Quest Designer · Montréal</span>
 <span><a href="mailto:charles.fortin320@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/charles-fortin-762724114/">LinkedIn</a></span>
 </footer>
 </div>
-{scene_js}</body>
+{scene_js}{cf_js(['components/media/media.js']) if '<video' in sections else ''}</body>
 </html>
 '''
 

@@ -63,7 +63,7 @@
   function render(data) {
     const { windows, T } = timeline(data);
     let back = `<defs><marker id="cf-flow-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cf-flow__arrow" d="M0,1 L9,5 L0,9z"/></marker>
-      <radialGradient id="cf-flow-glow"><stop offset="0" stop-color="#CFFAF5"/><stop offset=".35" class="cf-flow__glowmid"/><stop offset="1" class="cf-flow__glowend"/></radialGradient></defs>`;
+      <radialGradient id="cf-flow-glow"><stop offset="0" style="stop-color:var(--cf-accent-pale)"/><stop offset=".35" class="cf-flow__glowmid"/><stop offset="1" class="cf-flow__glowend"/></radialGradient></defs>`;
     let front = '';
     for (const w of windows) {
       const { p, pts, start, t0, t1, hold, end, arrive } = w;
