@@ -24,7 +24,7 @@ PROJECTS = [
        studio='Eidos-Montréal', platform='Console · PC', engine='Proprietary engine', hero=None, scene='fable-pushpull', still=4.7,
        tagline='Open-world level design for the hub city of a flagship AAA RPG.',
        intro='More info coming soon.',
-       stats=[('#4', 'most wishlisted game on Steam'), ('4', 'combat zones'), ('10', 'traversal puzzles'), ('15', 'search-and-find puzzles'), ('5', 'designers coached')],
+       stats=[('#4', 'most wishlisted game on Steam'), ('5', 'designers coached')],
        bullets=[],
        note='',
        sections=[]),
