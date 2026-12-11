@@ -3,11 +3,25 @@
 E = H.escape
 
 PROJECTS = [
+  dict(slug='blight-survival', title='Blight: Survival', meta='AAA · BEHAVIOUR INTERACTIVE', years='2026 – now', role='Senior Level Designer',
+       studio='Behaviour Interactive', platform='PC', engine='Unreal Engine 5', hero=None, hero_bg='linear-gradient(135deg,#141012,#3a1c19 45%,#8f3424)',
+       tagline='A co-op medieval action-horror game: knights, a plague and a lot of very angry dead.',
+       intro='At Behaviour Interactive I work as a Senior Level Designer on Blight: Survival, developed by Haenir Studio and published by Behaviour. My focus is co-op level flow and horror pacing.',
+       stats=[('#5', 'most wishlisted game on Steam'), ('1.5M+', 'Steam wishlists')],
+       bullets=['Level design on a co-op medieval action-horror game.',
+                'Co-op level flow and horror pacing, on a team with a very large community waiting for the game.'],
+       note='Blight: Survival is still in development. The detailed breakdown of my work will go live once the game is out.',
+       sections=[
+         dict(label='TRAILER', title='Official trailer',
+              text='The latest trailer, released when the game passed 1.5 million wishlists on Steam.',
+              media=[('y', 'MFwlyEzBR5s', 'Blight: Survival', 'Future Games Show 2026.')]),
+       ]),
+
   dict(slug='fable', title='Fable', meta='AAA · EIDOS-MONTRÉAL × PLAYGROUND GAMES', years='2023 – 2024', role='Level Designer',
        studio='Eidos-Montréal', platform='Console · PC', engine='Proprietary engine', hero=None,
        tagline='Open-world level design for the hub city of a flagship AAA RPG.',
        intro='At Eidos-Montréal I worked on Fable in co-development with Playground Games. My area was a hub city: the streets, the fights and the small puzzles that make a city feel alive between quests.',
-       stats=[('4', 'combat zones'), ('10', 'traversal puzzles'), ('15', 'search-and-find puzzles'), ('5', 'designers coached')],
+       stats=[('#4', 'most wishlisted game on Steam'), ('4', 'combat zones'), ('10', 'traversal puzzles'), ('15', 'search-and-find puzzles'), ('5', 'designers coached')],
        bullets=['Open-world level design on a hub city: 4 combat zones, 10 traversal puzzles and 15 search-and-find puzzles, plus shops and crowd life.',
                 'Scripted the combat manager, AI behaviour, crowd life and scripted sequences.',
                 'Coached 3 junior and 2 intermediate level designers on layout, readability and presenting their work.'],
@@ -99,20 +113,8 @@ PROJECTS = [
               text='Sphere patterns follow the track and get harder along the ride.',
               media=[('i', 'assets/p/storm/Vignette01.jpg', 'Easy pattern', ''),
                      ('i', 'assets/p/storm/Vignette02.jpg', 'Harder pattern', '')]),
-       ]),
+       ])
 
-  dict(slug='ancient-ruin', title='Ancient Ruin', meta='LD TEST · UNREAL ENGINE', years='Solo', role='Level Designer',
-       studio='Personal test', platform='PC', engine='Unreal Engine', hero='assets/img/ruin.jpg',
-       tagline='From 2D map to blocked-out ruin, in a timed level design test.',
-       intro='A complete level design test: a 2D map first, then a blocked-out ruin in Unreal with a reservoir, a 10×10 m combat room and a full walkthrough.',
-       stats=[('10×10 m', 'combat room'), ('1', 'full walkthrough')],
-       bullets=['Started from a 2D map before moving to the editor.',
-                'Blocked out the reservoir and a 10×10 m combat room.',
-                'Recorded a full walkthrough to present the level.'],
-       note='',
-       sections=[dict(label='LEVEL DESIGN', title='The combat room',
-                      text='A 10×10 m arena, blocked out in Unreal.',
-                      media=[('v', 'assets/p/ruin/Blocking10x10.mp4', 'Blocking the 10×10 m combat room', '')])]),
 ]
 
 
@@ -153,7 +155,7 @@ def section_html(k, sec):
 def project_page(i, p):
     prev_p = PROJECTS[i - 1]; next_p = PROJECTS[(i + 1) % len(PROJECTS)]
     hero_bg = (f"background:url({p['hero']}) center/cover" if p['hero'] else
-               "background:linear-gradient(135deg,#2a2f22,#4a5a3a 45%,#c9a35a)")
+               "background:" + p.get('hero_bg', 'linear-gradient(135deg,#2a2f22,#4a5a3a 45%,#c9a35a)'))
     stats = ''.join(f'<div style="flex:1 1 180px;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:18px 20px"><div style="font-size:32px;font-weight:900;color:#f97316">{E(n)}</div><div style="color:#aab2bf;font-size:14px;margin-top:4px">{E(t)}</div></div>' for n, t in p['stats'])
     facts = ''.join(f'<div style="flex:1 1 160px"><div style="font-size:12px;letter-spacing:2px;color:#9aa3b2;font-weight:700">{k}</div><div style="font-size:17px;font-weight:800;margin-top:6px">{E(v)}</div></div>' for k, v in (('ROLE', p['role']), ('STUDIO', p['studio']), ('YEARS', p['years']), ('PLATFORM', p['platform']), ('TOOLS', p['engine'])))
     bullets = ''.join(f'<li style="margin-bottom:10px">{E(b)}</li>' for b in p['bullets'])

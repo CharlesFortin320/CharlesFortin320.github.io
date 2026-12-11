@@ -58,7 +58,7 @@
     <div class="seg" style="flex:8"><b style="background:var(--cf-tier-lore)">2–9</b><span>LORE</span></div>
     <div class="seg" style="flex:10"><b style="background:var(--cf-tier-skill)">10–19</b><span>SKILLS</span></div>
     <div class="seg" style="flex:1"><b style="background:var(--cf-tier-crit)">20</b><span>CRIT</span></div>
-    <span class="d20fill" aria-hidden="true"></span><i class="d20mark" aria-hidden="true"></i>
+    <i class="d20mark" aria-hidden="true"></i>
   </div>
 </div>`;
 
@@ -68,29 +68,37 @@
   let busy = false;
   const bar = $('.d20bar'), mark = $('.d20mark'), segs = [...card.querySelectorAll('.d20bar .seg')];
   const segOf = n => n === 1 ? 0 : n <= 9 ? 1 : n <= 19 ? 2 : 3;
-  const fill = $('.d20fill');
   const SWEEP = 250;   // ms, 0 -> result
+  const RANGES = [[1, 1], [2, 9], [10, 19], [20, 20]];
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // ease-in-out
+  const segColor = i => TIERS[['fail', 'lore', 'skill', 'crit'][i]].color;
+  function paint(x) {   // x = px from the bar's left edge
+    segs.forEach((g, i) => {
+      const b = g.querySelector('b'), l = g.offsetLeft, w = g.offsetWidth;
+      const p = Math.max(0, Math.min(1, (x - l) / w)) * 100, c = segColor(i);
+      b.style.background = `linear-gradient(90deg, ${c} 0 ${p}%, color-mix(in srgb, ${c} 30%, transparent) ${p}% 100%)`;
+    });
+    mark.style.left = x + 'px';
+  }
   function barRolling() {
     bar.classList.remove('landed'); bar.classList.add('rolling');
-    segs.forEach(g => { g.classList.remove('on'); g.querySelector('b').style.boxShadow = ''; });
+    segs.forEach((g, i) => { g.classList.remove('on'); const b = g.querySelector('b'); b.style.boxShadow = ''; b.style.background = segColor(i); });
   }
   function barLand(n) {
-    const pos = ((n - 0.5) / 20 * 100) + '%';
-    fill.style.setProperty('--w', bar.clientWidth + 'px');
-    for (const el of [fill, mark]) el.style.transition = 'none';
-    fill.style.width = '0%'; mark.style.left = '0%';
-    mark.style.background = TIERS[tierOf(n)].color;
+    const i = segOf(n), [lo, hi] = RANGES[i], g = segs[i];
+    const target = g.offsetLeft + g.offsetWidth * (n - lo + 0.5) / (hi - lo + 1);
+    mark.style.background = segColor(i);
     bar.classList.remove('rolling'); bar.classList.add('landed');
-    void bar.offsetWidth;
-    const ease = `${SWEEP}ms cubic-bezier(.65,0,.35,1)`;
-    fill.style.transition = 'width ' + ease; mark.style.transition = 'left ' + ease;
-    fill.style.width = n === 20 ? '100%' : pos; mark.style.left = pos;
-    setTimeout(() => segs.forEach((g, i) => {
-      const on = i === segOf(n);
-      g.classList.toggle('on', on);
-      g.querySelector('b').style.boxShadow = on ? '0 0 16px ' + TIERS[tierOf(n)].color : '';
-    }), reduce ? 0 : SWEEP);
+    const t0 = performance.now(), dur = reduce ? 0 : SWEEP;
+    (function step(now) {
+      const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+      paint(target * ease(t));
+      if (t < 1) return requestAnimationFrame(step);
+      g.classList.add('on');
+      g.querySelector('b').style.boxShadow = '0 0 16px ' + segColor(i);
+    })(t0);
   }
+
 
 
   function sparks() {

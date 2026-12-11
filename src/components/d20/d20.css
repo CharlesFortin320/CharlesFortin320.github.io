@@ -61,12 +61,7 @@
 .d20bar{position:relative;transition:opacity .3s}
 .d20bar .seg{position:relative;z-index:1}
 .d20bar.rolling{opacity:.12}
-.d20bar.landed .seg{opacity:.35;transition:opacity .2s}
-.d20bar.landed .seg.on{opacity:1}
-.d20bar.landed .seg.on span{color:var(--cf-text)}
+.d20bar.landed .seg span{opacity:.5}.d20bar.landed .seg.on span{color:var(--cf-text);opacity:1}
 .d20bar .seg b{transition:box-shadow .3s}
-.d20fill{position:absolute;z-index:0;left:0;top:0;height:16px;width:0;border-radius:4px;opacity:0;pointer-events:none;
-  background:linear-gradient(90deg,var(--cf-tier-fail) 0 5%,var(--cf-tier-lore) 5% 45%,var(--cf-tier-skill) 45% 95%,var(--cf-tier-crit) 95%);background-size:var(--w,100%) 100%;background-repeat:no-repeat}
-.d20bar.landed .d20fill{opacity:1}
 .d20mark{position:absolute;z-index:2;top:-9px;left:0;width:3px;height:34px;margin-left:-1.5px;border-radius:2px;background:#fff;opacity:0;box-shadow:0 0 8px #ffffffaa;pointer-events:none}
 .d20bar.landed .d20mark{opacity:1}

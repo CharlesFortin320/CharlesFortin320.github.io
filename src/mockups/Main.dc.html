@@ -99,7 +99,7 @@ a{color:#f97316}a:hover{color:#fb923c}
 <article class="qcard" style="background:#1b2130;border-radius:12px;overflow:hidden;border:1px solid #ffffff14;display:flex;flex-direction:column">
 <div class="qmedia">
 <sc-if value="{{ q.isImg }}" hint-placeholder-val="{{ true }}"><div class="mv"><div class="{{ q.img }}" style="height:190px"></div></div></sc-if>
-<sc-if value="{{ q.isTrailer }}" hint-placeholder-val="{{ false }}"><div class="mv" style="height:190px;background:linear-gradient(135deg,#2a2f22,#4a5a3a 45%,#c9a35a);position:relative;display:grid;place-items:center"><div style="width:0;height:0;border-left:34px solid #fff;border-top:21px solid transparent;border-bottom:21px solid transparent;margin-left:8px"></div><span style="position:absolute;left:14px;bottom:12px;background:#000000b0;font-size:12px;font-weight:700;padding:5px 9px;border-radius:4px">Official trailer · Xbox</span></div></sc-if>
+<sc-if value="{{ q.isTrailer }}" hint-placeholder-val="{{ false }}"><div class="mv" style="height:190px;background:{{ q.bg }};position:relative;display:grid;place-items:center"><div style="width:0;height:0;border-left:34px solid #fff;border-top:21px solid transparent;border-bottom:21px solid transparent;margin-left:8px"></div><span style="position:absolute;left:14px;bottom:12px;background:#000000b0;font-size:12px;font-weight:700;padding:5px 9px;border-radius:4px">{{ q.tlabel }}</span></div></sc-if>
 <sc-if value="{{ q.isMap }}" hint-placeholder-val="{{ false }}"><div class="gridbg mv" style="height:190px;background-color:#1f2636;display:grid;place-items:center;color:#9aa3b2;font-weight:700;letter-spacing:2px;font-size:14px">[ REDRAWN 2D MAP ]</div></sc-if>
 <sc-if value="{{ q.isSeal }}" hint-placeholder-val="{{ false }}"><div class="mv" style="height:190px;background:repeating-linear-gradient(45deg,#1b2130,#1b2130 14px,#202839 14px,#202839 28px);display:grid;place-items:center"><div class="hex" style="width:96px;height:96px;background:linear-gradient(135deg,#f97316,#7c2d12);display:grid;place-items:center;text-align:center;font-weight:900;font-size:12px;letter-spacing:1px;line-height:1.2">{{ q.seal }}</div></div></sc-if>
 <div class="loop">▶ 4 S LOOP · MP4</div>
@@ -182,12 +182,12 @@ class Component extends DCLogic {
       on: f === id, off: f !== id
     }));
     const all = [
-      { cat:'aaa', kind:'trailer', meta:'AAA · EIDOS-MONTRÉAL', badge:'FEB 2027', title:'Fable', text:'Hub city, crowd life, combat and puzzles in co-development with Playground Games. Full case study unlocks at launch.' },
+      { cat:'aaa', kind:'trailer', bg:'linear-gradient(135deg,#141012,#3a1c19 45%,#8f3424)', tlabel:'Official trailer · Steam', meta:'AAA · BEHAVIOUR INTERACTIVE', badge:'#5 ON STEAM', title:'Blight: Survival', text:'Co-op medieval action-horror. The 5th most wishlisted game on Steam, with 1.5M+ wishlists.' },
+      { cat:'aaa', kind:'trailer', bg:'linear-gradient(135deg,#2a2f22,#4a5a3a 45%,#c9a35a)', tlabel:'Fable · Xbox · 2027', meta:'AAA · EIDOS-MONTRÉAL', badge:'FEB 2027', title:'Fable', text:'Hub city, crowd life, combat and puzzles with Playground Games. The 4th most wishlisted game on Steam.' },
       { cat:'aaa', kind:'map', meta:'ACTION-ADVENTURE', badge:'LV. 601', title:'The Spaceship Factory', text:'A 90-minute dungeon: shifting rooms, platforming and puzzles, from molecular map to playable greybox.' },
-      { cat:'mobile', kind:'img', img:'img-hwu', meta:'MOBILE · BUDGE STUDIOS', badge:'4.4★', title:'Hot Wheels Unlimited', text:'80+ race tracks and 250+ puzzles on a rational difficulty curve, plus toy-based track pieces.' },
       { cat:'mobile', kind:'img', img:'img-pprw', meta:'MOBILE · BUDGE STUDIOS', badge:'4.3★', title:'PAW Patrol Rescue World', text:'20+ open-world activities and Adventure Bay, from 2D sketch to 3D blockout.' },
+      { cat:'mobile', kind:'img', img:'img-hwu', meta:'MOBILE · BUDGE STUDIOS', badge:'4.4★', title:'Hot Wheels Unlimited', text:'80+ race tracks and 250+ puzzles on a rational difficulty curve, plus toy-based track pieces.' },
       { cat:'arcade', kind:'img', img:'img-storm', meta:'VR ARCADE · TRIOTECH', badge:'200+ SITES', title:'Storm', text:'Motion-controlled VR attraction: gameplay, integration and difficulty curves that read in 30 seconds.' },
-      { cat:'side', kind:'seal', seal:'LD\nTEST', meta:'LD TEST · UNREAL', badge:'SOLO', title:'Ancient Ruin', text:'From 2D map to blocked-out ruin: the reservoir, a 10×10 m combat room and the full walkthrough.' },
       { cat:'side', kind:'seal', seal:'TABLE\nTOP', meta:'TABLETOP · PERSONAL', badge:'ONGOING', title:'My D&D campaign', text:'Mines, stealth missions and side quests, mapped in Dungeondraft and playtested every session.' }
     ];
     const quests = all.filter(q => f === 'all' || q.cat === f).map(q => ({

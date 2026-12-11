@@ -93,16 +93,14 @@ home_edits = [
     ('<article class="qcard" style="', '<a href="{{ q.url }}" class="qcard" style="text-decoration:none;color:inherit;'),
     ('</article>', '</a>'),
     ('<p style="color:#aab2bf;font-size:15px;line-height:1.5;margin:0">{{ q.text }}</p>', '<p style="color:#aab2bf;font-size:15px;line-height:1.5;margin:0">{{ q.text }}</p>\n<sc-if value="{{ q.hasPage }}" hint-placeholder-val="{{ true }}"><span style="color:#f97316;font-weight:800;font-size:14px;margin-top:4px">View project →</span></sc-if>'),
-    ('.img-pprw{', '.img-ruin{background:url(assets/img/ruin.jpg) center/cover}\n.img-pprw{'),
-    ("{ cat:'aaa', kind:'trailer',", "{ cat:'aaa', kind:'trailer', url:'fable.html',"),
+    ("{ cat:'aaa', kind:'trailer', bg:'linear-gradient(135deg,#141012", "{ cat:'aaa', kind:'trailer', url:'blight-survival.html', bg:'linear-gradient(135deg,#141012"),
+    ("{ cat:'aaa', kind:'trailer', bg:'linear-gradient(135deg,#2a2f22", "{ cat:'aaa', kind:'trailer', url:'fable.html', bg:'linear-gradient(135deg,#2a2f22"),
     ("{ cat:'mobile', kind:'img', img:'img-pprw',", "{ cat:'mobile', kind:'img', img:'img-pprw', video:'assets/video/pprw_loop.mp4', url:'paw-patrol-rescue-world.html',"),
     ("{ cat:'arcade', kind:'img', img:'img-storm',", "{ cat:'arcade', kind:'img', img:'img-storm', url:'storm.html',"),
-    ("{ cat:'side', kind:'seal', seal:'LD\\nTEST',", "{ cat:'side', kind:'img', img:'img-ruin', video:'assets/video/ruin_loop.mp4', url:'ancient-ruin.html',"),
 
     ("isSeal: q.kind === 'seal',", "isSeal: q.kind === 'seal', hasVideo: !!q.video, hasPage: !!q.url, url: q.url || 'about.html',"),
     ('<a href="#quests" style="color:#eef1f6;text-decoration:none">Projects</a>\n<a href="#sheet" style="color:#9aa3b2;text-decoration:none">Skills</a>\n<a href="#party" style="color:#9aa3b2;text-decoration:none">Leadership</a>\n',
      '<a href="#quests" style="color:#f97316;text-decoration:none;font-weight:700">Projects</a>\n'),
-    ('Official trailer · Xbox', 'Fable · Xbox · 2027'),
     ('<a href="#contact" style="color:#9aa3b2;text-decoration:none">Contact</a>', '<a href="resume.html#contact" style="color:#9aa3b2;text-decoration:none">Contact</a>'),
 ]
 _m = open(SRC + 'Main.dc.html').read()
