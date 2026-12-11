@@ -1,6 +1,6 @@
 /* ==========================================================================
    CF.D20 widget: "roll for a fact" card. Mounted into #d20-slot.
-   Data: CF_D20_FACTS (src/data/d20-facts.js). Colours: core/tokens.css.
+   Data: CF_D20_FACTS (src/data/d20-facts.js), lines per face 1-20. Colours: core/tokens.css.
    ========================================================================== */
 (function () {
   const TIERS = {
@@ -127,10 +127,9 @@
     const r = pick(), tier = tierOf(r);
     recent.push(r); if (recent.length > 5) recent.shift();
     sinceCrit = r === 20 ? 0 : sinceCrit + 1;
-    const list = FACTS[tier];
-    let k = Math.floor(Math.random() * list.length);
-    if (list.length > 1 && k === last[tier]) k = (k + 1) % list.length;
-    last[tier] = k;
+    const list = FACTS[r];                       // one or more lines per face
+    const k = list.length > 1 ? ((last[r] ?? -1) + 1) % list.length : 0;   // two lines alternate
+    last[r] = k;
     const f = list[k];
 
     // 1. tumble while numbers flicker
@@ -156,6 +155,11 @@
     await wait(180);
     if (reduce) fact.textContent = f.t;
     else for (const ch of f.t) { fact.textContent += ch; await wait(ch === ' ' ? 8 : 20); }
+    if (f.strike) {   // a word crossed out once typed ("picky… scratch that")
+      const i = f.t.indexOf(f.strike);
+      const s = document.createElement('s'); s.textContent = f.strike;
+      fact.replaceChildren(f.t.slice(0, i), s, f.t.slice(i + f.strike.length));
+    }
 
     // 4. link to the matching page
     if (f.link) {
