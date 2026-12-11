@@ -188,7 +188,9 @@ def hotwheels():
     def piece(cells, t0, extra=''):
         body = ''.join(tile(c, r, NEW, .42) for c, r in cells) + extra
         drop = (f'<animateTransform attributeName="transform" type="translate" dur="{T}s" repeatCount="indefinite" calcMode="spline" '
-                f'keyTimes="0;{t0 / T:.4f};{(t0 + .45) / T:.4f};1" values="0 -48;0 -48;0 0;0 0" keySplines="0 0 1 1;.3 1.3 .5 1;0 0 1 1"/>')
+                f'keyTimes="0;{t0 / T:.4f};{(t0 + .3) / T:.4f};{(t0 + .45) / T:.4f};1" values="0 -48;0 -48;0 4;0 0;0 0" '
+                # SVG needs spline values in 0..1, so the overshoot is its own keyframe (lands 4 px low, settles)
+                f'keySplines="0 0 1 1;.3 .8 .6 1;.4 0 .6 1;0 0 1 1"/>')
         flash = ''.join(f'<rect x="{ox + c * U + 1}" y="{oy + r * U + 1}" width="{U - 2}" height="{U - 2}" rx="4" fill="none" stroke="#FFF6DC" stroke-width="2">{a("opacity", [(0, 0), (t0 + .4, 0), (t0 + .45, 1), (t0 + .9, 0)], T)}</rect>' for c, r in cells)
         return f'<g>{a("opacity", [(0, 0), (t0, 0), (t0 + .2, 1)] + fade, T)}<g>{drop}{body}</g>{flash}</g>'
     s += piece(P1, .5)
