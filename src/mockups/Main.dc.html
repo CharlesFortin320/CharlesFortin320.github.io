@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Charles Fortin – Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#12161f}
+a{color:#f97316}a:hover{color:#fb923c}
+.gridbg{background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:32px 32px}
+.img-hwu{background:url(/_blob/b84fc1bab9186fa840484e9343982b84) center/cover}
+.img-storm{background:url(/_blob/7173061099b69bb4d7090d6f0d9613e4) center/cover}
+.img-pprw{background:url(/_blob/7b64705543c07f8c0f882723be7c6a5f) center/cover}
+.cut{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+.hex{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.tab{cursor:pointer}
+.qcard{transition:transform .2s,border-color .2s}.qcard:hover{transform:translateY(-4px);border-color:#f9731688!important}
+.qmedia{position:relative;overflow:hidden}.qmedia>*{transition:transform .4s}
+.qcard:hover .mv{animation:kb 4s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.loop{position:absolute;top:12px;right:12px;background:#000000b0;color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:5px 9px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}
+.qcard:hover .loop{opacity:1}
+.die svg{transition:transform .25s}.die:hover svg{transform:rotate(-8deg) scale(1.04)}
+</style>
+</helmet>
+<div style="font-family:Inter,sans-serif;color:#eef1f6;background:#12161f;min-height:100vh">
+
+<nav style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid #ffffff14">
+<div style="display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px">
+<div class="hex" style="width:34px;height:34px;background:#f97316;display:grid;place-items:center;color:#12161f;font-size:13px;font-weight:900">20</div>CHARLES FORTIN</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px">
+<a href="#quests" style="color:#eef1f6;text-decoration:none">Projects</a>
+<a href="#sheet" style="color:#9aa3b2;text-decoration:none">Skills</a>
+<a href="#party" style="color:#9aa3b2;text-decoration:none">Leadership</a>
+<a href="#" style="color:#9aa3b2;text-decoration:none">About</a>
+<a href="#contact" style="color:#9aa3b2;text-decoration:none">Contact</a>
+</div>
+</nav>
+
+<header class="gridbg" style="padding:80px 5vw 64px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 520px;min-width:0">
+<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ LEVEL &amp; QUEST DESIGNER · MONTRÉAL</div>
+<h1 style="font-size:clamp(56px,7vw,88px);line-height:.95;margin:14px 0 10px;font-weight:900;letter-spacing:-2px">Charles Fortin</h1>
+<div style="font-size:26px;color:#f97316;font-weight:700">Lead Level &amp; Quest Designer</div>
+<p style="font-size:19px;color:#c8cdd7;line-height:1.55;margin:22px 0 32px;max-width:600px">I design levels and quests that tell a story, and I lead the teams that build them. 8 years across AAA, AA, mobile and VR arcade.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<a href="#quests" class="cut" style="background:#f97316;color:#12161f;padding:16px 34px;font-weight:800;text-decoration:none">View projects</a>
+<a href="#contact" style="border:2px solid #ffffff38;color:#eef1f6;padding:14px 26px;font-weight:700;text-decoration:none;border-radius:6px">Download Resume</a>
+</div>
+</div>
+<div style="flex:1 1 380px;min-width:0;background:#1b2130;border:1px solid #ffffff17;border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:#151a26;border-bottom:1px solid #ffffff12;font-size:12px;letter-spacing:2px;font-weight:800">
+<span style="color:#f5c26b">◆ ROLL FOR A FUN FACT</span><span style="color:#6b7487">ROLLS · {{ rollCount }}</span>
+</div>
+<div style="display:flex;gap:22px;align-items:center;padding:24px 22px 18px">
+<button onClick="{{ roll }}" class="die" aria-label="Roll the d20" style="position:relative;flex:none;width:124px;height:139px;border:none;background:none;padding:0;cursor:pointer;font-family:Inter,sans-serif">
+<svg aria-hidden="true" viewBox="0 0 100 112" width="124" height="139" style="position:absolute;inset:0"><defs><linearGradient id="d20g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#7c2d12"/></linearGradient></defs><polygon points="50,2 96,29 96,83 50,110 4,83 4,29" fill="url(#d20g)"/><polygon points="50,24 82,76 18,76" fill="#ffffff1f"/><g stroke="#12161f" stroke-opacity=".45" stroke-width="1.4" fill="none"><polygon points="50,24 82,76 18,76"/><path d="M50,2L50,24M4,29L50,24L96,29M96,29L82,76L96,83M82,76L50,110L18,76M4,29L18,76L4,83"/></g></svg>
+<span style="position:absolute;left:0;right:0;top:60%;transform:translateY(-50%);color:#fff;font-size:30px;font-weight:900;text-shadow:0 2px 6px #0006">{{ rollValue }}</span>
+</button>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;text-align:left">
+<sc-if value="{{ isFail }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#ef4444">NAT 1 · CRITICAL FAIL</div></sc-if>
+<sc-if value="{{ isLore }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#a78bfa">2–9 · LORE CHECK</div></sc-if>
+<sc-if value="{{ isSkill }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#f97316">10–19 · SKILL CHECK PASSED</div></sc-if>
+<sc-if value="{{ isCrit }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;letter-spacing:2px;font-weight:800;color:#f5c26b">NAT 20 · CRITICAL HIT</div></sc-if>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#eef1f6;min-height:76px">{{ fact }}</p>
+<div style="font-size:12px;color:#6b7487">Click the die to roll again</div>
+</div>
+</div>
+<div style="padding:0 22px 20px">
+<div style="display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px"><div style="flex:1;background:#ef4444"></div><div style="flex:8;background:#a78bfa"></div><div style="flex:10;background:#f97316"></div><div style="flex:1;background:#f5c26b"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;letter-spacing:1px;color:#9aa3b2;font-weight:700"><span>1 · OOPS</span><span>2–9 · LORE</span><span>10–19 · SKILLS</span><span>20 · CRIT</span></div>
+</div>
+</div>
+</header>
+
+<div style="background:#242b39;border-bottom:4px solid #c2410c;padding:16px 5vw;font-weight:700;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center">
+<span style="color:#f97316;letter-spacing:2px;font-size:13px">CREDITS</span>
+<span>Fable (2027)</span><span style="color:#f97316">/</span><span>Blight: Survival</span><span style="color:#f97316">/</span><span>Hot Wheels Unlimited</span><span style="color:#f97316">/</span><span>PAW Patrol Rescue World</span><span style="color:#f97316">/</span><span>Storm</span>
+</div>
+
+<section id="quests" style="padding:72px 5vw">
+<div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end;margin-bottom:28px">
+<div><div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ PROJECTS</div><h2 style="font-size:44px;margin:6px 0 0;font-weight:900">Selected work</h2></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ t.pick }}" class="tab" style="font-family:Inter,sans-serif;font-size:14px;font-weight:700;padding:10px 16px;border-radius:6px;border:1px solid #f97316;background:#f97316;color:#12161f">{{ t.label }}</button></sc-if>
+<sc-if value="{{ t.off }}" hint-placeholder-val="{{ true }}"><button onClick="{{ t.pick }}" class="tab" style="font-family:Inter,sans-serif;font-size:14px;font-weight:700;padding:10px 16px;border-radius:6px;border:1px solid #ffffff26;background:transparent;color:#eef1f6">{{ t.label }}</button></sc-if>
+</sc-for>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px">
+<sc-for list="{{ quests }}" as="q" hint-placeholder-count="6">
+<article class="qcard" style="background:#1b2130;border-radius:12px;overflow:hidden;border:1px solid #ffffff14;display:flex;flex-direction:column">
+<div class="qmedia">
+<sc-if value="{{ q.isImg }}" hint-placeholder-val="{{ true }}"><div class="mv"><div class="{{ q.img }}" style="height:190px"></div></div></sc-if>
+<sc-if value="{{ q.isTrailer }}" hint-placeholder-val="{{ false }}"><div class="mv" style="height:190px;background:linear-gradient(135deg,#2a2f22,#4a5a3a 45%,#c9a35a);position:relative;display:grid;place-items:center"><div style="width:0;height:0;border-left:34px solid #fff;border-top:21px solid transparent;border-bottom:21px solid transparent;margin-left:8px"></div><span style="position:absolute;left:14px;bottom:12px;background:#000000b0;font-size:12px;font-weight:700;padding:5px 9px;border-radius:4px">Official trailer · Xbox</span></div></sc-if>
+<sc-if value="{{ q.isMap }}" hint-placeholder-val="{{ false }}"><div class="gridbg mv" style="height:190px;background-color:#1f2636;display:grid;place-items:center;color:#9aa3b2;font-weight:700;letter-spacing:2px;font-size:14px">[ REDRAWN 2D MAP ]</div></sc-if>
+<sc-if value="{{ q.isSeal }}" hint-placeholder-val="{{ false }}"><div class="mv" style="height:190px;background:repeating-linear-gradient(45deg,#1b2130,#1b2130 14px,#202839 14px,#202839 28px);display:grid;place-items:center"><div class="hex" style="width:96px;height:96px;background:linear-gradient(135deg,#f97316,#7c2d12);display:grid;place-items:center;text-align:center;font-weight:900;font-size:12px;letter-spacing:1px;line-height:1.2">{{ q.seal }}</div></div></sc-if>
+<div class="loop">▶ 4 S LOOP · MP4</div>
+</div>
+<div style="padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;color:#f5c26b;font-weight:700"><span>{{ q.meta }}</span><span>{{ q.badge }}</span></div>
+<h3 style="font-size:22px;margin:0">{{ q.title }}</h3>
+<p style="color:#aab2bf;font-size:15px;line-height:1.5;margin:0">{{ q.text }}</p>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="sheet" class="gridbg" style="padding:72px 5vw;background-color:#171c27">
+<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ SKILLS</div>
+<h2 style="font-size:44px;margin:6px 0 6px;font-weight:900">What I bring to a team</h2>
+<p style="color:#aab2bf;font-size:17px;margin:0 0 32px">Each skill, with the proof behind it.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:18px">
+<sc-for list="{{ stats }}" as="s" hint-placeholder-count="6">
+<div style="background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:20px;display:flex;gap:18px;align-items:center">
+<div class="hex" style="flex:none;width:14px;height:16px;background:#f97316;align-self:flex-start;margin-top:6px"></div>
+<div><div style="font-size:20px;font-weight:800">{{ s.skill }}</div><div style="color:#aab2bf;font-size:15px;line-height:1.45;margin-top:4px">{{ s.proof }}</div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="party" style="padding:72px 5vw;display:flex;flex-wrap:wrap;gap:40px;align-items:center;background:#1b2130">
+<div style="flex:1 1 440px;min-width:0"><div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ LEADERSHIP</div>
+<p style="font-size:30px;line-height:1.35;margin:16px 0 0;font-weight:700">A lead is both <span style="color:#f97316">umbrella</span> and <span style="color:#f97316">doormat</span>: the chaos stays off the team, and nothing messy reaches upper management unfiltered.</p></div>
+<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div style="background:#242b39;padding:16px 20px;border-radius:8px"><div style="font-weight:800;font-size:17px">Coaching</div><div style="color:#aab2bf;font-size:15px;margin-top:4px">I ask questions until designers ask them on their own, before every review.</div></div>
+<div style="background:#242b39;padding:16px 20px;border-radius:8px"><div style="font-weight:800;font-size:17px">Pipelines and tools</div><div style="color:#aab2bf;font-size:15px;margin-top:4px">LD pipelines, templates and tools adopted by the team and approved by direction.</div></div>
+<div style="background:#242b39;padding:16px 20px;border-radius:8px"><div style="font-weight:800;font-size:17px">Career growth</div><div style="color:#aab2bf;font-size:15px;margin-top:4px">Performance reviews and career plans that grow juniors into seniors.</div></div>
+</div>
+</section>
+
+<footer id="contact" style="padding:72px 5vw;text-align:center">
+<h2 style="font-size:42px;margin:0 0 10px;font-weight:900">Roll for initiative</h2>
+<p style="color:#aab2bf;margin:0 0 26px;font-size:17px">Looking for a Lead Level or Quest Designer in Montréal or remote? Let's talk.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center">
+<a href="mailto:charles.fortin320@gmail.com" class="cut" style="background:#f97316;color:#12161f;padding:16px 34px;font-weight:800;text-decoration:none">charles.fortin320@gmail.com</a>
+<a href="https://www.linkedin.com/in/charles-fortin-762724114/" style="border:2px solid #ffffff38;color:#eef1f6;padding:14px 26px;font-weight:700;text-decoration:none;border-radius:6px">LinkedIn</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { filter: 'all', roll: 20, fact: 0, rolls: 0 }; }
+  renderVals() {
+    const tiers = {
+      fail: ['Critical fail. The DM grants one free reroll. Go ahead.', 'A natural 1. He blames the dice too. Reroll.'],
+      lore: [
+        'Runs a home D&D campaign and tests puzzle ideas on very honest players.',
+        'Years of improv theatre: he pitches greyboxes in character.',
+        'Coordinated his college improv committee. Meetings were never boring.',
+        'Has given level design talks at NAD-UQAC and Cégep de Bois-de-Boulogne.',
+        'If a room of grey cubes excites the team, he knows he is on track.',
+        'Maps his D&D dungeons in Dungeondraft, with the same rigour as a work level.'
+      ],
+      skill: [
+        'Level design on Fable (2027), in co-development with Playground Games.',
+        'Designed 80+ race tracks and 250+ puzzles for Hot Wheels Unlimited.',
+        'Storm, the VR ride he designed for, runs in 200+ locations.',
+        'Prototyped around 50 puzzles as lead level designer.',
+        'Built LD pipelines and tools that directors adopted across the team.',
+        'Senior level designer at Behaviour Interactive, worked on Blight: Survival.'
+      ],
+      crit: ['Lead Level Designer at Eidos-Montréal: owned the LD vision and coached 6 designers.']
+    };
+    const tierOf = r => r === 1 ? 'fail' : r <= 9 ? 'lore' : r <= 19 ? 'skill' : 'crit';
+    const r = this.state.roll, tier = tierOf(r), list = tiers[tier];
+    const tabsDef = [['all','All'],['aaa','Console'],['mobile','Mobile'],['arcade','Arcade'],['side','Personal']];
+    const f = this.state.filter;
+    const tabs = tabsDef.map(([id, label]) => ({
+      label,
+      pick: () => this.setState({ filter: id }),
+      on: f === id, off: f !== id
+    }));
+    const all = [
+      { cat:'aaa', kind:'trailer', meta:'AAA · EIDOS-MONTRÉAL', badge:'FEB 2027', title:'Fable', text:'Hub city, crowd life, combat and puzzles in co-development with Playground Games. Full case study unlocks at launch.' },
+      { cat:'aaa', kind:'map', meta:'ACTION-ADVENTURE', badge:'LV. 601', title:'The Spaceship Factory', text:'A 90-minute dungeon: shifting rooms, platforming and puzzles, from molecular map to playable greybox.' },
+      { cat:'mobile', kind:'img', img:'img-hwu', meta:'MOBILE · BUDGE STUDIOS', badge:'4.4★', title:'Hot Wheels Unlimited', text:'80+ race tracks and 250+ puzzles on a rational difficulty curve, plus toy-based track pieces.' },
+      { cat:'mobile', kind:'img', img:'img-pprw', meta:'MOBILE · BUDGE STUDIOS', badge:'4.3★', title:'PAW Patrol Rescue World', text:'20+ open-world activities and Adventure Bay, from 2D sketch to 3D blockout.' },
+      { cat:'arcade', kind:'img', img:'img-storm', meta:'VR ARCADE · TRIOTECH', badge:'200+ SITES', title:'Storm', text:'Motion-controlled VR attraction: gameplay, integration and difficulty curves that read in 30 seconds.' },
+      { cat:'side', kind:'seal', seal:'LD\nTEST', meta:'LD TEST · UNREAL', badge:'SOLO', title:'Ancient Ruin', text:'From 2D map to blocked-out ruin: the reservoir, a 10×10 m combat room and the full walkthrough.' },
+      { cat:'side', kind:'seal', seal:'TABLE\nTOP', meta:'TABLETOP · PERSONAL', badge:'ONGOING', title:'My D&D campaign', text:'Mines, stealth missions and side quests, mapped in Dungeondraft and playtested every session.' }
+    ];
+    const quests = all.filter(q => f === 'all' || q.cat === f).map(q => ({
+      ...q, isImg: q.kind === 'img', isTrailer: q.kind === 'trailer', isMap: q.kind === 'map', isSeal: q.kind === 'seal', seal: (q.seal || '').replace('\n', ' ')
+    }));
+    const stats = [
+      { skill:'Puzzle Design', proof:'300+ puzzles designed, from race tracks to logic riddles.' },
+      { skill:'Team Leadership', proof:'Coached 6 designers; reviews, career plans and pipelines.' },
+      { skill:'Level Layout', proof:'Combat zones, a hub city and 90-minute dungeons.' },
+      { skill:'Unreal Blueprints', proof:'Combat manager, AI behaviour and LD tools.' },
+      { skill:'Combat Design', proof:'Boss fights, arenas and enemy archetypes.' },
+      { skill:'Production Sense', proof:'Estimates, schedules and specs through three pre-productions.' }
+    ];
+    return {
+      tabs, quests, stats,
+      rollValue: this.state.roll,
+      rollCount: this.state.rolls,
+      fact: list[this.state.fact % list.length],
+      isFail: tier === 'fail', isLore: tier === 'lore', isSkill: tier === 'skill', isCrit: tier === 'crit',
+      roll: () => {
+        const nr = 1 + Math.floor(Math.random() * 20), nl = tiers[tierOf(nr)];
+        let nf = Math.floor(Math.random() * nl.length);
+        if (nl.length > 1 && tierOf(nr) === tier && nf === this.state.fact % list.length) nf = (nf + 1) % nl.length;
+        this.setState({ roll: nr, fact: nf, rolls: this.state.rolls + 1 });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

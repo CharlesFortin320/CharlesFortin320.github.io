@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Core design tokens: the single source of truth for every page and component.
+   Components read these variables; they never hard-code colours or layers.
+   Palette C1 (approved 2026-12-10): teal actions, gold titles.
+   ========================================================================== */
+:root {
+  /* surfaces */
+  --cf-bg: #12161f;
+  --cf-surface: #1b2130;
+  --cf-surface-2: #151a26;
+  --cf-line: #ffffff17;
+  --cf-grid: #ffffff0d;
+
+  /* text */
+  --cf-text: #eef1f6;
+  --cf-text-2: #c8cdd7;
+  --cf-muted: #9aa3b2;
+
+  /* brand */
+  --cf-accent: #2EC4B6;       /* actions, links, focus */
+  --cf-accent-hi: #5ED6CB;    /* hover */
+  --cf-accent-deep: #0E6B63;  /* shadows, die gradient end */
+  --cf-accent-ink: #12161f;   /* text on accent */
+  --cf-gold: #F5C26B;         /* titles, eyebrows, crit */
+
+  /* d20 tiers */
+  --cf-tier-fail: #ef4444;
+  --cf-tier-lore: #a78bfa;
+  --cf-tier-skill: var(--cf-accent);
+  --cf-tier-crit: var(--cf-gold);
+
+  /* type */
+  --cf-font: Inter, system-ui, sans-serif;
+  --cf-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* shape */
+  --cf-radius: 14px;
+  --cf-radius-sm: 6px;
+  --cf-grid-size: 32px;
+
+  /* layers (low to high). Background art < text < art allowed over text < panels < nav */
+  --cf-z-back: 0;
+  --cf-z-content: 1;
+  --cf-z-front: 2;
+  --cf-z-panel: 3;
+  --cf-z-nav: 50;
+
+  /* motion */
+  --cf-ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+.cf-grid {
+  background-image: linear-gradient(var(--cf-grid) 1px, transparent 1px), linear-gradient(90deg, var(--cf-grid) 1px, transparent 1px);
+  background-size: var(--cf-grid-size) var(--cf-grid-size);
+}

@@ -25,7 +25,7 @@ p{color:#8C96A8;margin:0;font-size:15px}
  <div class="stage" id="stage" role="button" aria-label="Roll the d20" tabindex="0"><div class="bob"><svg id="die"></svg></div><div class="shadow"></div></div>
  <div><div class="k">◆ SKILL CHECK · 3D PROTOTYPE</div><h2>Roll the d20, learn one thing about me</h2><p>Click the die. It lands on a random face.</p><div id="res"></div></div>
 </div>
-<script src="assets/d20_3d.js?v=2"></script>
+<script src="assets/cf/components/d20/d20-3d.js?v=3"></script>
 <script>
 const d=D20_3D.mount(document.getElementById('die'));let busy=false;
 function roll(){if(busy)return;busy=true;const n=1+Math.floor(Math.random()*20);document.getElementById('res').textContent='';

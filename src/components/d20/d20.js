@@ -1,37 +1,15 @@
-// Fun-fact d20 for the home page. Mounted into #d20-slot after each template render.
+/* ==========================================================================
+   CF.D20 widget: "roll for a fact" card. Mounted into #d20-slot.
+   Data: CF_D20_FACTS (src/data/d20-facts.js). Colours: core/tokens.css.
+   ========================================================================== */
 (function () {
   const TIERS = {
-    fail:  { label: 'NAT 1 · CRITICAL FAIL', color: '#ef4444' },
-    lore:  { label: 'LORE CHECK', color: '#a78bfa' },
-    skill: { label: 'SKILL CHECK · PASSED', color: '#2EC4B6' },
-    crit:  { label: 'NAT 20 · CRITICAL HIT!', color: '#f5c26b' }
+    fail:  { label: 'NAT 1 · CRITICAL FAIL', color: 'var(--cf-tier-fail)' },
+    lore:  { label: 'LORE CHECK', color: 'var(--cf-tier-lore)' },
+    skill: { label: 'SKILL CHECK · PASSED', color: 'var(--cf-tier-skill)' },
+    crit:  { label: 'NAT 20 · CRITICAL HIT!', color: 'var(--cf-tier-crit)' }
   };
-  const FACTS = {
-    fail: [
-      { t: 'The die rolled off the table. The DM grants one free reroll.' },
-      { t: 'A natural 1. Even the dice need a coffee break. Roll again.' }
-    ],
-    lore: [
-      { t: 'Runs a home D&D campaign and tests puzzle ideas on very honest players.', link: 'about.html', cta: 'Outside work' },
-      { t: 'Years of improv theatre: handy for pitching ideas and running reviews.', link: 'about.html', cta: 'Outside work' },
-      { t: 'Coordinated his college improv committee. Meetings were never boring.', link: 'about.html', cta: 'Outside work' },
-      { t: 'Has given level design talks at NAD-UQAC and Cégep de Bois-de-Boulogne.', link: 'about.html', cta: 'Outside work' },
-      { t: 'If a room of grey cubes excites the team, he knows he is on the right track.' },
-      { t: 'Maps his D&D dungeons in Dungeondraft, with the same rigour as a work level.', link: 'about.html', cta: 'Outside work' }
-    ],
-    skill: [
-      { t: 'Level design on Fable (2027), in co-development with Playground Games.', link: 'fable.html', cta: 'Fable project' },
-      { t: 'Designed race tracks, puzzles and toy-based track pieces for Hot Wheels Unlimited.', link: 'hot-wheels-unlimited.html', cta: 'Hot Wheels Unlimited project' },
-      { t: 'Storm, the VR ride he designed for, runs in 200+ locations.', link: 'storm.html', cta: 'Storm project' },
-      { t: 'Designed open-world activities for four-year-olds in PAW Patrol Rescue World.', link: 'paw-patrol-rescue-world.html', cta: 'PAW Patrol project' },
-      { t: 'Delivered about 50 puzzle prototypes as lead level designer.', link: '#sheet', cta: 'Puzzle design skill' },
-      { t: 'Built LD pipelines and tools that directors approved for the whole team.', link: '#party', cta: 'Leadership' },
-      { t: 'Senior level designer at Behaviour Interactive, on Blight: Survival.', link: 'resume.html', cta: 'Resume' }
-    ],
-    crit: [
-      { t: 'Lead Level Designer at Eidos-Montréal: owned the level design vision and coached the team.', link: 'resume.html', cta: 'Career path' }
-    ]
-  };
+  const FACTS = window.CF_D20_FACTS;
   const tierOf = r => r === 1 ? 'fail' : r <= 9 ? 'lore' : r <= 19 ? 'skill' : 'crit';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
@@ -54,7 +32,7 @@
     <button class="d20die" type="button" aria-label="Roll the d20">
       <svg viewBox="0 0 100 112" aria-hidden="true">
         <defs>
-          <linearGradient id="d20o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ED6CB"/><stop offset="1" stop-color="#0E6B63"/></linearGradient>
+          <linearGradient id="d20o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--cf-accent-hi)"/><stop offset="1" style="stop-color:var(--cf-accent-deep)"/></linearGradient>
           <linearGradient id="d20g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#b45309"/></linearGradient>
           <linearGradient id="d20x" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b7280"/><stop offset="1" stop-color="#1f2937"/></linearGradient>
         </defs>
@@ -76,11 +54,11 @@
 </div>
 <div class="d20foot">
   <div class="d20bar">
-    <div class="seg" style="flex:1"><b style="background:#ef4444">1</b><span>OOPS</span></div>
-    <div class="seg" style="flex:8"><b style="background:#a78bfa">2–9</b><span>LORE</span></div>
-    <div class="seg" style="flex:10"><b style="background:#2EC4B6">10–19</b><span>SKILLS</span></div>
-    <div class="seg" style="flex:1"><b style="background:#f5c26b">20</b><span>CRIT</span></div>
-    <i class="d20mark" aria-hidden="true"></i>
+    <div class="seg" style="flex:1"><b style="background:var(--cf-tier-fail)">1</b><span>OOPS</span></div>
+    <div class="seg" style="flex:8"><b style="background:var(--cf-tier-lore)">2–9</b><span>LORE</span></div>
+    <div class="seg" style="flex:10"><b style="background:var(--cf-tier-skill)">10–19</b><span>SKILLS</span></div>
+    <div class="seg" style="flex:1"><b style="background:var(--cf-tier-crit)">20</b><span>CRIT</span></div>
+    <span class="d20fill" aria-hidden="true"></span><i class="d20mark" aria-hidden="true"></i>
   </div>
 </div>`;
 
@@ -90,13 +68,30 @@
   let busy = false;
   const bar = $('.d20bar'), mark = $('.d20mark'), segs = [...card.querySelectorAll('.d20bar .seg')];
   const segOf = n => n === 1 ? 0 : n <= 9 ? 1 : n <= 19 ? 2 : 3;
-  function setMark(n, landed) {
-    bar.classList.add('active');
-    bar.classList.toggle('landed', !!landed);
-    mark.style.left = ((n - 0.5) / 20 * 100) + '%';
-    mark.style.background = landed ? TIERS[tierOf(n)].color : '#fff';
-    segs.forEach((g, i) => { const on = i === segOf(n); g.classList.toggle('on', on); g.querySelector('b').style.boxShadow = landed && on ? '0 0 16px ' + TIERS[tierOf(n)].color : ''; });
+  const fill = $('.d20fill');
+  const SWEEP = 250;   // ms, 0 -> result
+  function barRolling() {
+    bar.classList.remove('landed'); bar.classList.add('rolling');
+    segs.forEach(g => { g.classList.remove('on'); g.querySelector('b').style.boxShadow = ''; });
   }
+  function barLand(n) {
+    const pos = ((n - 0.5) / 20 * 100) + '%';
+    fill.style.setProperty('--w', bar.clientWidth + 'px');
+    for (const el of [fill, mark]) el.style.transition = 'none';
+    fill.style.width = '0%'; mark.style.left = '0%';
+    mark.style.background = TIERS[tierOf(n)].color;
+    bar.classList.remove('rolling'); bar.classList.add('landed');
+    void bar.offsetWidth;
+    const ease = `${SWEEP}ms cubic-bezier(.65,0,.35,1)`;
+    fill.style.transition = 'width ' + ease; mark.style.transition = 'left ' + ease;
+    fill.style.width = n === 20 ? '100%' : pos; mark.style.left = pos;
+    setTimeout(() => segs.forEach((g, i) => {
+      const on = i === segOf(n);
+      g.classList.toggle('on', on);
+      g.querySelector('b').style.boxShadow = on ? '0 0 16px ' + TIERS[tierOf(n)].color : '';
+    }), reduce ? 0 : SWEEP);
+  }
+
 
   function sparks() {
     const box = $('.d20sparks');
@@ -120,6 +115,7 @@
     label.classList.remove('show');
     fact.textContent = '';
     intro.classList.add('gone');
+    barRolling();
     const r = pick(), tier = tierOf(r);
     recent.push(r); if (recent.length > 5) recent.shift();
     sinceCrit = r === 20 ? 0 : sinceCrit + 1;
@@ -133,13 +129,13 @@
     die.classList.remove('rolling'); void die.offsetWidth; die.classList.add('rolling');
     if (!reduce) {
       let t = 0, step = 55;
-      while (t < 1000) { const fl = 1 + Math.floor(Math.random() * 20); num.textContent = fl; setMark(fl); await wait(step); t += step; step *= 1.12; }
+      while (t < 1000) { const fl = 1 + Math.floor(Math.random() * 20); num.textContent = fl; await wait(step); t += step; step *= 1.12; }
     }
     die.classList.remove('rolling');
 
     // 2. result pops in big, then settles into the face
     num.textContent = r;
-    setMark(r, true);
+    barLand(r);
     num.classList.remove('pop'); void num.getBBox(); num.classList.add('pop');
     if (tier === 'crit') { poly.setAttribute('fill', 'url(#d20g)'); card.classList.add('is-crit'); sparks(); }
     if (tier === 'fail') { poly.setAttribute('fill', 'url(#d20x)'); card.classList.add('is-fail'); }

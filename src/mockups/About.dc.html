@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Charles Fortin – About</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#12161f}
+a{color:#f97316}a:hover{color:#fb923c}
+.gridbg{background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:32px 32px}
+.img-hwu{background:url(/_blob/b84fc1bab9186fa840484e9343982b84) center/cover}
+.img-storm{background:url(/_blob/7173061099b69bb4d7090d6f0d9613e4) center/cover}
+.img-pprw{background:url(/_blob/7b64705543c07f8c0f882723be7c6a5f) center/cover}
+.cut{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+.hex{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.tab{cursor:pointer}
+.pick{cursor:pointer;font-family:Inter,sans-serif}
+.logo{filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s,transform .2s}.logo:hover,.pick:hover .logo{filter:none;opacity:1;transform:translateY(-2px)}
+.rail{position:relative}.rail:before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:#ffffff1a}
+.die svg{transition:transform .25s}.die:hover svg{transform:rotate(-8deg) scale(1.04)}
+</style>
+</helmet>
+<div style="font-family:Inter,sans-serif;color:#eef1f6;background:#12161f;min-height:100vh">
+<nav style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid #ffffff14">
+<div style="display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px">
+<div class="hex" style="width:34px;height:34px;background:#f97316;display:grid;place-items:center;color:#12161f;font-size:13px;font-weight:900">20</div>CHARLES FORTIN</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;font-size:15px">
+<a href="#" style="color:#9aa3b2;text-decoration:none;font-weight:500">Projects</a>
+<a href="#" style="color:#f97316;text-decoration:none;font-weight:700">About</a>
+<a href="#" style="color:#9aa3b2;text-decoration:none;font-weight:500">Resume</a>
+<a href="#" style="color:#9aa3b2;text-decoration:none;font-weight:500">Contact</a>
+</div>
+</nav>
+
+<header class="gridbg" style="padding:80px 5vw 56px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 560px;min-width:0">
+<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ ABOUT</div>
+<h1 style="font-size:clamp(48px,6vw,76px);line-height:1;margin:14px 0 18px;font-weight:900;letter-spacing:-2px">Level designer.<br><span style="color:#f97316">Team lead.</span></h1>
+<p style="font-size:19px;color:#c8cdd7;line-height:1.6;margin:0;max-width:640px">I started in 3D animation, fell for level design, and spent the next 8 years designing levels and quests across AAA, mobile and VR arcade. Today I also lead and coach the designers who build them.</p>
+<div style="font-size:12px;letter-spacing:2px;color:#9aa3b2;font-weight:700;margin:30px 0 12px">STUDIOS</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<sc-for list="{{ studios }}" as="st" hint-placeholder-count="5">
+<a href="{{ st.url }}" target="_blank" rel="noopener" class="logo" title="{{ st.name }}" aria-label="{{ st.name }} website" style="width:72px;height:72px;border-radius:12px;background:#eef1f6;color:#12161f;display:grid;place-items:center;font-size:12px;font-weight:900;letter-spacing:1px;text-decoration:none">{{ st.mono }}</a>
+</sc-for>
+</div>
+</div>
+<div class="hex" style="flex:none;width:260px;height:290px;background:linear-gradient(135deg,#242b39,#1b2130);display:grid;place-items:center;color:#6b7487;font-weight:700;letter-spacing:2px;font-size:13px;text-align:center">[ PORTRAIT<br>OR AVATAR ]</div>
+</header>
+
+<section style="padding:72px 5vw">
+<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ EXPERIENCE</div>
+<h2 style="font-size:40px;margin:6px 0 24px;font-weight:900">Career path</h2>
+<div style="display:flex;flex-wrap:wrap;gap:32px">
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ chapters }}" as="c" hint-placeholder-count="6">
+<sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.pick }}" class="pick" style="text-align:left;display:flex;gap:16px;align-items:center;padding:14px 18px;border-radius:10px;border:1px solid #f97316;background:#2a2118;color:#eef1f6"><span class="logo" style="flex:none;width:44px;height:44px;border-radius:8px;background:#eef1f6;color:#12161f;display:grid;place-items:center;font-size:9px;font-weight:900;letter-spacing:.5px;filter:none;opacity:1">{{ c.mono }}</span><span style="flex:1"><span style="display:block;font-size:17px;font-weight:800">{{ c.studio }}</span><span style="display:block;font-size:13px;color:#9aa3b2;margin-top:2px">{{ c.dates }}</span></span></button></sc-if>
+<sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}"><button onClick="{{ c.pick }}" class="pick" style="text-align:left;display:flex;gap:16px;align-items:center;padding:14px 18px;border-radius:10px;border:1px solid #ffffff14;background:#1b2130;color:#eef1f6"><span class="logo" style="flex:none;width:44px;height:44px;border-radius:8px;background:#eef1f6;color:#12161f;display:grid;place-items:center;font-size:9px;font-weight:900;letter-spacing:.5px">{{ c.mono }}</span><span style="flex:1"><span style="display:block;font-size:17px;font-weight:800">{{ c.studio }}</span><span style="display:block;font-size:13px;color:#9aa3b2;margin-top:2px">{{ c.dates }}</span></span></button></sc-if>
+</sc-for>
+</div>
+<div style="flex:1.4 1 480px;min-width:0;background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:32px;align-self:flex-start">
+<div style="display:flex;gap:18px;align-items:center">
+<a href="{{ ch.url }}" target="_blank" rel="noopener" aria-label="{{ ch.title }} website" style="flex:none;width:72px;height:72px;border-radius:12px;background:#eef1f6;color:#12161f;display:grid;place-items:center;font-size:12px;font-weight:900;letter-spacing:1px;text-decoration:none">{{ ch.mono }}</a>
+<div style="min-width:0"><div style="font-size:13px;letter-spacing:2px;color:#f5c26b;font-weight:800">{{ ch.dates }}</div>
+<h3 style="font-size:30px;margin:6px 0 0">{{ ch.title }}</h3></div>
+</div>
+<div style="font-size:18px;color:#f97316;font-weight:700;margin-bottom:18px">{{ ch.role }}</div>
+<p style="font-size:17px;line-height:1.65;color:#c8cdd7;margin:0 0 20px">{{ ch.story }}</p>
+<div style="background:#242b39;border-radius:8px;padding:14px 18px;font-size:15px"><span style="color:#f5c26b;font-weight:800;letter-spacing:1px">KEY SKILLS · </span>{{ ch.xp }}</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">
+<a href="{{ ch.url }}" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;padding:8px 12px;border-radius:6px;border:1px solid #ffffff26;color:#eef1f6;text-decoration:none">Studio website ↗</a>
+<sc-for list="{{ ch.games }}" as="g" hint-placeholder-count="1"><a href="{{ g.url }}" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;padding:8px 12px;border-radius:6px;background:#f9731622;border:1px solid #f9731666;color:#fb923c;text-decoration:none">{{ g.name }} · {{ g.store }} ↗</a></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section class="gridbg" style="padding:72px 5vw;background-color:#171c27">
+<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ OUTSIDE WORK</div>
+<h2 style="font-size:40px;margin:6px 0 24px;font-weight:900">Where the ideas get tested</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px">
+<sc-for list="{{ sides }}" as="s" hint-placeholder-count="4">
+<div style="background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px"><div style="font-size:12px;letter-spacing:2px;color:#f5c26b;font-weight:800">{{ s.tag }}</div><div style="font-size:20px;font-weight:800">{{ s.t }}</div><div style="color:#aab2bf;font-size:15px;line-height:1.55">{{ s.d }}</div></div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding:72px 5vw;display:flex;flex-wrap:wrap;gap:40px">
+<div style="flex:1 1 420px;min-width:0">
+<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ EDUCATION</div>
+<h2 style="font-size:40px;margin:6px 0 24px;font-weight:900">Training</h2>
+<sc-for list="{{ edu }}" as="e" hint-placeholder-count="3">
+<div style="padding:14px 0;border-bottom:1px solid #ffffff12"><div style="font-size:17px;font-weight:800">{{ e.t }}</div><div style="color:#9aa3b2;font-size:14px;margin-top:4px">{{ e.s }}</div></div>
+</sc-for>
+</div>
+<div style="flex:1 1 380px;min-width:0">
+<div style="color:#f5c26b;font-size:14px;letter-spacing:3px;font-weight:700">◆ LANGUAGES</div>
+<h2 style="font-size:40px;margin:6px 0 24px;font-weight:900">French and English</h2>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between"><b>Français</b><span style="color:#f5c26b">Native</span></div>
+<div style="background:#1b2130;border:1px solid #ffffff14;border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between"><b>English</b><span style="color:#f5c26b">Fluent</span></div>
+</div>
+</div>
+</section>
+<footer style="padding:40px 5vw;border-top:1px solid #ffffff14;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:#6b7487;font-size:14px">
+<span>Charles Fortin · Lead Level &amp; Quest Designer · Montréal</span>
+<span><a href="mailto:charles.fortin320@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/charles-fortin-762724114/">LinkedIn</a></span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ch: 0 }; }
+  renderVals() {
+    const defs = [
+      { studio: 'Behaviour Interactive', mono: 'BHVR', url: 'https://www.bhvr.com', games: [{ name: 'Blight: Survival', store: 'Steam', url: '#' }], dates: '2026 – now', title: 'Behaviour Interactive', role: 'Senior Level Designer', story: 'Level design on Blight: Survival, a co-op medieval action-horror game, and level and game design on an unannounced project.', xp: 'Co-op level flow, horror pacing, live team on a published title.' },
+      { studio: 'Eidos-Montréal', mono: 'EIDOS', url: 'https://www.eidosmontreal.com', games: [], dates: '2024 – 2025', title: 'Eidos-Montréal', role: 'Lead Level Designer', story: 'Owned the level design vision of an unannounced narrative puzzle-adventure: about 50 puzzle prototypes and 3 quests of roughly 90 minutes in pre-production. Built the LD pipelines and coached the team.', xp: 'Vision, planning, coaching, performance reviews, pipelines approved by direction.' },
+      { studio: 'Eidos-Montréal', mono: 'EIDOS', url: 'https://www.eidosmontreal.com', games: [{ name: 'Fable', store: 'Xbox', url: '#' }], dates: '2023 – 2024', title: 'Eidos-Montréal', role: 'Level Designer · Fable', story: 'Hub city level design in co-development with Playground Games: 4 combat zones, 10 traversal puzzles, 15 search-and-find puzzles, shops and crowd life.', xp: 'AAA open world, combat scripting, crowd life, coaching 5 designers.' },
+      { studio: 'AdGlobe Montréal', mono: 'ADG', url: '#', games: [], dates: '2022 – 2023', title: 'AdGlobe Montréal', role: 'Intermediate Level Designer', story: 'Owned 4 dungeon-style levels of about 90 minutes each on a third-person action-adventure: interconnected rooms, boss fights and a new item per level.', xp: 'Boss fights, combat arenas, 10+ metric tools, molecular maps.' },
+      { studio: 'Budge Studios', mono: 'BUDGE', url: 'https://budgestudios.com', games: [{ name: 'Hot Wheels Unlimited', store: 'App Store', url: '#' }, { name: 'PAW Patrol Rescue World', store: 'App Store', url: '#' }], dates: '2020 – 2022', title: 'Budge Studios', role: 'Game / Level Designer', story: 'Hot Wheels Unlimited and PAW Patrol Rescue World: 80+ race tracks, 250+ puzzles, 20+ open-world activities, millions of young players.', xp: 'Difficulty curves, readability for kids, live mobile production.' },
+      { studio: 'Triotech', mono: 'TRIO', url: 'https://trio-tech.com', games: [], dates: '2019 – 2020', title: 'Triotech', role: 'Junior Game Designer', story: 'Storm, a motion-controlled VR arcade attraction now in 200+ locations, and R&D on a 40-player rail-shooter with Ubisoft.', xp: 'Designs that read in 30 seconds, hardware constraints, partner IP.' }
+    ];
+    const i = this.state.ch;
+    const chapters = defs.map((d, k) => ({ n: defs.length - k, studio: d.studio, mono: d.mono, dates: d.dates, on: k === i, off: k !== i, pick: () => this.setState({ ch: k }) }));
+    return {
+      chapters,
+      studios: [0, 1, 3, 4, 5].map(k => ({ name: defs[k].studio, mono: defs[k].mono, url: defs[k].url })),
+      ch: { n: defs.length - i, ...defs[i] },
+      sides: [
+        { tag: 'TABLETOP RPG', t: 'Tabletop game master', d: 'Runs a home D&D campaign and maps its dungeons in Dungeondraft. A weekly playtest for quest ideas.' },
+        { tag: 'STAGE', t: 'Improv theatre', d: 'Years of improv, and coordinator of his college improv committee. Useful for pitching ideas and running reviews.' },
+        { tag: 'TEACHING', t: 'Guest speaker', d: 'Level design talks at NAD-UQAC and Cégep de Bois-de-Boulogne.' },
+        { tag: '[ YOUR TAG ]', t: '[ Another side quest ]', d: '[ A hobby or project that says something about how you design. ]' }
+      ],
+      edu: [
+        { t: 'B.A., 3D Animation and Digital Game Design', s: 'NAD-UQAC · 2016 – 2018' },
+        { t: 'DESS, Ludo-Narrative Game Design (partial)', s: 'NAD-UQAC · left to join the industry' },
+        { t: 'DEC, 3D Animation and Computer Graphics', s: 'Cégep de Bois-de-Boulogne · 2013 – 2016' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

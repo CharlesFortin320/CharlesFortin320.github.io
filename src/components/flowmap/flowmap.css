@@ -1,0 +1,40 @@
+/* CF.FlowMap styles. Colours and layers come from core/tokens.css. */
+.cf-flow-host { position: relative; overflow: hidden; }
+.cf-flow-host > :not(.cf-flow) { position: relative; z-index: var(--cf-z-content); }
+.cf-flow-host > .cf-panel { z-index: var(--cf-z-panel); }
+
+.cf-flow {
+  position: absolute; left: 50%; top: 0; width: 1440px; height: 464px; margin-left: -720px;
+  pointer-events: none; z-index: var(--cf-z-back);
+  opacity: 0; animation: cf-flow-in .4s .35s forwards;   /* hidden until SMIL is running: no flash on load */
+}
+.cf-flow--front { z-index: var(--cf-z-front); }
+@keyframes cf-flow-in { to { opacity: 1; } }
+
+.cf-flow__edges path { fill: none; stroke: var(--cf-accent); stroke-opacity: .26; stroke-width: 1.5; }
+.cf-flow__edges .is-optional { stroke-dasharray: 5 5; }
+.cf-flow__arrow { fill: var(--cf-accent); fill-opacity: .45; }
+.cf-flow__trail { fill: none; stroke: var(--cf-accent); stroke-width: 2; stroke-opacity: .55; }
+
+.cf-flow__room path, .cf-flow__room circle { fill: var(--cf-bg); stroke: var(--cf-accent); stroke-opacity: .3; stroke-width: 1.5; }
+.cf-flow__room.is-boss path { stroke: var(--cf-gold); stroke-opacity: .4; }
+.cf-flow__room.is-lit path, .cf-flow__room.is-lit circle { fill: color-mix(in srgb, var(--cf-accent) 16%, var(--cf-bg)); stroke-opacity: .8; }
+.cf-flow__room.is-lit.is-gold path { fill: color-mix(in srgb, var(--cf-gold) 18%, var(--cf-bg)); stroke: var(--cf-gold); stroke-opacity: .9; }
+.cf-flow__ring { fill: none; stroke: var(--cf-accent); stroke-width: 1.5; }
+.cf-flow__ring.is-gold { stroke: var(--cf-gold); }
+
+.cf-flow__lbl { font-family: var(--cf-font-mono); font-weight: 700; fill: #9FB4BF; fill-opacity: .45; text-anchor: middle; letter-spacing: .5px; }
+.cf-flow__room.is-boss .cf-flow__lbl { fill: var(--cf-gold); fill-opacity: .55; }
+.cf-flow__lbl.is-on { fill: #CFFAF5; fill-opacity: .9; }
+.is-gold .cf-flow__lbl.is-on { fill: #FFE6B0; fill-opacity: .95; }
+
+.cf-flow__lock rect, .cf-flow__lock path { fill: none; stroke: var(--cf-accent); stroke-opacity: .3; stroke-width: 1.5; }
+.cf-flow__lock.is-open rect, .cf-flow__lock.is-open path { stroke-opacity: .8; }
+.cf-flow__lockbg { fill: var(--cf-bg); stroke: none; }
+
+.cf-flow__core { fill: #E6FFFB; }
+.cf-flow__glowmid { stop-color: var(--cf-accent); stop-opacity: .6; }
+.cf-flow__glowend { stop-color: var(--cf-accent); stop-opacity: 0; }
+
+@media (max-width: 1000px) { .cf-flow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cf-flow { display: none; } }

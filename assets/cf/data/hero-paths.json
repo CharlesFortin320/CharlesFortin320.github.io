@@ -1,0 +1,282 @@
+{
+ "viewBox": [
+  1440,
+  464
+ ],
+ "speed": 178.3,
+ "timing": {
+  "fadeIn": 0.6,
+  "hold": 2.8,
+  "fadeOut": 1.0,
+  "gap": 0.4
+ },
+ "paths": [
+  {
+   "name": "Path 1",
+   "rooms": [
+    {
+     "id": "010",
+     "type": "heart",
+     "x": 448,
+     "y": 432,
+     "layer": "back"
+    },
+    {
+     "id": "020",
+     "type": "diamond",
+     "x": 608,
+     "y": 432,
+     "layer": "back"
+    },
+    {
+     "id": "030",
+     "type": "circle",
+     "x": 768,
+     "y": 432,
+     "layer": "back"
+    },
+    {
+     "id": "040",
+     "type": "diamond",
+     "x": 768,
+     "y": 288,
+     "layer": "back"
+    },
+    {
+     "id": "050",
+     "type": "circle",
+     "x": 768,
+     "y": 160,
+     "layer": "back"
+    },
+    {
+     "id": "060",
+     "type": "heart",
+     "x": 768,
+     "y": 48,
+     "layer": "back"
+    },
+    {
+     "id": "070",
+     "type": "diamond",
+     "x": 960,
+     "y": 48,
+     "layer": "back"
+    },
+    {
+     "id": "080",
+     "type": "circle",
+     "x": 1120,
+     "y": 48,
+     "layer": "back"
+    },
+    {
+     "id": "BOSS",
+     "type": "boss",
+     "x": 1312,
+     "y": 48,
+     "layer": "back"
+    }
+   ],
+   "side": [
+    {
+     "id": "031",
+     "type": "circle",
+     "x": 928,
+     "y": 432,
+     "from": "030"
+    },
+    {
+     "id": "032",
+     "type": "diamond",
+     "x": 1088,
+     "y": 432,
+     "from": "031"
+    }
+   ],
+   "lock": {
+    "after": "080",
+    "x": 1216,
+    "y": 48
+   }
+  },
+  {
+   "name": "Path 2",
+   "rooms": [
+    {
+     "id": "010",
+     "type": "heart",
+     "x": 96,
+     "y": 48,
+     "layer": "back"
+    },
+    {
+     "id": "020",
+     "type": "diamond",
+     "x": 352,
+     "y": 48,
+     "layer": "back"
+    },
+    {
+     "id": "030",
+     "type": "circle",
+     "x": 608,
+     "y": 48,
+     "layer": "back"
+    },
+    {
+     "id": "040",
+     "type": "diamond",
+     "x": 608,
+     "y": 224,
+     "layer": "front"
+    },
+    {
+     "id": "050",
+     "type": "circle",
+     "x": 928,
+     "y": 224,
+     "layer": "back"
+    },
+    {
+     "id": "060",
+     "type": "heart",
+     "x": 928,
+     "y": 352,
+     "layer": "front"
+    },
+    {
+     "id": "070",
+     "type": "diamond",
+     "x": 1120,
+     "y": 352,
+     "layer": "back"
+    },
+    {
+     "id": "080",
+     "type": "circle",
+     "x": 1120,
+     "y": 432,
+     "layer": "back"
+    },
+    {
+     "id": "BOSS",
+     "type": "boss",
+     "x": 1312,
+     "y": 432,
+     "layer": "back"
+    }
+   ],
+   "side": [
+    {
+     "id": "031",
+     "type": "circle",
+     "x": 800,
+     "y": 48,
+     "from": "030"
+    },
+    {
+     "id": "032",
+     "type": "diamond",
+     "x": 960,
+     "y": 48,
+     "from": "031"
+    }
+   ],
+   "lock": {
+    "after": "080",
+    "x": 1216,
+    "y": 432
+   }
+  },
+  {
+   "name": "Path 3",
+   "rooms": [
+    {
+     "id": "010",
+     "type": "heart",
+     "x": 1344,
+     "y": 432,
+     "layer": "back"
+    },
+    {
+     "id": "020",
+     "type": "diamond",
+     "x": 1152,
+     "y": 432,
+     "layer": "back"
+    },
+    {
+     "id": "030",
+     "type": "circle",
+     "x": 960,
+     "y": 432,
+     "layer": "back"
+    },
+    {
+     "id": "040",
+     "type": "diamond",
+     "x": 960,
+     "y": 64,
+     "layer": "back"
+    },
+    {
+     "id": "050",
+     "type": "circle",
+     "x": 704,
+     "y": 64,
+     "layer": "back"
+    },
+    {
+     "id": "060",
+     "type": "heart",
+     "x": 704,
+     "y": 256,
+     "layer": "front"
+    },
+    {
+     "id": "070",
+     "type": "diamond",
+     "x": 704,
+     "y": 432,
+     "layer": "back"
+    },
+    {
+     "id": "080",
+     "type": "circle",
+     "x": 480,
+     "y": 432,
+     "layer": "back"
+    },
+    {
+     "id": "BOSS",
+     "type": "boss",
+     "x": 224,
+     "y": 432,
+     "layer": "front"
+    }
+   ],
+   "side": [
+    {
+     "id": "051",
+     "type": "circle",
+     "x": 512,
+     "y": 64,
+     "from": "050"
+    },
+    {
+     "id": "052",
+     "type": "diamond",
+     "x": 512,
+     "y": 192,
+     "from": "051"
+    }
+   ],
+   "lock": {
+    "after": "080",
+    "x": 352,
+    "y": 432
+   }
+  }
+ ]
+}

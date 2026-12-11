@@ -1,0 +1,34 @@
+# Site architecture
+
+Static site on GitHub Pages. Source lives in `src/`, the build writes the published pages at the repo root and the component library under `assets/cf/`.
+
+Same idea as a base-module setup in Unreal (Lyra, Common UI): one set of base tokens and native components, and every page or variant is composed from them. A change is made once, in the base, and every page picks it up.
+
+```
+src/
+  core/         tokens.css (colours, fonts, layers, motion), dc.js (template runtime)
+  components/   one folder per reusable component: its .js and .css, nothing page specific
+    flowmap/    CF.FlowMap: animated level-flow map (hero carousel, later case-study maps)
+    d20/        d20 widget (roll for a fact) + d20-3d.js (3D die renderer, prototype)
+  data/         content the components read: hero-paths.json, d20-facts.js
+  pages/        page wiring (home.js) and page generators (projects.py)
+  mockups/      page layouts exported from the design canvas
+  build.py      builds every page, publishes src/{core,components,data,pages} to assets/cf/
+```
+
+## Rules
+
+1. **Tokens first.** Components use `var(--cf-…)` from `core/tokens.css`, never a hard-coded colour, font or z-index.
+2. **Components are data-driven.** A component takes its content as data (rooms and paths, facts), so the same code serves several pages.
+3. **One component, one folder.** Its JS exposes a single entry point on `window.CF` (for example `CF.FlowMap.mount(host, data)`), and its CSS only styles its own classes (`cf-flow__…`, `d20…`).
+4. **Layers are named.** `--cf-z-back` < `--cf-z-content` < `--cf-z-front` < `--cf-z-panel` < `--cf-z-nav`. Art can go over text (`front`), never over a panel.
+5. **Motion respects the visitor.** Every animated component handles `prefers-reduced-motion`, and nothing flashes on load.
+6. **Data is edited in one place.** The d20 facts live only in `data/d20-facts.js`; the hero paths live only in `data/hero-paths.json`.
+
+## Build
+
+```
+python3 src/build.py
+```
+
+Legacy: page bodies still come from the canvas mockups with inline styles, recoloured by a palette pass at the end of `build.py`. They will move to token-based page components step by step.
