@@ -1,0 +1,368 @@
+# Pages CMS (https://app.pagescms.org): what can be edited on the portfolio.
+# Content lives in content/*.json. After each save, the "Build site" GitHub Action runs
+# src/build.py and commits the rebuilt pages, so changes are online 1 to 2 minutes later.
+
+media:
+  - name: projets
+    label: Images et vidéos des projets
+    icon: Image01
+    input: assets/p
+    output: /assets/p
+    categories: [image, video]
+    rename: safe
+    maxsize: 25MB
+  - name: keyart
+    label: Key art (cartes Selected Work)
+    icon: Image02
+    input: assets/img
+    output: /assets/img
+    categories: [image]
+    rename: safe
+  - name: clips
+    label: Clips de survol (cartes)
+    icon: Video01
+    input: assets/video
+    output: /assets/video
+    categories: [video]
+    rename: safe
+    maxsize: 10MB
+  - name: cv
+    label: CV en PDF
+    icon: File01
+    input: assets/cv
+    output: /assets/cv
+    categories: [document]
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: projects
+    label: Pages projet
+    icon: Folder01
+    type: collection
+    path: content/projects
+    format: json
+    filename: '{fields.slug}.json'
+    create:
+      label: Nouveau projet
+    view:
+      fields: [title, years, order]
+      primary: title
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: order
+        label: Ordre
+        type: number
+        description: Position dans la navigation « projet précédent / suivant » (1 = premier).
+        default: 99
+      - name: hidden
+        label: Masquer cette page
+        type: boolean
+        description: La page n'est plus générée. Pensez à retirer aussi sa carte dans Selected Work.
+      - name: slug
+        label: Adresse de la page
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9-]+$'
+          message: Lettres minuscules, chiffres et tirets seulement.
+        description: 'Donne le nom du fichier : `storm` devient `storm.html`. À ne pas changer sur une page existante.'
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: meta
+        label: Surtitre
+        type: string
+        description: 'En majuscules, par exemple `MOBILE · BUDGE STUDIOS`.'
+      - name: tagline
+        label: Accroche
+        type: text
+        description: Une phrase sous le titre. Sert aussi de description pour Google et les partages.
+      - name: role
+        label: Rôle
+        type: string
+      - name: studio
+        label: Studio
+        type: string
+      - name: years
+        label: Années
+        type: string
+      - name: platform
+        label: Plateforme
+        type: string
+      - name: engine
+        label: Outils / moteur
+        type: string
+      - name: stats
+        label: Résultats (encadré sur l'en-tête)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{value} {label}'
+        fields:
+          - { name: value, label: Chiffre, type: string }
+          - { name: label, label: Texte, type: string }
+      - name: trailer
+        label: Bande-annonce (sous la barre d'infos)
+        type: object
+        fields:
+          - name: type
+            label: Type
+            type: select
+            default: none
+            options:
+              values:
+                - { value: none, label: Aucune }
+                - { value: youtube, label: YouTube }
+                - { value: video, label: Fichier vidéo }
+          - name: youtube
+            label: ID YouTube
+            type: string
+            description: 'La fin du lien : pour `youtube.com/watch?v=MFwlyEzBR5s`, écrire `MFwlyEzBR5s`.'
+          - name: file
+            label: Fichier vidéo
+            type: file
+            options:
+              media: projets
+          - { name: title, label: Titre (accessibilité), type: string }
+      - name: intro
+        label: My role (paragraphe)
+        type: text
+      - name: bullets
+        label: My role (puces)
+        type: string
+        list: true
+      - name: note
+        label: Note encadrée
+        type: text
+        description: Optionnelle, par exemple « Étude de cas complète bientôt ».
+      - name: sections
+        label: Sections de design
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label} · {title}'
+        fields:
+          - name: label
+            label: Étiquette
+            type: string
+            description: 'En majuscules, par exemple `LEVEL DESIGN`.'
+          - { name: title, label: Titre, type: string }
+          - { name: text, label: Texte, type: text }
+          - name: media
+            label: Médias
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title} ({type})'
+            fields:
+              - name: type
+                label: Type
+                type: select
+                default: image
+                options:
+                  values:
+                    - { value: image, label: Image }
+                    - { value: image-white, label: Image sur fond blanc }
+                    - { value: video, label: Vidéo (boucle muette) }
+                    - { value: youtube, label: YouTube }
+              - name: file
+                label: Fichier (image ou vidéo)
+                type: file
+                options:
+                  media: projets
+              - name: youtube
+                label: ID YouTube
+                type: string
+                description: Seulement pour le type YouTube.
+              - { name: title, label: Titre, type: string }
+              - { name: caption, label: Légende, type: text }
+          - name: table
+            label: Tableau des courses (optionnel)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{name}'
+            fields:
+              - { name: name, label: Course, type: string }
+              - { name: laps, label: Tours, type: string }
+              - { name: focus, label: Point d'intérêt, type: string }
+      - name: header
+        label: En-tête (avancé)
+        type: object
+        fields:
+          - name: scene
+            label: Animation d'en-tête
+            type: select
+            options:
+              values:
+                - { value: '', label: Aucune (image ou dégradé) }
+                - { value: blight, label: Blight }
+                - { value: fable-pushpull, label: Fable }
+                - { value: hotwheels, label: Hot Wheels }
+                - { value: paw-notes, label: PAW Patrol }
+                - { value: ship-stealth, label: Spaceship Factory }
+                - { value: dnd-multipath, label: D&D }
+          - name: still
+            label: Image fixe à (secondes)
+            type: number
+            description: Moment de l'animation montré aux visiteurs qui coupent les animations.
+          - name: image
+            label: Image d'en-tête
+            type: image
+            description: Utilisée sans animation, et comme image de partage.
+            options:
+              media: projets
+          - name: gradient
+            label: Dégradé de fond (CSS)
+            type: string
+
+  - name: home
+    label: Accueil
+    type: group
+    items:
+      - name: selected-work
+        label: Selected Work (cartes)
+        type: file
+        path: content/home/selected-work.json
+        fields:
+          - name: cards
+            label: Cartes
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - { name: title, label: Titre, type: string, required: true }
+              - name: category
+                label: Onglet
+                type: select
+                default: aaa
+                options:
+                  values:
+                    - { value: aaa, label: Console }
+                    - { value: mobile, label: Mobile }
+                    - { value: arcade, label: Arcade }
+                    - { value: side, label: Personal }
+              - { name: meta, label: Surtitre, type: string }
+              - { name: badge, label: Badge (à droite), type: string }
+              - { name: text, label: Texte, type: text }
+              - name: page
+                label: Page liée
+                type: string
+                description: 'Par exemple `storm.html`. Vide : la carte mène à la page About.'
+              - name: visual
+                label: Visuel
+                type: select
+                default: image
+                options:
+                  values:
+                    - { value: image, label: Key art }
+                    - { value: seal, label: Sceau hexagonal (texte) }
+              - name: image
+                label: Key art (16:9, 800 × 450)
+                type: image
+                options:
+                  media: keyart
+              - name: video
+                label: Clip au survol (MP4 de 4 s)
+                type: file
+                options:
+                  media: clips
+              - name: seal
+                label: Texte du sceau
+                type: text
+                description: Une ligne par ligne du sceau, par exemple CASE / STUDY / SOON.
+              - name: hidden
+                label: Masquer la carte
+                type: boolean
+      - name: d20-facts
+        label: Faits du d20
+        type: file
+        path: content/home/d20-facts.json
+        fields:
+          - name: faces
+            label: Faces
+            type: object
+            list:
+              min: 20
+              max: 20
+              collapsible:
+                collapsed: true
+                summary: 'Face {face}'
+            fields:
+              - name: face
+                label: Face
+                type: number
+                description: '1 = échec, 2 à 9 = anecdote, 10 à 19 = compétence, 20 = critique.'
+              - name: lines
+                label: Phrases
+                type: object
+                description: Avec deux phrases ou plus, la face alterne entre elles.
+                list:
+                  collapsible:
+                    collapsed: false
+                    summary: '{text}'
+                fields:
+                  - { name: text, label: Phrase, type: text }
+                  - name: strike
+                    label: Mot barré
+                    type: string
+                    description: Optionnel. Un mot de la phrase qui se raye une fois tapé.
+                  - name: link
+                    label: Lien
+                    type: string
+                    description: 'Page ouverte par le lien, par exemple `fable.html` ou `about.html`.'
+
+  - name: resume
+    label: Resume (page CV)
+    icon: Briefcase01
+    type: file
+    path: content/resume.json
+    fields:
+      - name: stats
+        label: Chiffres clés
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Chiffre, type: string }
+          - { name: label, label: Texte, type: string }
+      - name: jobs
+        label: Expériences
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{dates} · {title} · {company}'
+        fields:
+          - { name: dates, label: Dates, type: string }
+          - { name: title, label: Poste, type: string }
+          - { name: company, label: Studio, type: string }
+          - { name: summary, label: Résumé (une ligne), type: text }
+          - { name: bullets, label: Détails, type: text, list: true }
+          - { name: hidden, label: Masquer, type: boolean }
+      - name: skills
+        label: Compétences
+        type: object
+        list: true
+        fields:
+          - { name: heading, label: Catégorie, type: string }
+          - { name: tags, label: Étiquettes, type: string, list: true }
+      - name: details
+        label: Fiche (rôle, ville, mode de travail…)
+        type: object
+        list: true
+        fields:
+          - { name: key, label: Intitulé, type: string }
+          - { name: value, label: Valeur, type: string }

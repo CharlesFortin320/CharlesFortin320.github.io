@@ -1,0 +1,214 @@
+{
+  "faces": [
+    {
+      "face": 1,
+      "lines": [
+        {
+          "text": "The die rolled off the table. The DM grants one free reroll. Don't spoil it!",
+          "strike": "",
+          "link": ""
+        },
+        {
+          "text": "A natural 1. Even the dice need a coffee break. Roll again.",
+          "strike": "",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "face": 2,
+      "lines": [
+        {
+          "text": "Has given level design talks at NAD-UQAC and Cégep de Bois-de-Boulogne. Legend says there's a photo of him eating a cucumber in a weird way. If you know, you know.",
+          "strike": "",
+          "link": "about.html"
+        }
+      ]
+    },
+    {
+      "face": 3,
+      "lines": [
+        {
+          "text": "Works in French and English every day. He also knows how to keep AI agents happy!",
+          "strike": "",
+          "link": "about.html"
+        }
+      ]
+    },
+    {
+      "face": 4,
+      "lines": [
+        {
+          "text": "Years of improv theatre: handy for pitching ideas, running reviews and landing bad dad jokes.",
+          "strike": "",
+          "link": "about.html"
+        }
+      ]
+    },
+    {
+      "face": 5,
+      "lines": [
+        {
+          "text": "Runs a home D&D campaign and tests puzzle ideas on very creative players. Who would have guessed?",
+          "strike": "",
+          "link": "about.html"
+        }
+      ]
+    },
+    {
+      "face": 6,
+      "lines": [
+        {
+          "text": "Maps his D&D dungeons in Dungeondraft and Affinity Photo, with the same rigour as a work level.",
+          "strike": "",
+          "link": "about.html"
+        }
+      ]
+    },
+    {
+      "face": 7,
+      "lines": [
+        {
+          "text": "Started out in 3D animation, then fell for level design and never looked back.",
+          "strike": "",
+          "link": "about.html"
+        }
+      ]
+    },
+    {
+      "face": 8,
+      "lines": [
+        {
+          "text": "Sketches every level in 2D before blocking it out in 3D. He's that picky… scratch that, he's that meticulous!",
+          "strike": "picky",
+          "link": "about.html"
+        }
+      ]
+    },
+    {
+      "face": 9,
+      "lines": [
+        {
+          "text": "Makes grey boxes exciting: if a room of untextured cubes gets the team going, he knows he's on the right track.",
+          "strike": "",
+          "link": "about.html"
+        }
+      ]
+    },
+    {
+      "face": 10,
+      "lines": [
+        {
+          "text": "Built LD pipelines and tools that directors approved and the team actually loved.",
+          "strike": "",
+          "link": "#sheet"
+        }
+      ]
+    },
+    {
+      "face": 11,
+      "lines": [
+        {
+          "text": "Jet lag included: level design on Fable (2027), in co-development with Playground Games.",
+          "strike": "",
+          "link": "fable.html"
+        }
+      ]
+    },
+    {
+      "face": 12,
+      "lines": [
+        {
+          "text": "From a garage-sized shop with only 3 game devs, he helped design Storm, a VR arcade ride now running in 200+ locations.",
+          "strike": "",
+          "link": "storm.html"
+        }
+      ]
+    },
+    {
+      "face": 13,
+      "lines": [
+        {
+          "text": "Designed open-world activities for four-year-olds in PAW Patrol Rescue World. Toughest playtesters on the planet.",
+          "strike": "",
+          "link": "paw-patrol-rescue-world.html"
+        }
+      ]
+    },
+    {
+      "face": 14,
+      "lines": [
+        {
+          "text": "Designed the hint system for Hot Wheels Unlimited, and wrote memorable barks like “Tap! Tap! Tap!” and “Spin the Wheeeeeel!”",
+          "strike": "",
+          "link": "hot-wheels-unlimited.html"
+        },
+        {
+          "text": "Built the difficulty curve for 250+ puzzles in Hot Wheels Unlimited.",
+          "strike": "",
+          "link": "hot-wheels-unlimited.html"
+        }
+      ]
+    },
+    {
+      "face": 15,
+      "lines": [
+        {
+          "text": "Took The Spaceship Factory from a molecular map all the way to a playable greybox: a 90-minute dungeon of shifting rooms, platforming and puzzles.",
+          "strike": "",
+          "link": "the-spaceship-factory.html"
+        }
+      ]
+    },
+    {
+      "face": 16,
+      "lines": [
+        {
+          "text": "Level design for the hub city of Fable, the 4th most wishlisted game on Steam.",
+          "strike": "",
+          "link": "fable.html"
+        }
+      ]
+    },
+    {
+      "face": 17,
+      "lines": [
+        {
+          "text": "Coached 5 designers on Fable, in co-development with Playground Games.",
+          "strike": "",
+          "link": "fable.html"
+        }
+      ]
+    },
+    {
+      "face": 18,
+      "lines": [
+        {
+          "text": "Swinging swords at zombies: designs 4-player co-op levels for Blight: Survival, the 5th most wishlisted game on Steam.",
+          "strike": "",
+          "link": "blight-survival.html"
+        }
+      ]
+    },
+    {
+      "face": 19,
+      "lines": [
+        {
+          "text": "Shapes the risk-versus-reward of Blight: Survival's extraction runs: secure the loot, or push deeper?",
+          "strike": "",
+          "link": "blight-survival.html"
+        }
+      ]
+    },
+    {
+      "face": 20,
+      "lines": [
+        {
+          "text": "Lead Level Designer at Eidos-Montréal: owned the level design vision and coached up to 6 designers to mid level. Level up unlocked.",
+          "strike": "",
+          "link": "resume.html"
+        }
+      ]
+    }
+  ]
+}

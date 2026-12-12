@@ -6,140 +6,38 @@ import importlib.util as _ilu
 _spec = _ilu.spec_from_file_location('cf_scenes', HERE + 'components/header-scene/scenes.py')
 SCENES = _ilu.module_from_spec(_spec); _spec.loader.exec_module(SCENES)
 
-PROJECTS = [
-  dict(slug='blight-survival', title='Blight: Survival', meta='AAA · BEHAVIOUR INTERACTIVE', years='2026 – now', role='Senior Level Designer',
-       studio='Behaviour Interactive', platform='PC', engine='Unreal Engine 5', hero=None, hero_bg='linear-gradient(135deg,#141012,#3a1c19 45%,#8f3424)', scene='blight', still=2.5,
-       tagline='A co-op medieval action-horror game: knights, a plague and a lot of very angry dead.',
-       intro='More info coming soon.',
-       stats=[('#5', 'most wishlisted game on Steam'), ('1.5M+', 'Steam wishlists')],
-       bullets=[],
-       note='',
-       # trailer: only a real trailer goes here (centred under the facts bar, no heading
-       # or caption); gameplay clips and GIFs stay in the sections, case by case
-       trailer=('y', 'MFwlyEzBR5s', 'Blight: Survival trailer'),
-       sections=[]),
+# Project pages are content: one JSON file per project in content/projects/, edited by hand
+# or in Pages CMS (.pages.yml). The loader turns each file into the dict the page generator uses.
+import json as _json, glob as _glob
+CONTENT = OUT + 'content/'
+_KIND = {'video': 'v', 'image': 'i', 'image-white': 'w', 'youtube': 'y'}
 
-  dict(slug='fable', title='Fable', meta='AAA · EIDOS-MONTRÉAL × PLAYGROUND GAMES', years='2023 – 2024', role='Level Designer',
-       studio='Eidos-Montréal', platform='Console · PC', engine='Proprietary engine', hero=None, scene='fable-pushpull', still=4.7,
-       tagline='Open-world level design for the hub city of a flagship AAA RPG.',
-       intro='More info coming soon.',
-       stats=[('#4', 'most wishlisted game on Steam'), ('5', 'designers coached')],
-       bullets=[],
-       note='',
-       trailer=('y', 'FuJjIgntefE', 'Fable trailer'),
-       sections=[]),
+def _path(s):   # Pages CMS writes media as /assets/…; pages link relative to the site root
+    return (s or '').strip().lstrip('/')
 
-  dict(slug='the-spaceship-factory', title='The Spaceship Factory', meta='ACTION-ADVENTURE · AA', years='', role='', studio='', platform='', engine='',
-       hero=None, hero_bg='linear-gradient(135deg,#07090f,#141a33 50%,#2b3a6b)', scene='ship-stealth', still=6.0,
-       tagline='A 90-minute action-adventure dungeon: shifting rooms, platforming and puzzles.',
-       intro='A 90-minute dungeon built from shifting rooms, platforming and puzzles, taken from a molecular map all the way to a playable greybox.',
-       stats=[],
-       bullets=['Dungeon flow planned as a molecular map before any blockout.',
-                'Shifting rooms, platforming and puzzles paced over a 90-minute run.',
-                'Taken all the way to a playable greybox.'],
-       note='The full case study, with maps and greybox footage, is coming soon.',
-       sections=[]),
+def _media(m):
+    k = _KIND.get(m.get('type') or 'image', 'i')
+    return (k, (m.get('youtube') or '').strip() if k == 'y' else _path(m.get('file')), m.get('title') or '', m.get('caption') or '')
 
-  dict(slug='hot-wheels-unlimited', title='Hot Wheels Unlimited', meta='MOBILE · BUDGE STUDIOS', years='2020 – 2022', role='Game / Level Designer',
-       studio='Budge Studios', platform='iOS · Android', engine='Unity', hero='assets/img/hwu.jpg', scene='hotwheels', still=5.6, hero_bg='linear-gradient(135deg,#0b1830,#123d6e 50%,#1f73c4)',
-       tagline='Build your own race tracks, drive on them, solve puzzles and win races to unlock new cars and track pieces.',
-       intro='Hot Wheels Unlimited lets kids build and race tracks made of pieces inspired by the real toys. I designed puzzles, race tracks, toy-based track pieces and the hint system.',
-       stats=[('80+', 'race tracks'), ('250+', 'puzzles'), ('4.4★', 'App Store, 157K ratings')],
-       bullets=['Designed race tracks and puzzles on a rational difficulty curve.',
-                'Designed toy-based track pieces, each built around one mechanic.',
-                'Designed the hint system that helps kids get unstuck.'],
-       note='',
-       trailer=('y', 'jPHa4kOQIvQ', 'Hot Wheels Unlimited trailer'),
-       sections=[
-         dict(label='GAME DESIGN', title='The hint button',
-              text='Puzzles are incomplete race tracks, and some have more than one solution. Instead of showing a fixed answer, the hint button looks at what the player has already built and points to the best solution from there. It recharges over time, so it helps without replacing the puzzle.',
-              media=[('v', 'assets/p/hwu/HelpButton.mp4', 'Hint button', 'Reads the player’s attempt, then suggests the next piece.')]),
-         dict(label='LEVEL DESIGN', title='Puzzle design',
-              text='With so many track pieces and mechanics, difficulty could not be judged by feel alone. I defined a list of parameters that control how hard a puzzle is, then used it to place each puzzle on the curve, from easy to hard.',
-              media=[]),
-         dict(label='LEVEL DESIGN', title='Race design',
-              text='Race tracks sit in packed environments on purpose: clutter close to the track makes the player feel the speed. Each race is built around one point of interest the player has to master.',
-              media=[('i', 'assets/p/hwu/MEGA_LOOP_AVENUE.jpg', 'Mega Loop Avenue', '3 laps. Master the zigzag boost on the loop.'),
-                     ('i', 'assets/p/hwu/MEGA_GORILLA_BOULEVARD.jpg', 'Mega Gorilla Boulevard', '3 laps. Avoid being smashed by the gorilla.'),
-                     ('i', 'assets/p/hwu/EXTREME_POWER_CIRCUIT.jpg', 'Extreme Power Circuit', '7 laps. A short, chaotic race.')],
-              table=[('Extreme Power Circuit', '7', 'Short, chaotic race'),
-                     ('Booming Series Adventure', '3', 'Lots of boost; passing under the bridge arches'),
-                     ('Premium Gas Domain', '3', 'Short turn that needs anticipation; avoid the fluid from special pieces'),
-                     ('Heroic Chicane Face-Off', '3', 'Mastering the slalom piece'),
-                     ('Wacky Gas Trouble', '3', 'Short curves that need anticipation; avoid the liquid from special pieces'),
-                     ('Slippery Gas Trouble', '2', 'Mastering a winding road'),
-                     ('Wacky Wave Speedway', '1', 'Navigating giant track pieces'),
-                     ('Mega Loop Avenue', '3', 'Mastering the zigzag boost on the loop'),
-                     ('Slippery Pedal Boulevard', '5', 'Avoiding obstacles'),
-                     ('Dire Blaze Cataclysm', '2', 'Racing inside the volcano; mastering different curve types'),
-                     ('Mega Gorilla Boulevard', '3', 'Avoid being smashed by the gorilla'),
-                     ('Mega Fire Festival', '3', 'Avoiding obstacles')]),
-         dict(label='GAME DESIGN', title='Track pieces',
-              text='Every track piece is based on a real toy, and each one either serves a specific mechanic or adds visual flair.',
-              media=[('v', 'assets/p/hwu/Loop.mp4', 'Loop', 'The series’ most iconic shape. Offset zipper boosts must be chained in a zigzag.'),
-                     ('v', 'assets/p/hwu/TurnKicker.mp4', 'Turn Kicker', 'Boosts at both ends and a tilted track: take the U-turn sharp to keep your speed.'),
-                     ('v', 'assets/p/hwu/GorillaSmash.mp4', 'Gorilla Smash', 'Drive between the gorilla’s legs. Get slammed and you are stunned; stay on the track when it lifts and you fly.'),
-                     ('v', 'assets/p/hwu/FuelStop.mp4', 'Fuel Stop', 'Spills gas to dodge. Driving through it makes you skid and slow down.')]),
-       ]),
+def _project(d):
+    h, t = d.get('header') or {}, d.get('trailer') or {}
+    p = dict(slug=d['slug'], title=d.get('title') or '', meta=d.get('meta') or '', years=d.get('years') or '',
+             role=d.get('role') or '', studio=d.get('studio') or '', platform=d.get('platform') or '', engine=d.get('engine') or '',
+             hero=_path(h.get('image')) or None, scene=h.get('scene') or None, still=h.get('still') or 0,
+             tagline=d.get('tagline') or '', intro=d.get('intro') or '', note=d.get('note') or '',
+             stats=[(s.get('value') or '', s.get('label') or '') for s in d.get('stats') or []],
+             bullets=[b for b in d.get('bullets') or [] if b],
+             sections=[dict(label=s.get('label') or '', title=s.get('title') or '', text=s.get('text') or '',
+                            media=[_media(m) for m in s.get('media') or []],
+                            table=[(r.get('name') or '', str(r.get('laps') or ''), r.get('focus') or '') for r in s.get('table') or []])
+                       for s in d.get('sections') or []])
+    if h.get('gradient'): p['hero_bg'] = h['gradient']
+    if t.get('type') in ('youtube', 'video'):
+        p['trailer'] = ('y', t.get('youtube', '').strip(), t.get('title') or '') if t['type'] == 'youtube' else ('v', _path(t.get('file')), t.get('title') or '')
+    return p
 
-  dict(slug='paw-patrol-rescue-world', title='PAW Patrol Rescue World', meta='MOBILE · BUDGE STUDIOS', years='2020 – 2022', role='Game / Level Designer',
-       studio='Budge Studios', platform='iOS · Android', engine='Unity · Maya', hero='assets/img/pprw.jpg', scene='paw-notes', still=5.4, hero_bg='linear-gradient(135deg,#17122e,#33205e 50%,#6a3aa0)',
-       tagline='An open-world sandbox where players become the PAW Patrol pups and help Adventure Bay through good deeds.',
-       intro='PAW Patrol Rescue World is a sandbox of small activities for four-year-olds. I designed open-world activities and built parts of Adventure Bay, from 2D sketch to 3D blockout. It was a team effort: every activity was refined with other designers and specialists.',
-       stats=[('20+', 'open-world activities'), ('3+', 'mini-games'), ('4.3★', 'App Store, 577K ratings')],
-       bullets=['Designed open-world activities and mini-games for preschool players.',
-                'Sketched Adventure Bay zones in 2D, then blocked them out in 3D in Maya.'],
-       note='',
-       trailer=('y', 'uURDqigP6u8', 'PAW Patrol Rescue World trailer'),
-       sections=[
-         dict(label='GAME DESIGN', title='Open-world activities',
-              text='Small, readable activities built for four-year-olds.',
-              media=[('v', 'assets/p/pprw/TugOfWar.mp4', 'Tug of War', ''),
-                     ('v', 'assets/p/pprw/SandBlast.mp4', 'Sand Blast', ''),
-                     ('v', 'assets/p/pprw/PigRodeo.mp4', 'Pig Rodeo', ''),
-                     ('v', 'assets/p/pprw/Hopscotch.mp4', 'Musical Hopscotch', ''),
-                     ('v', 'assets/p/pprw/Walrus.mp4', 'Walrus Volleyball', '')]),
-         dict(label='LEVEL DESIGN', title='Designing Adventure Bay',
-              text='I was assigned zones of Adventure Bay. Each zone started as a 2D sketch, then I blocked it out in 3D in Maya before it went to art.',
-              media=[('v', 'assets/p/pprw/GridTools.mp4', '2D layout', 'A zone sketched in 2D on a grid.'),
-                     ('v', 'assets/p/pprw/BoostJump.mp4', 'In the editor', 'A zone and its boost jump, in engine.')]),
-       ]),
-
-  dict(slug='storm', title='Storm: Canyon Coaster', meta='VR ARCADE · TRIOTECH', years='2019 – 2020', role='Junior Game Designer',
-       studio='Triotech', platform='VR motion simulator', engine='Unreal Engine', hero='assets/p/storm/Title.jpg',
-       tagline='A VR arcade ride where you collect points with your hands while riding a coaster through the canyon.',
-       intro='Storm is a two-seat VR attraction on a motion platform, now in 200+ locations. On Canyon Coaster I worked on the game design document, the difficulty intensity curve and the sphere patterns players catch along the ride.',
-       stats=[('200+', 'locations worldwide'), ('2', 'players per machine')],
-       bullets=['Gameplay design, integration and difficulty curves for the attraction.',
-                'Wrote the design doc and built the sphere patterns that set the difficulty.',
-                'Also at Triotech: R&D on TeamBattle, a 40-player team rail-shooter theatre using the Rabbids IP with Ubisoft.'],
-       note='',
-       sections=[
-         dict(label='GAME DESIGN', title='Design doc',
-              text='Players grab spheres with their hands while the ride moves them, so the rules had to read in seconds. The design doc covered the core loop and the tutorial.',
-              media=[('i', 'assets/p/storm/GameplayMockup.jpg', 'Gameplay mockup', 'The in-headset view.'),
-                     ('v', 'assets/p/storm/SphereTutorial.mp4', 'Sphere tutorial', 'Teaching each sphere type before the ride starts.'),
-                     ('w', 'assets/p/storm/Machine.jpg', 'The machine', 'Two seats on a motion platform.')]),
-         dict(label='LEVEL DESIGN', title='Difficulty intensity curve',
-              text='How the intensity rises and falls along the ride.',
-              media=[('y', 'c8s0QDnKaE8', 'Difficulty intensity curve', '')]),
-         dict(label='LEVEL DESIGN', title='Pattern difficulty',
-              text='Sphere patterns follow the track and get harder along the ride.',
-              media=[('i', 'assets/p/storm/Vignette01.jpg', 'Easy pattern', ''),
-                     ('i', 'assets/p/storm/Vignette02.jpg', 'Harder pattern', '')]),
-       ]),
-
-  dict(slug='dnd-campaign', title='My D&D campaign', meta='TABLETOP · PERSONAL', years='Ongoing', role='Game master', studio='Personal', platform='Tabletop', engine='Dungeondraft',
-       hero=None, hero_bg='linear-gradient(135deg,#120d09,#2a1d13 50%,#5c3d22)', scene='dnd-multipath', still=9.5,
-       tagline='Mines, stealth missions and side quests, mapped in Dungeondraft and playtested every session.',
-       intro='I run a home D&D campaign and map its dungeons in Dungeondraft, with the same rigour as a work level. Every session is a playtest for quest and puzzle ideas, on very honest players.',
-       stats=[],
-       bullets=['Mines, stealth missions and side quests, each mapped in Dungeondraft.',
-                'Quest and puzzle ideas tested at the table, then reworked from what the players actually did.'],
-       note='',
-       sections=[]),
-
-]
+PROJECTS = [_project(d) for d in sorted((_json.load(open(f, encoding='utf-8')) for f in _glob.glob(CONTENT + 'projects/*.json')),
+                                        key=lambda d: (d.get('order') or 999, d['slug'])) if not d.get('hidden')]
 
 
 def media_html(m):

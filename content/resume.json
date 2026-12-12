@@ -1,0 +1,144 @@
+{
+  "stats": [
+    {
+      "value": "8",
+      "label": "years in games"
+    },
+    {
+      "value": "13",
+      "label": "months as lead"
+    },
+    {
+      "value": "6",
+      "label": "designers coached"
+    },
+    {
+      "value": "300+",
+      "label": "puzzles designed"
+    },
+    {
+      "value": "200+",
+      "label": "arcade sites (Storm)"
+    }
+  ],
+  "jobs": [
+    {
+      "dates": "2026 – now",
+      "title": "Senior Level Designer",
+      "company": "Behaviour Interactive",
+      "summary": "Level design on Blight: Survival and an unannounced project.",
+      "bullets": [
+        "Level design on Blight: Survival, a co-op medieval action-horror game published by Behaviour Interactive.",
+        "Level and game design on an unannounced project."
+      ]
+    },
+    {
+      "dates": "2024 – 2025",
+      "title": "Lead Level Designer",
+      "company": "Eidos-Montréal",
+      "summary": "LD vision, about 50 puzzle prototypes, 3 quests, pipelines and coaching.",
+      "bullets": [
+        "Owned the level design vision: semi-linear maps blending cognitive puzzles, combat, rest beats, reveals and scripted events.",
+        "Delivered about 50 puzzle prototypes and 3 quests of roughly 90 minutes each in pre-production.",
+        "Led puzzle design R&D and turned the findings into methods taught to junior and intermediate designers.",
+        "Planned the team's work (estimates, schedules, mandates, specs) and built LD pipelines and tools approved by the directors.",
+        "Managed and coached a senior level designer, including performance review and career plan."
+      ]
+    },
+    {
+      "dates": "2023 – 2024",
+      "title": "Level Designer",
+      "company": "Eidos-Montréal · Fable",
+      "summary": "Hub city: combat zones, puzzles, shops and crowd life.",
+      "bullets": [
+        "Open-world level design on a hub city: 4 combat zones, 10 traversal puzzles and 15 search-and-find puzzles, plus shops and crowd life.",
+        "Scripted combat manager, AI behaviour, crowd life and scripted sequences.",
+        "Coached 3 junior and 2 intermediate level designers on layout, readability and presenting their work."
+      ]
+    },
+    {
+      "dates": "2022 – 2023",
+      "title": "Intermediate Level Designer",
+      "company": "AdGlobe Montréal",
+      "summary": "4 dungeon-style levels, boss fights and metric tools.",
+      "bullets": [
+        "Owned 4 dungeon-style levels of about 90 minutes each: interconnected rooms, purposeful backtracking, and a new item per level that turned stealth into empowerment.",
+        "Designed boss fights and combat arenas, and scripted enemy behaviour.",
+        "Prototyped 5+ weapons, 3+ enemy archetypes and 10+ metric tools; wrote pre-production docs (molecular maps, greybox, emotional curves)."
+      ]
+    },
+    {
+      "dates": "2020 – 2022",
+      "title": "Game / Level Designer",
+      "company": "Budge Studios",
+      "summary": "Hot Wheels Unlimited and PAW Patrol Rescue World.",
+      "bullets": [
+        "Hot Wheels Unlimited (4.4/5, 157K ratings): 80+ race tracks, 250+ puzzles with a rational difficulty curve, toy-based track pieces and the hint system.",
+        "PAW Patrol Rescue World (4.3/5, 577K ratings): 20+ open-world activities, 3+ mini-games, and Adventure Bay from 2D sketch to 3D blockout."
+      ]
+    },
+    {
+      "dates": "2019 – 2020",
+      "title": "Junior Game Designer",
+      "company": "Triotech",
+      "summary": "Storm VR arcade attraction and a 40-player rail-shooter R&D.",
+      "bullets": [
+        "Storm: gameplay, integration and difficulty curves for a motion-controlled VR arcade attraction now in 200+ locations.",
+        "TeamBattle: R&D on a 40-player team rail-shooter theatre using the Rabbids IP with Ubisoft."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "heading": "Design",
+      "tags": [
+        "Level design",
+        "Quest design",
+        "Combat",
+        "Boss fights",
+        "Puzzles",
+        "Open world",
+        "Greybox"
+      ]
+    },
+    {
+      "heading": "Leadership",
+      "tags": [
+        "Coaching",
+        "Performance reviews",
+        "Scheduling",
+        "Pipelines"
+      ]
+    },
+    {
+      "heading": "Tools",
+      "tags": [
+        "Unreal Engine 5",
+        "Blueprints",
+        "Unity (C#)",
+        "Maya",
+        "Blender",
+        "Jira",
+        "Miro"
+      ]
+    }
+  ],
+  "details": [
+    {
+      "key": "Role",
+      "value": "Lead Level / Quest Designer"
+    },
+    {
+      "key": "Base",
+      "value": "Montréal, QC"
+    },
+    {
+      "key": "Work mode",
+      "value": "Remote · Canada and US"
+    },
+    {
+      "key": "Contracts",
+      "value": "Open"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "cards": [
+    {
+      "title": "Blight: Survival (coming soon)",
+      "category": "aaa",
+      "meta": "AAA · BEHAVIOUR INTERACTIVE",
+      "badge": "#5 ON STEAM",
+      "text": "Co-op medieval action-horror. The 5th most wishlisted game on Steam, with 1.5M+ wishlists.",
+      "page": "blight-survival.html",
+      "visual": "image",
+      "image": "/assets/img/blight.jpg",
+      "video": "",
+      "seal": ""
+    },
+    {
+      "title": "Fable (coming 2027)",
+      "category": "aaa",
+      "meta": "AAA · EIDOS-MONTRÉAL",
+      "badge": "FEB 2027",
+      "text": "Hub city, crowd life, combat and puzzles with Playground Games. The 4th most wishlisted game on Steam.",
+      "page": "fable.html",
+      "visual": "image",
+      "image": "/assets/img/fable.jpg",
+      "video": "",
+      "seal": ""
+    },
+    {
+      "title": "The Spaceship Factory",
+      "category": "aaa",
+      "meta": "ACTION-ADVENTURE · AA",
+      "badge": "LV. 601",
+      "text": "A 90-minute dungeon: shifting rooms, platforming and puzzles, from molecular map to playable greybox.",
+      "page": "the-spaceship-factory.html",
+      "visual": "seal",
+      "image": "",
+      "video": "",
+      "seal": "CASE\nSTUDY\nSOON"
+    },
+    {
+      "title": "PAW Patrol Rescue World",
+      "category": "mobile",
+      "meta": "MOBILE · BUDGE STUDIOS",
+      "badge": "4.3★",
+      "text": "20+ open-world activities and Adventure Bay, from 2D sketch to 3D blockout.",
+      "page": "paw-patrol-rescue-world.html",
+      "visual": "image",
+      "image": "/assets/img/pprw.jpg",
+      "video": "/assets/video/pprw_loop.mp4",
+      "seal": ""
+    },
+    {
+      "title": "Hot Wheels Unlimited",
+      "category": "mobile",
+      "meta": "MOBILE · BUDGE STUDIOS",
+      "badge": "4.4★",
+      "text": "80+ race tracks and 250+ puzzles on a rational difficulty curve, plus toy-based track pieces.",
+      "page": "hot-wheels-unlimited.html",
+      "visual": "image",
+      "image": "/assets/img/hwu.jpg",
+      "video": "/assets/video/hwu_loop.mp4",
+      "seal": ""
+    },
+    {
+      "title": "Storm",
+      "category": "arcade",
+      "meta": "VR ARCADE · TRIOTECH",
+      "badge": "200+ SITES",
+      "text": "Motion-controlled VR attraction: gameplay, integration and difficulty curves that read in 30 seconds.",
+      "page": "storm.html",
+      "visual": "image",
+      "image": "/assets/img/storm.jpg",
+      "video": "",
+      "seal": ""
+    },
+    {
+      "title": "My D&D campaign",
+      "category": "side",
+      "meta": "TABLETOP · PERSONAL",
+      "badge": "ONGOING",
+      "text": "Mines, stealth missions and side quests, mapped in Dungeondraft and playtested every session.",
+      "page": "dnd-campaign.html",
+      "visual": "seal",
+      "image": "",
+      "video": "",
+      "seal": "TABLE\nTOP"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "order": 6,
+  "slug": "storm",
+  "title": "Storm: Canyon Coaster",
+  "meta": "VR ARCADE · TRIOTECH",
+  "tagline": "A VR arcade ride where you collect points with your hands while riding a coaster through the canyon.",
+  "role": "Junior Game Designer",
+  "studio": "Triotech",
+  "years": "2019 – 2020",
+  "platform": "VR motion simulator",
+  "engine": "Unreal Engine",
+  "intro": "Storm is a two-seat VR attraction on a motion platform, now in 200+ locations. On Canyon Coaster I worked on the game design document, the difficulty intensity curve and the sphere patterns players catch along the ride.",
+  "bullets": [
+    "Gameplay design, integration and difficulty curves for the attraction.",
+    "Wrote the design doc and built the sphere patterns that set the difficulty.",
+    "Also at Triotech: R&D on TeamBattle, a 40-player team rail-shooter theatre using the Rabbids IP with Ubisoft."
+  ],
+  "note": "",
+  "stats": [
+    {
+      "value": "200+",
+      "label": "locations worldwide"
+    },
+    {
+      "value": "2",
+      "label": "players per machine"
+    }
+  ],
+  "trailer": {
+    "type": "none",
+    "youtube": "",
+    "file": "",
+    "title": ""
+  },
+  "sections": [
+    {
+      "label": "GAME DESIGN",
+      "title": "Design doc",
+      "text": "Players grab spheres with their hands while the ride moves them, so the rules had to read in seconds. The design doc covered the core loop and the tutorial.",
+      "media": [
+        {
+          "type": "image",
+          "file": "/assets/p/storm/GameplayMockup.jpg",
+          "youtube": "",
+          "title": "Gameplay mockup",
+          "caption": "The in-headset view."
+        },
+        {
+          "type": "video",
+          "file": "/assets/p/storm/SphereTutorial.mp4",
+          "youtube": "",
+          "title": "Sphere tutorial",
+          "caption": "Teaching each sphere type before the ride starts."
+        },
+        {
+          "type": "image-white",
+          "file": "/assets/p/storm/Machine.jpg",
+          "youtube": "",
+          "title": "The machine",
+          "caption": "Two seats on a motion platform."
+        }
+      ],
+      "table": []
+    },
+    {
+      "label": "LEVEL DESIGN",
+      "title": "Difficulty intensity curve",
+      "text": "How the intensity rises and falls along the ride.",
+      "media": [
+        {
+          "type": "youtube",
+          "file": "",
+          "youtube": "c8s0QDnKaE8",
+          "title": "Difficulty intensity curve",
+          "caption": ""
+        }
+      ],
+      "table": []
+    },
+    {
+      "label": "LEVEL DESIGN",
+      "title": "Pattern difficulty",
+      "text": "Sphere patterns follow the track and get harder along the ride.",
+      "media": [
+        {
+          "type": "image",
+          "file": "/assets/p/storm/Vignette01.jpg",
+          "youtube": "",
+          "title": "Easy pattern",
+          "caption": ""
+        },
+        {
+          "type": "image",
+          "file": "/assets/p/storm/Vignette02.jpg",
+          "youtube": "",
+          "title": "Harder pattern",
+          "caption": ""
+        }
+      ],
+      "table": []
+    }
+  ],
+  "header": {
+    "scene": "",
+    "still": 0,
+    "image": "/assets/p/storm/Title.jpg",
+    "gradient": ""
+  }
+}

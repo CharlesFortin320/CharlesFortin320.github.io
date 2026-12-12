@@ -1,0 +1,195 @@
+{
+  "order": 4,
+  "slug": "hot-wheels-unlimited",
+  "title": "Hot Wheels Unlimited",
+  "meta": "MOBILE · BUDGE STUDIOS",
+  "tagline": "Build your own race tracks, drive on them, solve puzzles and win races to unlock new cars and track pieces.",
+  "role": "Game / Level Designer",
+  "studio": "Budge Studios",
+  "years": "2020 – 2022",
+  "platform": "iOS · Android",
+  "engine": "Unity",
+  "intro": "Hot Wheels Unlimited lets kids build and race tracks made of pieces inspired by the real toys. I designed puzzles, race tracks, toy-based track pieces and the hint system.",
+  "bullets": [
+    "Designed race tracks and puzzles on a rational difficulty curve.",
+    "Designed toy-based track pieces, each built around one mechanic.",
+    "Designed the hint system that helps kids get unstuck."
+  ],
+  "note": "",
+  "stats": [
+    {
+      "value": "80+",
+      "label": "race tracks"
+    },
+    {
+      "value": "250+",
+      "label": "puzzles"
+    },
+    {
+      "value": "4.4★",
+      "label": "App Store, 157K ratings"
+    }
+  ],
+  "trailer": {
+    "type": "youtube",
+    "youtube": "jPHa4kOQIvQ",
+    "file": "",
+    "title": "Hot Wheels Unlimited trailer"
+  },
+  "sections": [
+    {
+      "label": "GAME DESIGN",
+      "title": "The hint button",
+      "text": "Puzzles are incomplete race tracks, and some have more than one solution. Instead of showing a fixed answer, the hint button looks at what the player has already built and points to the best solution from there. It recharges over time, so it helps without replacing the puzzle.",
+      "media": [
+        {
+          "type": "video",
+          "file": "/assets/p/hwu/HelpButton.mp4",
+          "youtube": "",
+          "title": "Hint button",
+          "caption": "Reads the player’s attempt, then suggests the next piece."
+        }
+      ],
+      "table": []
+    },
+    {
+      "label": "LEVEL DESIGN",
+      "title": "Puzzle design",
+      "text": "With so many track pieces and mechanics, difficulty could not be judged by feel alone. I defined a list of parameters that control how hard a puzzle is, then used it to place each puzzle on the curve, from easy to hard.",
+      "media": [],
+      "table": []
+    },
+    {
+      "label": "LEVEL DESIGN",
+      "title": "Race design",
+      "text": "Race tracks sit in packed environments on purpose: clutter close to the track makes the player feel the speed. Each race is built around one point of interest the player has to master.",
+      "media": [
+        {
+          "type": "image",
+          "file": "/assets/p/hwu/MEGA_LOOP_AVENUE.jpg",
+          "youtube": "",
+          "title": "Mega Loop Avenue",
+          "caption": "3 laps. Master the zigzag boost on the loop."
+        },
+        {
+          "type": "image",
+          "file": "/assets/p/hwu/MEGA_GORILLA_BOULEVARD.jpg",
+          "youtube": "",
+          "title": "Mega Gorilla Boulevard",
+          "caption": "3 laps. Avoid being smashed by the gorilla."
+        },
+        {
+          "type": "image",
+          "file": "/assets/p/hwu/EXTREME_POWER_CIRCUIT.jpg",
+          "youtube": "",
+          "title": "Extreme Power Circuit",
+          "caption": "7 laps. A short, chaotic race."
+        }
+      ],
+      "table": [
+        {
+          "name": "Extreme Power Circuit",
+          "laps": "7",
+          "focus": "Short, chaotic race"
+        },
+        {
+          "name": "Booming Series Adventure",
+          "laps": "3",
+          "focus": "Lots of boost; passing under the bridge arches"
+        },
+        {
+          "name": "Premium Gas Domain",
+          "laps": "3",
+          "focus": "Short turn that needs anticipation; avoid the fluid from special pieces"
+        },
+        {
+          "name": "Heroic Chicane Face-Off",
+          "laps": "3",
+          "focus": "Mastering the slalom piece"
+        },
+        {
+          "name": "Wacky Gas Trouble",
+          "laps": "3",
+          "focus": "Short curves that need anticipation; avoid the liquid from special pieces"
+        },
+        {
+          "name": "Slippery Gas Trouble",
+          "laps": "2",
+          "focus": "Mastering a winding road"
+        },
+        {
+          "name": "Wacky Wave Speedway",
+          "laps": "1",
+          "focus": "Navigating giant track pieces"
+        },
+        {
+          "name": "Mega Loop Avenue",
+          "laps": "3",
+          "focus": "Mastering the zigzag boost on the loop"
+        },
+        {
+          "name": "Slippery Pedal Boulevard",
+          "laps": "5",
+          "focus": "Avoiding obstacles"
+        },
+        {
+          "name": "Dire Blaze Cataclysm",
+          "laps": "2",
+          "focus": "Racing inside the volcano; mastering different curve types"
+        },
+        {
+          "name": "Mega Gorilla Boulevard",
+          "laps": "3",
+          "focus": "Avoid being smashed by the gorilla"
+        },
+        {
+          "name": "Mega Fire Festival",
+          "laps": "3",
+          "focus": "Avoiding obstacles"
+        }
+      ]
+    },
+    {
+      "label": "GAME DESIGN",
+      "title": "Track pieces",
+      "text": "Every track piece is based on a real toy, and each one either serves a specific mechanic or adds visual flair.",
+      "media": [
+        {
+          "type": "video",
+          "file": "/assets/p/hwu/Loop.mp4",
+          "youtube": "",
+          "title": "Loop",
+          "caption": "The series’ most iconic shape. Offset zipper boosts must be chained in a zigzag."
+        },
+        {
+          "type": "video",
+          "file": "/assets/p/hwu/TurnKicker.mp4",
+          "youtube": "",
+          "title": "Turn Kicker",
+          "caption": "Boosts at both ends and a tilted track: take the U-turn sharp to keep your speed."
+        },
+        {
+          "type": "video",
+          "file": "/assets/p/hwu/GorillaSmash.mp4",
+          "youtube": "",
+          "title": "Gorilla Smash",
+          "caption": "Drive between the gorilla’s legs. Get slammed and you are stunned; stay on the track when it lifts and you fly."
+        },
+        {
+          "type": "video",
+          "file": "/assets/p/hwu/FuelStop.mp4",
+          "youtube": "",
+          "title": "Fuel Stop",
+          "caption": "Spills gas to dodge. Driving through it makes you skid and slow down."
+        }
+      ],
+      "table": []
+    }
+  ],
+  "header": {
+    "scene": "hotwheels",
+    "still": 5.6,
+    "image": "/assets/img/hwu.jpg",
+    "gradient": "linear-gradient(135deg,#0b1830,#123d6e 50%,#1f73c4)"
+  }
+}

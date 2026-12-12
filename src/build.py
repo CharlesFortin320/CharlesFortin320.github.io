@@ -117,31 +117,40 @@ home_edits = [
      '<a href="resume.html" style="border:2px solid #ffffff38;color:#eef1f6;padding:14px 26px;font-weight:700;text-decoration:none;border-radius:6px">Resume</a>'),
     ('.qcard:hover .loop{opacity:1}', '.qcard:hover .loop{opacity:1}\n.qvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none}.qcard:hover .qvid,.qcard:focus-visible .qvid{opacity:1}'),
     ('<div class="loop">▶ 4 S LOOP · MP4</div>', '<sc-if value="{{ q.hasVideo }}" hint-placeholder-val="{{ false }}"><video class="qvid" src="{{ q.video }}" muted loop playsinline preload="none" aria-hidden="true"></video></sc-if>'),
-    # Lv601 card: no public assets yet
-    ("{ cat:'aaa', kind:'map', meta:'ACTION-ADVENTURE', badge:'LV. 601', title:'The Spaceship Factory',",
-     "{ cat:'aaa', kind:'seal', url:'the-spaceship-factory.html', seal:'CASE\\nSTUDY\\nSOON', meta:'ACTION-ADVENTURE · AA', badge:'LV. 601', title:'The Spaceship Factory',"),
-    ("{ cat:'mobile', kind:'img', img:'img-hwu',", "{ cat:'mobile', kind:'img', img:'img-hwu', video:'assets/video/hwu_loop.mp4', url:'hot-wheels-unlimited.html',"),
     ('style="height:190px"', 'style="aspect-ratio:16/9"'),
     ('class="mv" style="height:190px;', 'class="mv" style="aspect-ratio:16/9;'),
     ('class="gridbg mv" style="height:190px;', 'class="gridbg mv" style="aspect-ratio:16/9;'),
     ('<article class="qcard" style="', '<a href="{{ q.url }}" class="qcard" style="text-decoration:none;color:inherit;'),
     ('</article>', '</a>'),
     ('<p style="color:#aab2bf;font-size:15px;line-height:1.5;margin:0">{{ q.text }}</p>', '<p style="color:#aab2bf;font-size:15px;line-height:1.5;margin:0">{{ q.text }}</p>\n<sc-if value="{{ q.hasPage }}" hint-placeholder-val="{{ true }}"><span style="color:#f97316;font-weight:800;font-size:14px;margin-top:4px">View project →</span></sc-if>'),
-    ("{ cat:'aaa', kind:'trailer', bg:'linear-gradient(135deg,#141012", "{ cat:'aaa', kind:'img', img:'img-blight', url:'blight-survival.html', bg:'linear-gradient(135deg,#141012"),
-    ("{ cat:'aaa', kind:'trailer', bg:'linear-gradient(135deg,#2a2f22", "{ cat:'aaa', kind:'img', img:'img-fable', url:'fable.html', bg:'linear-gradient(135deg,#2a2f22"),
-    # Selected Work key art (16:9, 800x450). Hover clips: add video:'assets/video/<name>_loop.mp4' to a card
-    ('.img-pprw{background:url(/_blob/7b64705543c07f8c0f882723be7c6a5f) center/cover}',
-     '.img-pprw{background:url(/_blob/7b64705543c07f8c0f882723be7c6a5f) center/cover}\n.img-blight{background:url(assets/img/blight.jpg) center/cover}\n.img-fable{background:url(assets/img/fable.jpg) center/cover}'),
-    ("{ cat:'mobile', kind:'img', img:'img-pprw',", "{ cat:'mobile', kind:'img', img:'img-pprw', video:'assets/video/pprw_loop.mp4', url:'paw-patrol-rescue-world.html',"),
-    ("{ cat:'arcade', kind:'img', img:'img-storm',", "{ cat:'arcade', kind:'img', img:'img-storm', url:'storm.html',"),
-    ("{ cat:'side', kind:'seal', seal:'TABLE\\nTOP',", "{ cat:'side', kind:'seal', url:'dnd-campaign.html', seal:'TABLE\\nTOP',"),
 
     ("isSeal: q.kind === 'seal',", "isSeal: q.kind === 'seal', hasVideo: !!q.video, hasPage: !!q.url, url: q.url || 'about.html',"),
     ('<a href="#quests" style="color:#eef1f6;text-decoration:none">Projects</a>\n<a href="#sheet" style="color:#9aa3b2;text-decoration:none">Skills</a>\n<a href="#party" style="color:#9aa3b2;text-decoration:none">Leadership</a>\n',
      '<a href="#quests" style="color:#f97316;text-decoration:none;font-weight:700">Projects</a>\n'),
     ('<a href="#contact" style="color:#9aa3b2;text-decoration:none">Contact</a>', '<a href="resume.html#contact" style="color:#9aa3b2;text-decoration:none">Contact</a>'),
 ]
+# Selected Work cards are content: content/home/selected-work.json (Pages CMS: "Selected Work").
+# They replace the card list of the Main mockup; each key art gets its own .img-card-N class.
+import json
+_cards = json.load(open(OUT + 'content/home/selected-work.json', encoding='utf-8'))['cards']
+_rel = lambda s: (s or '').strip().lstrip('/')
+_js, _css = [], []
+for _k, _c in enumerate(_cards):
+    if _c.get('hidden'): continue
+    _q = {'cat': _c.get('category') or 'aaa', 'kind': _c.get('visual') or 'image', 'meta': _c.get('meta') or '', 'badge': _c.get('badge') or '',
+          'title': _c.get('title') or '', 'text': _c.get('text') or ''}
+    if _q['kind'] == 'image':
+        _q['kind'], _q['img'] = 'img', f'img-card-{_k}'
+        _css.append(f'.img-card-{_k}{{background:url({_rel(_c.get("image"))}) center/cover}}')
+    if _rel(_c.get('page')): _q['url'] = _rel(_c['page'])
+    if _rel(_c.get('video')): _q['video'] = _rel(_c['video'])
+    if _q['kind'] == 'seal': _q['seal'] = (_c.get('seal') or '').strip()
+    _js.append('      ' + json.dumps(_q, ensure_ascii=False).replace('</', '<\\/'))
 _m = open(SRC + 'Main.dc.html').read()
+_a = _m.index('    const all = ['); _b = _m.index('    ];\n', _a) + 7
+home_edits.append((_m[_a:_b], '    const all = [\n' + ',\n'.join(_js) + '\n    ];\n'))
+home_edits.append(('.img-pprw{background:url(/_blob/7b64705543c07f8c0f882723be7c6a5f) center/cover}',
+                   '.img-pprw{background:url(/_blob/7b64705543c07f8c0f882723be7c6a5f) center/cover}\n' + '\n'.join(_css)))
 _a = _m.index('<div style="flex:1 1 380px;min-width:0;background:#1b2130'); _b = _m.index('</header>')
 home_edits.append((_m[_a:_b], '<div id="d20-slot" class="cf-panel" style="flex:1 1 420px;min-width:0"></div>\n'))
 os.makedirs(OUT + 'assets/img', exist_ok=True)
@@ -177,7 +186,37 @@ resume_edits = sub_common_resume + [
      '<a href="{{ dlUrl }}" download class="cut" style="background:#f97316;color:#12161f;padding:16px 34px;font-weight:800;text-decoration:none">{{ dl }}</a>'),
     ("      dl: l === 'en'", "      dlUrl: l === 'en' ? 'assets/cv/CV_CharlesFortin_EN.pdf' : 'assets/cv/CV_CharlesFortin_FR.pdf',\n      dl: l === 'en'"),
 ]
+# Resume content: content/resume.json (Pages CMS: "Resume"). It replaces the data blocks of the
+# Resume mockup's logic; the layout stays in the mockup.
+_r = json.load(open(OUT + 'content/resume.json', encoding='utf-8'))
+_j = lambda v: json.dumps(v, ensure_ascii=False).replace('</', '<\\/')
+_rs = open(SRC + 'Resume.dc.html').read()
+_jobs = [j for j in _r.get('jobs') or [] if not j.get('hidden')]
+def _block(start, end, new):
+    a = _rs.index(start); b = _rs.index(end, a) + len(end)
+    resume_edits.append((_rs[a:b], new))
+_block('const bullets = [', ']];', 'const bullets = ' + _j([[b for b in j.get('bullets') or [] if b] for j in _jobs]) + ';')
+_block('const jobsDef = [', '];', 'const jobsDef = ' + _j([{'d': j.get('dates') or '', 't': j.get('title') or '', 'c': j.get('company') or '', 's': j.get('summary') or ''} for j in _jobs]) + ';')
+_block('      stats: [', '],', '      stats: ' + _j([{'n': x.get('value') or '', 't': x.get('label') or ''} for x in _r.get('stats') or []]) + ',')
+_block('expandAll: () => this.setState({ open: {', '} })', 'expandAll: () => this.setState({ open: ' + _j({str(k): True for k in range(len(_jobs))}) + ' })')
+_block('      skills: [', '],\n', '      skills: ' + _j([{'h': x.get('heading') or '', 'tags': [t for t in x.get('tags') or [] if t]} for x in _r.get('skills') or []]) + ',\n')
+_block('      finder: [', ']', '      finder: ' + _j([{'k': x.get('key') or '', 'v': x.get('value') or ''} for x in _r.get('details') or []]))
 convert('Resume.dc.html', 'resume.html', 'Resume – Charles Fortin', 'Resume of Charles Fortin, Lead Level and Quest Designer: experience, skills and contact.', resume_edits)
+
+# d20 facts: content/home/d20-facts.json (Pages CMS: "d20 facts") -> data/d20-facts.js
+_f = json.load(open(OUT + 'content/home/d20-facts.json', encoding='utf-8'))['faces']
+def _line(l):
+    o = {'t': l.get('text') or ''}
+    if l.get('strike'): o['strike'] = l['strike']
+    if l.get('link'): o['link'] = l['link'].strip()
+    return o
+_faces = {int(x['face']): [_line(l) for l in x.get('lines') or [] if l.get('text')] for x in _f}
+open(HERE + 'data/d20-facts.js', 'w', encoding='utf-8').write(
+    '/* d20 facts, generated by build.py from content/home/d20-facts.json: edit that file\n'
+    '   (or "d20 facts" in Pages CMS), never this one.\n'
+    '   One or more lines per face (1 to 20); a face with two lines alternates.\n'
+    '   Tiers come from the face: 1 fail, 2-9 lore, 10-19 skill, 20 crit. */\n'
+    'window.CF_D20_FACTS = {\n' + ',\n'.join(f'  {n}: ' + json.dumps(_faces[n], ensure_ascii=False) for n in sorted(_faces) if _faces[n]) + '\n};\n')
 
 # assets
 # publish the component library: src/{core,components,data,pages} -> assets/cf/

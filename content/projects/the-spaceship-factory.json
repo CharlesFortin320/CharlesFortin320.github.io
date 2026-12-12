@@ -1,0 +1,33 @@
+{
+  "order": 3,
+  "slug": "the-spaceship-factory",
+  "title": "The Spaceship Factory",
+  "meta": "ACTION-ADVENTURE · AA",
+  "tagline": "A 90-minute action-adventure dungeon: shifting rooms, platforming and puzzles.",
+  "role": "",
+  "studio": "",
+  "years": "",
+  "platform": "",
+  "engine": "",
+  "intro": "A 90-minute dungeon built from shifting rooms, platforming and puzzles, taken from a molecular map all the way to a playable greybox.",
+  "bullets": [
+    "Dungeon flow planned as a molecular map before any blockout.",
+    "Shifting rooms, platforming and puzzles paced over a 90-minute run.",
+    "Taken all the way to a playable greybox."
+  ],
+  "note": "The full case study, with maps and greybox footage, is coming soon.",
+  "stats": [],
+  "trailer": {
+    "type": "none",
+    "youtube": "",
+    "file": "",
+    "title": ""
+  },
+  "sections": [],
+  "header": {
+    "scene": "ship-stealth",
+    "still": 6.0,
+    "image": "",
+    "gradient": "linear-gradient(135deg,#07090f,#141a33 50%,#2b3a6b)"
+  }
+}

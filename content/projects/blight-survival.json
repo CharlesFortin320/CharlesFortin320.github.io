@@ -1,0 +1,38 @@
+{
+  "order": 1,
+  "slug": "blight-survival",
+  "title": "Blight: Survival",
+  "meta": "AAA · BEHAVIOUR INTERACTIVE",
+  "tagline": "A co-op medieval action-horror game: knights, a plague and a lot of very angry dead.",
+  "role": "Senior Level Designer",
+  "studio": "Behaviour Interactive",
+  "years": "2026 – now",
+  "platform": "PC",
+  "engine": "Unreal Engine 5",
+  "intro": "More info coming soon.",
+  "bullets": [],
+  "note": "",
+  "stats": [
+    {
+      "value": "#5",
+      "label": "most wishlisted game on Steam"
+    },
+    {
+      "value": "1.5M+",
+      "label": "Steam wishlists"
+    }
+  ],
+  "trailer": {
+    "type": "youtube",
+    "youtube": "MFwlyEzBR5s",
+    "file": "",
+    "title": "Blight: Survival trailer"
+  },
+  "sections": [],
+  "header": {
+    "scene": "blight",
+    "still": 2.5,
+    "image": "",
+    "gradient": "linear-gradient(135deg,#141012,#3a1c19 45%,#8f3424)"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "order": 7,
+  "slug": "dnd-campaign",
+  "title": "My D&D campaign",
+  "meta": "TABLETOP · PERSONAL",
+  "tagline": "Mines, stealth missions and side quests, mapped in Dungeondraft and playtested every session.",
+  "role": "Game master",
+  "studio": "Personal",
+  "years": "Ongoing",
+  "platform": "Tabletop",
+  "engine": "Dungeondraft",
+  "intro": "I run a home D&D campaign and map its dungeons in Dungeondraft, with the same rigour as a work level. Every session is a playtest for quest and puzzle ideas, on very honest players.",
+  "bullets": [
+    "Mines, stealth missions and side quests, each mapped in Dungeondraft.",
+    "Quest and puzzle ideas tested at the table, then reworked from what the players actually did."
+  ],
+  "note": "",
+  "stats": [],
+  "trailer": {
+    "type": "none",
+    "youtube": "",
+    "file": "",
+    "title": ""
+  },
+  "sections": [],
+  "header": {
+    "scene": "dnd-multipath",
+    "still": 9.5,
+    "image": "",
+    "gradient": "linear-gradient(135deg,#120d09,#2a1d13 50%,#5c3d22)"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "order": 5,
+  "slug": "paw-patrol-rescue-world",
+  "title": "PAW Patrol Rescue World",
+  "meta": "MOBILE · BUDGE STUDIOS",
+  "tagline": "An open-world sandbox where players become the PAW Patrol pups and help Adventure Bay through good deeds.",
+  "role": "Game / Level Designer",
+  "studio": "Budge Studios",
+  "years": "2020 – 2022",
+  "platform": "iOS · Android",
+  "engine": "Unity · Maya",
+  "intro": "PAW Patrol Rescue World is a sandbox of small activities for four-year-olds. I designed open-world activities and built parts of Adventure Bay, from 2D sketch to 3D blockout. It was a team effort: every activity was refined with other designers and specialists.",
+  "bullets": [
+    "Designed open-world activities and mini-games for preschool players.",
+    "Sketched Adventure Bay zones in 2D, then blocked them out in 3D in Maya."
+  ],
+  "note": "",
+  "stats": [
+    {
+      "value": "20+",
+      "label": "open-world activities"
+    },
+    {
+      "value": "3+",
+      "label": "mini-games"
+    },
+    {
+      "value": "4.3★",
+      "label": "App Store, 577K ratings"
+    }
+  ],
+  "trailer": {
+    "type": "youtube",
+    "youtube": "uURDqigP6u8",
+    "file": "",
+    "title": "PAW Patrol Rescue World trailer"
+  },
+  "sections": [
+    {
+      "label": "GAME DESIGN",
+      "title": "Open-world activities",
+      "text": "Small, readable activities built for four-year-olds.",
+      "media": [
+        {
+          "type": "video",
+          "file": "/assets/p/pprw/TugOfWar.mp4",
+          "youtube": "",
+          "title": "Tug of War",
+          "caption": ""
+        },
+        {
+          "type": "video",
+          "file": "/assets/p/pprw/SandBlast.mp4",
+          "youtube": "",
+          "title": "Sand Blast",
+          "caption": ""
+        },
+        {
+          "type": "video",
+          "file": "/assets/p/pprw/PigRodeo.mp4",
+          "youtube": "",
+          "title": "Pig Rodeo",
+          "caption": ""
+        },
+        {
+          "type": "video",
+          "file": "/assets/p/pprw/Hopscotch.mp4",
+          "youtube": "",
+          "title": "Musical Hopscotch",
+          "caption": ""
+        },
+        {
+          "type": "video",
+          "file": "/assets/p/pprw/Walrus.mp4",
+          "youtube": "",
+          "title": "Walrus Volleyball",
+          "caption": ""
+        }
+      ],
+      "table": []
+    },
+    {
+      "label": "LEVEL DESIGN",
+      "title": "Designing Adventure Bay",
+      "text": "I was assigned zones of Adventure Bay. Each zone started as a 2D sketch, then I blocked it out in 3D in Maya before it went to art.",
+      "media": [
+        {
+          "type": "video",
+          "file": "/assets/p/pprw/GridTools.mp4",
+          "youtube": "",
+          "title": "2D layout",
+          "caption": "A zone sketched in 2D on a grid."
+        },
+        {
+          "type": "video",
+          "file": "/assets/p/pprw/BoostJump.mp4",
+          "youtube": "",
+          "title": "In the editor",
+          "caption": "A zone and its boost jump, in engine."
+        }
+      ],
+      "table": []
+    }
+  ],
+  "header": {
+    "scene": "paw-notes",
+    "still": 5.4,
+    "image": "/assets/img/pprw.jpg",
+    "gradient": "linear-gradient(135deg,#17122e,#33205e 50%,#6a3aa0)"
+  }
+}

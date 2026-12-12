@@ -1,0 +1,38 @@
+{
+  "order": 2,
+  "slug": "fable",
+  "title": "Fable",
+  "meta": "AAA · EIDOS-MONTRÉAL × PLAYGROUND GAMES",
+  "tagline": "Open-world level design for the hub city of a flagship AAA RPG.",
+  "role": "Level Designer",
+  "studio": "Eidos-Montréal",
+  "years": "2023 – 2024",
+  "platform": "Console · PC",
+  "engine": "Proprietary engine",
+  "intro": "More info coming soon.",
+  "bullets": [],
+  "note": "",
+  "stats": [
+    {
+      "value": "#4",
+      "label": "most wishlisted game on Steam"
+    },
+    {
+      "value": "5",
+      "label": "designers coached"
+    }
+  ],
+  "trailer": {
+    "type": "youtube",
+    "youtube": "FuJjIgntefE",
+    "file": "",
+    "title": "Fable trailer"
+  },
+  "sections": [],
+  "header": {
+    "scene": "fable-pushpull",
+    "still": 4.7,
+    "image": "",
+    "gradient": ""
+  }
+}
