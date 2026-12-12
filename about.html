@@ -153,18 +153,20 @@ class Component extends DCLogic {
 </script>
 <script src="assets/cf/core/dc.js"></script>
 <script>
-// card preview clips: play on hover or keyboard focus, never with reduced motion
-document.addEventListener('dc:render', () => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.qcard').forEach(c => {
-    const v = c.querySelector('video');
-    if (!v) return;
-    const play = () => v.play().catch(() => {});
-    const stop = () => { v.pause(); v.currentTime = 0; };
-    c.addEventListener('mouseenter', play); c.addEventListener('focus', play);
-    c.addEventListener('mouseleave', stop); c.addEventListener('blur', stop);
-  });
-});
+// card preview clips: play on hover or keyboard focus, never with reduced motion.
+// Delegated on document: dc.js renders before this script runs and re-renders on every
+// state change, so listeners bound to the cards themselves would be missed or lost.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const clip = (e) => { const c = e.target.closest && e.target.closest('.qcard'); return c && c.querySelector('video.qvid') ? c : null; };
+  const play = (c) => { if (!still.matches) c.querySelector('video.qvid').play().catch(() => {}); };
+  const stop = (c) => { const v = c.querySelector('video.qvid'); v.pause(); v.currentTime = 0; };
+  const leaving = (e, c) => !(e.relatedTarget && c.contains(e.relatedTarget));
+  document.addEventListener('mouseover', e => { const c = clip(e); if (c && leaving(e, c)) play(c); });
+  document.addEventListener('mouseout', e => { const c = clip(e); if (c && leaving(e, c)) stop(c); });
+  document.addEventListener('focusin', e => { const c = clip(e); if (c) play(c); });
+  document.addEventListener('focusout', e => { const c = clip(e); if (c) stop(c); });
+})();
 </script>
 </body>
 </html>

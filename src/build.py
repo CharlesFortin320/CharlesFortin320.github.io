@@ -68,18 +68,20 @@ def convert(src_file, out_name, title, desc, edits):
 <script type="text/x-dc" id="dc-logic">{logic}</script>
 <script src="assets/cf/core/dc.js"></script>
 <script>
-// card preview clips: play on hover or keyboard focus, never with reduced motion
-document.addEventListener('dc:render', () => {{
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.qcard').forEach(c => {{
-    const v = c.querySelector('video');
-    if (!v) return;
-    const play = () => v.play().catch(() => {{}});
-    const stop = () => {{ v.pause(); v.currentTime = 0; }};
-    c.addEventListener('mouseenter', play); c.addEventListener('focus', play);
-    c.addEventListener('mouseleave', stop); c.addEventListener('blur', stop);
-  }});
-}});
+// card preview clips: play on hover or keyboard focus, never with reduced motion.
+// Delegated on document: dc.js renders before this script runs and re-renders on every
+// state change, so listeners bound to the cards themselves would be missed or lost.
+(() => {{
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const clip = (e) => {{ const c = e.target.closest && e.target.closest('.qcard'); return c && c.querySelector('video.qvid') ? c : null; }};
+  const play = (c) => {{ if (!still.matches) c.querySelector('video.qvid').play().catch(() => {{}}); }};
+  const stop = (c) => {{ const v = c.querySelector('video.qvid'); v.pause(); v.currentTime = 0; }};
+  const leaving = (e, c) => !(e.relatedTarget && c.contains(e.relatedTarget));
+  document.addEventListener('mouseover', e => {{ const c = clip(e); if (c && leaving(e, c)) play(c); }});
+  document.addEventListener('mouseout', e => {{ const c = clip(e); if (c && leaving(e, c)) stop(c); }});
+  document.addEventListener('focusin', e => {{ const c = clip(e); if (c) play(c); }});
+  document.addEventListener('focusout', e => {{ const c = clip(e); if (c) stop(c); }});
+}})();
 </script>
 </body>
 </html>
@@ -113,7 +115,7 @@ home_edits = [
     ('<a href="#" style="color:#9aa3b2;text-decoration:none">About</a>', '<a href="about.html" style="color:#9aa3b2;text-decoration:none">About</a>\n<a href="resume.html" style="color:#9aa3b2;text-decoration:none">Resume</a>'),
     ('<a href="#contact" style="border:2px solid #ffffff38;color:#eef1f6;padding:14px 26px;font-weight:700;text-decoration:none;border-radius:6px">Download Resume</a>',
      '<a href="resume.html" style="border:2px solid #ffffff38;color:#eef1f6;padding:14px 26px;font-weight:700;text-decoration:none;border-radius:6px">Resume</a>'),
-    ('.qcard:hover .loop{opacity:1}', '.qcard:hover .loop{opacity:1}\n.qvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none}.qcard:hover .qvid{opacity:1}'),
+    ('.qcard:hover .loop{opacity:1}', '.qcard:hover .loop{opacity:1}\n.qvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none}.qcard:hover .qvid,.qcard:focus-visible .qvid{opacity:1}'),
     ('<div class="loop">▶ 4 S LOOP · MP4</div>', '<sc-if value="{{ q.hasVideo }}" hint-placeholder-val="{{ false }}"><video class="qvid" src="{{ q.video }}" muted loop playsinline preload="none" aria-hidden="true"></video></sc-if>'),
     # Lv601 card: no public assets yet
     ("{ cat:'aaa', kind:'map', meta:'ACTION-ADVENTURE', badge:'LV. 601', title:'The Spaceship Factory',",
@@ -125,8 +127,11 @@ home_edits = [
     ('<article class="qcard" style="', '<a href="{{ q.url }}" class="qcard" style="text-decoration:none;color:inherit;'),
     ('</article>', '</a>'),
     ('<p style="color:#aab2bf;font-size:15px;line-height:1.5;margin:0">{{ q.text }}</p>', '<p style="color:#aab2bf;font-size:15px;line-height:1.5;margin:0">{{ q.text }}</p>\n<sc-if value="{{ q.hasPage }}" hint-placeholder-val="{{ true }}"><span style="color:#f97316;font-weight:800;font-size:14px;margin-top:4px">View project →</span></sc-if>'),
-    ("{ cat:'aaa', kind:'trailer', bg:'linear-gradient(135deg,#141012", "{ cat:'aaa', kind:'trailer', url:'blight-survival.html', bg:'linear-gradient(135deg,#141012"),
-    ("{ cat:'aaa', kind:'trailer', bg:'linear-gradient(135deg,#2a2f22", "{ cat:'aaa', kind:'trailer', url:'fable.html', bg:'linear-gradient(135deg,#2a2f22"),
+    ("{ cat:'aaa', kind:'trailer', bg:'linear-gradient(135deg,#141012", "{ cat:'aaa', kind:'img', img:'img-blight', url:'blight-survival.html', bg:'linear-gradient(135deg,#141012"),
+    ("{ cat:'aaa', kind:'trailer', bg:'linear-gradient(135deg,#2a2f22", "{ cat:'aaa', kind:'img', img:'img-fable', url:'fable.html', bg:'linear-gradient(135deg,#2a2f22"),
+    # Selected Work key art (16:9, 800x450). Hover clips: add video:'assets/video/<name>_loop.mp4' to a card
+    ('.img-pprw{background:url(/_blob/7b64705543c07f8c0f882723be7c6a5f) center/cover}',
+     '.img-pprw{background:url(/_blob/7b64705543c07f8c0f882723be7c6a5f) center/cover}\n.img-blight{background:url(assets/img/blight.jpg) center/cover}\n.img-fable{background:url(assets/img/fable.jpg) center/cover}'),
     ("{ cat:'mobile', kind:'img', img:'img-pprw',", "{ cat:'mobile', kind:'img', img:'img-pprw', video:'assets/video/pprw_loop.mp4', url:'paw-patrol-rescue-world.html',"),
     ("{ cat:'arcade', kind:'img', img:'img-storm',", "{ cat:'arcade', kind:'img', img:'img-storm', url:'storm.html',"),
     ("{ cat:'side', kind:'seal', seal:'TABLE\\nTOP',", "{ cat:'side', kind:'seal', url:'dnd-campaign.html', seal:'TABLE\\nTOP',"),
